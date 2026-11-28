@@ -612,3 +612,5 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 2026-11-28 owner "pause it": paused owner-made bags campaign 52566373910120 (15 ads, 39 EGP, 0 ATC; budget too thin, many store photos under 1080). Budget not moved (owner said only pause). Meta live total back to 1,040/day.
 
 - 2026-11-28 owner plan: Mon Nov 30 10:07 Cairo pause the losing ad set (pre-approved, trig_019YFbL6LWeV8X1a7zJpT4os); Tue Dec 1 10:07 build November retargeting campaign PAUSED (engagers + ATC/IC no purchase, 30d) and remind owner to send her bulk email (trig_011kT3XupLdZUNZL9XDpxRuz); Thu Dec 3 10:07 verdict on the 2 remaining ad sets (trig_018bTbnmyPxjhaVv7St3XcQv). Sunday Nov 29 11:07 losing-ads verdict still scheduled.
+
+- 2026-11-28 18:35 UTC check: #1433 1,834 boho patchwork skirt (Giza, no utm; now sold out, paused its ads), #1434 2,080 two maxi dresses (Manial, Facebook in-app). Today 4 orders 5,944. Spend NEW 242 / 2 ATC, WARM 258 / 6 ATC / 1 pur, FB catalog 356 / 7 ATC / 2 pur.
