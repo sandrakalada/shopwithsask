@@ -6,8 +6,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { BAGS, db, supplierLink, websiteLink, type Product, type Reason, type Variant } from "@/lib/db";
-import { newBarcode, reasonLabel, saveProduct, saveVariant, variantLabel } from "@/lib/stock";
+import { bagList, db, PLASTIC_BAGS, supplierLink, websiteLink, type Product, type Reason, type Variant } from "@/lib/db";
+import { newBarcode, reasonLabel, saveProduct, saveVariant, setSetting, variantLabel } from "@/lib/stock";
 import { pending, pendingDelta, usePending } from "@/lib/pending";
 import CostRow from "@/components/CostRow";
 import ProductStats from "@/components/ProductStats";
@@ -16,6 +16,74 @@ import { AdjustSheet, Header, Labeled, QtyPill, Stepper, Thumb, timeAgo, Toast }
 import { MinusIcon, PlusIcon, PrintIcon } from "@/components/Icons";
 
 const TYPES = ["Dresses", "Tops", "Bottoms", "Vests", "Jackets", "Matching Set", "Beach Set", "Accessories", "Bags"];
+
+const SELECT = "min-h-11 rounded-xl bg-surface px-3 text-[16px] font-semibold ring-1 ring-line ring-inset";
+
+/** Bag and the numbered plastic bag inside it. Unlinking asks first. */
+function Storage({ product }: { product: Product }) {
+  const max = useLiveQuery(async () => ((await db.settings.get("plastic_bags"))?.value ?? {}) as Record<string, number>, [], {} as Record<string, number>);
+  const bagCount = useLiveQuery(async () => (await db.settings.get("bag_count"))?.value, [], 8);
+  const bag = product.location ?? "";
+  const bags = bagList(bagCount);
+  if (bag && !bags.includes(bag)) bags.push(bag);
+  const count = Math.max(PLASTIC_BAGS, (bag && max[bag]) || 0, product.plastic_bag ?? 0);
+
+  async function setBag(next: string) {
+    if (next === bag) return;
+    if (next === "more") {
+      const extra = Number(prompt(`How many bags to add? (now Bag 1-${bags.length})`, "1"));
+      if (Number.isFinite(extra) && extra >= 1) await setSetting("bag_count", bags.length + Math.floor(extra));
+      return;
+    }
+    if (next && product.plastic_bag && !confirm(`Move ${product.title} to ${next}? It will be unlinked from plastic bag ${product.plastic_bag} in ${bag}.`)) return;
+    if (!next && !confirm(`Unlink ${product.title} from ${bag}${product.plastic_bag ? ` (plastic bag ${product.plastic_bag})` : ""}?`)) return;
+    // a plastic bag number belongs to its bag, so it is cleared when the bag changes
+    void saveProduct({ ...product, location: next || null, plastic_bag: null });
+  }
+
+  async function setPlastic(value: string) {
+    if (value === "more") {
+      const extra = Number(prompt(`How many plastic bags to add to ${bag}? (now 1-${count})`, "5"));
+      if (!Number.isFinite(extra) || extra < 1) return;
+      const n = count + Math.floor(extra);
+      await setSetting("plastic_bags", { ...max, [bag]: n });
+      return;
+    }
+    if (!value) {
+      if (!product.plastic_bag || !confirm(`Unlink ${product.title} from plastic bag ${product.plastic_bag} in ${bag}?`)) return;
+      return void saveProduct({ ...product, plastic_bag: null });
+    }
+    void saveProduct({ ...product, plastic_bag: Number(value) });
+  }
+
+  return (
+    <div className="mt-3 space-y-2 text-sm">
+      <label className="flex items-center gap-2">
+        <span className="w-20 shrink-0 text-taupe">Stored in</span>
+        <select className={SELECT} value={bag} onChange={(e) => void setBag(e.target.value)} aria-label="Where this product is stored">
+          <option value="">Not set</option>
+          {bags.map((b) => <option key={b}>{b}</option>)}
+          <option value="more">+ Add more</option>
+        </select>
+      </label>
+      {bag && (
+        <div className="flex items-center gap-2">
+          <label className="flex items-center gap-2">
+            <span className="w-20 shrink-0 text-taupe">Plastic bag</span>
+            <select className={SELECT} value={product.plastic_bag ?? ""} onChange={(e) => void setPlastic(e.target.value)} aria-label={`Plastic bag in ${bag}`}>
+              <option value="">Not set</option>
+              {Array.from({ length: count }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+              <option value="more">+ Add more</option>
+            </select>
+          </label>
+          {product.plastic_bag != null && (
+            <button className="min-h-11 px-2 text-[13px] font-medium text-caramel" onClick={() => void setPlastic("")}>Unlink</button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function Item() {
   const params = useSearchParams();
@@ -104,20 +172,7 @@ function Item() {
               )}
             </div>
             {/* nothing to store when sold out; the bag is kept and shows again once stock is added */}
-            {variants.some((v) => !v.archived && v.quantity > 0) && (
-            <label className="mt-3 flex items-center gap-2 text-sm">
-              <span className="text-taupe">Stored in</span>
-              <select
-                className="min-h-11 rounded-xl bg-surface px-3 text-[16px] font-semibold ring-1 ring-line ring-inset"
-                value={product.location ?? ""}
-                onChange={(e) => void saveProduct({ ...product, location: e.target.value || null })}
-                aria-label="Where this product is stored"
-              >
-                <option value="">Not set</option>
-                {BAGS.map((b) => <option key={b}>{b}</option>)}
-              </select>
-            </label>
-            )}
+            {variants.some((v) => !v.archived && v.quantity > 0) && <Storage product={product} />}
           </div>
         </div>
 

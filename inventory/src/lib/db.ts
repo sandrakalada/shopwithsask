@@ -16,6 +16,8 @@ export type Product = {
   supplier_url?: string | null;
   /** where it is kept: "Bag 1" ... "Bag 8" */
   location?: string | null;
+  /** plastic bag number inside that bag (1, 2, 3 ...) */
+  plastic_bag?: number | null;
   /** all product photos from Shopify */
   images?: string[] | null;
   /** Shopify status: ACTIVE, DRAFT or ARCHIVED */
@@ -28,6 +30,12 @@ export type Product = {
 export type Embedding = { url: string; product_id: string; e: string };
 
 export const BAGS = Array.from({ length: 8 }, (_, i) => `Bag ${i + 1}`);
+/** Bag 1 ... Bag n, at least 8 (setting "bag_count" when more were added) */
+export const bagList = (n?: unknown) => Array.from({ length: Math.max(8, Number(n) || 0) }, (_, i) => `Bag ${i + 1}`);
+/** plastic bags per storage bag unless more were added (setting "plastic_bags": {"Bag 1": 25, ...}) */
+export const PLASTIC_BAGS = 20;
+/** "Bag 3 · Plastic bag 7" */
+export const storedIn = (p: Pick<Product, "location" | "plastic_bag">) => [p.location, p.location && p.plastic_bag ? `Plastic bag ${p.plastic_bag}` : null].filter(Boolean).join(" · ");
 
 /** The product on the store website. */
 /** Link to the product on the website; drafts have no page yet. */

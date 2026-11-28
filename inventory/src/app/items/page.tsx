@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { BAGS, db, newestFirst, WRITE_OFF, supplierLink, websiteLink, type Product, type Variant } from "@/lib/db";
+import { bagList, db, newestFirst, storedIn, WRITE_OFF, supplierLink, websiteLink, type Product, type Variant } from "@/lib/db";
 import { costIn, costInEgp, saveVariant, setSetting, variantLabel } from "@/lib/stock";
 import { shopify } from "@/lib/sync";
 void saveVariant;
@@ -68,6 +68,12 @@ function Inventory() {
   }, []);
 
   const types = useMemo(() => [...new Set((data?.rows ?? []).map((d) => d.p.product_type).filter(Boolean) as string[])].sort(), [data]);
+  const bagCount = useLiveQuery(async () => (await db.settings.get("bag_count"))?.value, [], 8);
+  const bags = useMemo(() => {
+    const list = bagList(bagCount);
+    for (const { p } of data?.rows ?? []) if (p.location && !list.includes(p.location)) list.push(p.location);
+    return list;
+  }, [data, bagCount]);
 
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -216,7 +222,7 @@ function Inventory() {
           </select>
           <select value={bag} onChange={(e) => setBag(e.target.value)} className="min-h-10 shrink-0 rounded-full border border-line bg-white px-3 text-[16px]" aria-label="Filter by bag">
             <option value="all">All bags</option>
-            {BAGS.map((b) => <option key={b}>{b}</option>)}
+            {bags.map((b) => <option key={b}>{b}</option>)}
             <option value="none">No bag set</option>
           </select>
         </div>
@@ -254,7 +260,7 @@ function Inventory() {
                   <Thumb src={p.image_url} size={40} zoom={p.images?.length ? p.images : true} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[15px] font-semibold">{p.title}</p>
-                    <p className="truncate text-[13px] text-taupe">{[p.product_type, p.location].filter(Boolean).join(" · ")}</p>
+                    <p className="truncate text-[13px] text-taupe">{[p.product_type, storedIn(p)].filter(Boolean).join(" · ")}</p>
                   </div>
                 </Link>
                 {p.status === "DRAFT" && <span className="chip min-h-10 bg-sand px-3 text-[13px] text-taupe ring-0">Draft</span>}

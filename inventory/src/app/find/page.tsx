@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db, type FindSearch } from "@/lib/db";
+import { db, storedIn, type FindSearch } from "@/lib/db";
 import { variantLabel } from "@/lib/stock";
 import { indexNewPhotos, loadIndex, loadModel, rankMulti, teach, watchModelProgress, type IndexItem } from "@/lib/vision";
 import { useSaved } from "@/lib/useSaved";
@@ -293,7 +293,7 @@ export default function FindPage() {
                         <p className="truncate text-[15px] font-semibold">{p.title}</p>
                         <p className="truncate text-xs text-taupe">
                           {vs[0]?.sku ? `SKU ${vs[0].sku} · ` : ""}
-                          {p.location ?? "No bag set"} · {vs.map((v) => `${variantLabel(v.title)} ${v.quantity}`).join(", ")}
+                          {storedIn(p) || "No bag set"} · {vs.map((v) => `${variantLabel(v.title)} ${v.quantity}`).join(", ")}
                         </p>
                         <div className="mt-1.5 h-1.5 w-28 overflow-hidden rounded-full bg-sand">
                           <div className="h-full rounded-full bg-success" style={{ width: `${pct}%` }} />
