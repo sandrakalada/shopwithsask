@@ -624,3 +624,5 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 2026-11-29 06:35 UTC check: quiet Sunday morning, 79 EGP spent, no orders today yet, no ad issues.
 
 - 2026-11-29 owner new reels: blue striped shirt (2 parts) -> blue-striped-button-up-shirt 840 (S x1); abstract print crop top (2 parts) -> abstract-print-chain-crop-top 990 (M x1). Verified matches against product photos, 1080x1920, audio stripped, Meta music OPT_IN, EN+AR, SHOP_NOW, url_tags. 8 ads (4 creatives x NEW/WARM): NEW 52566691251120/259920/279520/298120, WARM 52566691252120/262720/280120/299320. Archived paused ads in NEW/WARM to stay under 50. 10 loser ads still pending owner OK.
+
+- 2026-11-29 09:35 UTC check: #1436 1,040 floral print open front jacket (6 October, FB catalog; still 1 Small left). Today NEW 109 / 0 ATC, WARM 67 / 0 ATC, FB catalog 86 / 3 ATC / 1 pur. New reel ads (shirt, crop top) in review. 14 new reels uploaded to Meta library (vids in scratchpad nv2/vids.json), waiting owner OK to swap out 10 loser ads.
