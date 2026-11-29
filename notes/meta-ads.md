@@ -646,3 +646,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-11-29 evening: faded reel videos colour fixed
 - Owner flagged faded colours (source files themselves were washed out). Measured all live video ads; 13 reels were faded (all "part2" reels plus floral p1, navy p1, blue striped p1, toucan p1). Graded from the 1080x1920 originals (ffmpeg eq contrast/saturation, no upscaling, silent, crf 16), uploaded, new creatives with same text/link/url_tags + Meta music, 17 ads swapped in NEW and WARM (old ads archived). Scripts: scratchpad fix/.
 - Paused 2 live Bermuda shorts video ads (summer item, cold season rule).
+
+### 2026-11-29 21:35 UTC check
+- Today spend: FB catalog 369 (11 ATC, 3 pur), NEW 236 (3 ATC), WARM 285 (7 ATC, 1 pur), POLKA 70 (0 ATC). Account used 3,389 of 5,000 (1,611 left; reminded owner).
+- New order #1440 Sage Military Vest 1,335 New Cairo (FB catalog); vest now sold out, no live API ads used it (catalog drops it automatically). Today 6 orders 7,475 (4 from FB catalog).
