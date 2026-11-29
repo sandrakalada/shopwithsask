@@ -642,3 +642,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-11-29 18:35 UTC check
 - Today spend: FB catalog 254 (8 ATC, 2 purchases), NEW 198 (2 ATC), WARM 162 (5 ATC), POLKA LAST CALL 42 (222 impr). Account used 3,097 of 5,000.
 - New orders: #1438 Boho Maxi Skirt 1,015 Maadi (FB catalog); #1439 Embroidered Suede Jacket 1,935 New Nozha (IG link in bio). Suede jacket now sold out: paused 11 live suede ads (6 NEW, 5 WARM) plus 1 in paused CART RT.
+
+### 2026-11-29 evening: faded reel videos colour fixed
+- Owner flagged faded colours (source files themselves were washed out). Measured all live video ads; 13 reels were faded (all "part2" reels plus floral p1, navy p1, blue striped p1, toucan p1). Graded from the 1080x1920 originals (ffmpeg eq contrast/saturation, no upscaling, silent, crf 16), uploaded, new creatives with same text/link/url_tags + Meta music, 17 ads swapped in NEW and WARM (old ads archived). Scripts: scratchpad fix/.
+- Paused 2 live Bermuda shorts video ads (summer item, cold season rule).
