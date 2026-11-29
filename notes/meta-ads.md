@@ -638,3 +638,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-11-29 15:35 UTC check
 - Today spend: FB catalog 188 (6 ATC, 1 purchase), NEW 168 (2 ATC), WARM 137 (5 ATC), POLKA LAST CALL 17 (74 impr, delivering). Account used 2,946 of 5,000 limit.
 - Orders since last check: #1437 Retro Colorblock Zip Jacket 1,150 (no utm, direct/organic). 1 unit left; floral open front jacket 1 left; ads kept. No issues, nothing paused.
+
+### 2026-11-29 18:35 UTC check
+- Today spend: FB catalog 254 (8 ATC, 2 purchases), NEW 198 (2 ATC), WARM 162 (5 ATC), POLKA LAST CALL 42 (222 impr). Account used 3,097 of 5,000.
+- New orders: #1438 Boho Maxi Skirt 1,015 Maadi (FB catalog); #1439 Embroidered Suede Jacket 1,935 New Nozha (IG link in bio). Suede jacket now sold out: paused 11 live suede ads (6 NEW, 5 WARM) plus 1 in paused CART RT.
