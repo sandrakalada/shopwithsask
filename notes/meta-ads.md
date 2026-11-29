@@ -604,4 +604,28 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 2026-11-28 06:35 UTC check: quiet Saturday morning, 85 EGP spent, no new orders since #1430 (Nov 27 17:00 Cairo), no ad issues.
 
 - 2026-11-28 09:35 UTC check: no orders today yet (last #1430 Nov 27 17:00 Cairo, ~17h). Today NEW 87 / 0 ATC (meets pause-losers threshold, NOT paused: owner said judge Sunday), WARM 75 / 1 ATC, FB catalog 172 / 2 ATC. No ad issues.
-2026-11-28 daily report: Nov 27 Meta 1,085 EGP (FB catalog 637 / 18 ATC / 7 pur; NEW 225 / 2 ATC / 0; WARM 223 / 3 ATC / 0). Meta 7 purchases = Shopify 7 Meta-paid (7,555); store 9 orders 11,110. Last 7 days Meta 5,603 EGP, Shopify Meta-paid 19 kept (23,270, ROAS 4.15) + 2 cancelled; prior 7 days 3. NEW/WARM no orders 2 days; owner judging Sunday. Nothing paused.
+
+- 2026-11-28 12:35 UTC check: #1431 1,015 boho maxi skirt (no utm). Today NEW 225 / 2 ATC, WARM 121 / 3 ATC, FB catalog 250 / 3 ATC, 0 ad orders yet. New campaign seen (not created here): 52566373910120 "SWS | Bags | one ad per bag | Nov 2026", ad set 52566373912320 "Bags | SWS audience | 55/day" (created Nov 27 19:29 UTC, Purchase, FB+IG, women 18-65, high-end circles), delivering since today. Spend limit 1,947 of 5,000 used.
+
+- 2026-11-28 15:35 UTC check: #1432 1,015 boho maxi skirt (Instagram bio link, Nasr City). Today NEW 236 / 2 ATC, WARM 224 / 3 ATC, FB catalog 301 / 4 ATC / 1 pur, Bags 34 / 0. 2 orders today, none traced to ads. Bags campaign question pending with owner. No ad issues.
+
+- 2026-11-28 owner "pause it": paused owner-made bags campaign 52566373910120 (15 ads, 39 EGP, 0 ATC; budget too thin, many store photos under 1080). Budget not moved (owner said only pause). Meta live total back to 1,040/day.
+
+- 2026-11-28 owner plan: Mon Nov 30 10:07 Cairo pause the losing ad set (pre-approved, trig_019YFbL6LWeV8X1a7zJpT4os); Tue Dec 1 10:07 build November retargeting campaign PAUSED (engagers + ATC/IC no purchase, 30d) and remind owner to send her bulk email (trig_011kT3XupLdZUNZL9XDpxRuz); Thu Dec 3 10:07 verdict on the 2 remaining ad sets (trig_018bTbnmyPxjhaVv7St3XcQv). Sunday Nov 29 11:07 losing-ads verdict still scheduled.
+
+- 2026-11-28 18:35 UTC check: #1433 1,834 boho patchwork skirt (Giza, no utm; now sold out, paused its ads), #1434 2,080 two maxi dresses (Manial, Facebook in-app). Today 4 orders 5,944. Spend NEW 242 / 2 ATC, WARM 258 / 6 ATC / 1 pur, FB catalog 356 / 7 ATC / 2 pur.
+
+- 2026-11-28 21:35 UTC check: no new orders since #1434. Today NEW 253 / 2 ATC, WARM 295 / 6 ATC / 1 pur, FB catalog 427 / 13 ATC / 2 pur. Spend limit 2,366 of 5,000 used. No ad issues.
+
+- 2026-11-29 00:35 UTC check: #1435 815 floral wrap mini dress, Cairo, FB catalog. Nov 28 (acct day) final: 5 orders 6,759; spend NEW 267 / 2 ATC / 0, WARM 306 / 6 ATC / 1 pur, FB catalog 456 / 14 ATC / 3 pur. Spend limit 2,428 of 5,000. No ad issues.
+
+- 2026-11-29 03:35 UTC check: new day just started, 15 EGP spent, no new orders since #1435, no ad issues.
+
+- 2026-11-29 06:35 UTC check: quiet Sunday morning, 79 EGP spent, no orders today yet, no ad issues.
+
+- 2026-11-29 owner new reels: blue striped shirt (2 parts) -> blue-striped-button-up-shirt 840 (S x1); abstract print crop top (2 parts) -> abstract-print-chain-crop-top 990 (M x1). Verified matches against product photos, 1080x1920, audio stripped, Meta music OPT_IN, EN+AR, SHOP_NOW, url_tags. 8 ads (4 creatives x NEW/WARM): NEW 52566691251120/259920/279520/298120, WARM 52566691252120/262720/280120/299320. Archived paused ads in NEW/WARM to stay under 50. 10 loser ads still pending owner OK.
+
+- 2026-11-29 09:35 UTC check: #1436 1,040 floral print open front jacket (6 October, FB catalog; still 1 Small left). Today NEW 109 / 0 ATC, WARM 67 / 0 ATC, FB catalog 86 / 3 ATC / 1 pur. New reel ads (shirt, crop top) in review. 14 new reels uploaded to Meta library (vids in scratchpad nv2/vids.json), waiting owner OK to swap out 10 loser ads.
+
+- 2026-11-29 owner "yes swap them": archived 10 loser ads (NEW+WARM leopard tote photo, NEW polka_a/polka_b, WARM polka_a, WARM suede_back, NEW colorful patchwork, WARM velvet top, NEW pom-pom vest, NEW maroon corset). Added 9 in-stock reels per ad set (silent, Meta music, EN+AR, SHOP_NOW, url_tags): NEW part1 / WARM part2 of corduroy jacket, abstract shirt, suede fringe vest, suede jacket, floral open front jacket, navy pinstripe set, tapestry vest, toucan puffer, embroidered boho jacket (restocked M). NEW 48 ads, WARM 50 (full). Skipped sold out: boho fringe vest, brown crochet vest, brown military vest, jungle jacket, patchwork quilted vest.
+2026-11-29 daily report: Nov 28 Meta 1,088 EGP (FB catalog 457 / 3 pur; WARM 307 / 1 pur 1,834; NEW 276 / 2 ATC / 0; Bags 48 / 0). Meta counted 4 (4,679). Shopify Nov 28: 4 orders 5,944, none with paid utm (3 Instagram organic, 1 direct 1,834 = WARM's purchase). Last 7 days Meta 5,819 EGP, Shopify Meta-paid 15 kept (19,035, ROAS 3.27) + 4 cancelled (21%); prior 7 days 5. NEW: no orders since Nov 26. Nothing paused.
