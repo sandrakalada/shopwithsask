@@ -634,3 +634,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 2026-11-29 owner "push the polka dot offer until end of november last call": built PAUSED ad set 52566746810120 "POLKA LAST CALL" in campaign 52564976948720 (Purchase, high-end circles, women, IG only, engagers not excluded, end_time 2026-11-30 21:59 UTC = Cairo midnight), budget set 150/day pending owner OK. Ads: 3 silent polka videos with offer text EN+AR (buy 1 get 2nd 50% off, automatic discount ends Nov 30) linking to /collections/polka-dot, plus light blue polka skirt and black polka shirt posts.
 
 - 2026-11-29 owner: moved 150 from NEW (250 -> 100/day, weakest ad set) to POLKA LAST CALL 52566746810120 (150/day, ACTIVE, ends 2026-11-30 21:59 UTC). Added polka denim jacket edit video (polka_jacket2+polka_a+polka_b, 16.9s silent, Meta music) ad 52566747253120 linking to the jacket. Total still 1,040/day until Dec 1, then NEW stays 100 unless owner changes.
+
+### 2026-11-29 15:35 UTC check
+- Today spend: FB catalog 188 (6 ATC, 1 purchase), NEW 168 (2 ATC), WARM 137 (5 ATC), POLKA LAST CALL 17 (74 impr, delivering). Account used 2,946 of 5,000 limit.
+- Orders since last check: #1437 Retro Colorblock Zip Jacket 1,150 (no utm, direct/organic). 1 unit left; floral open front jacket 1 left; ads kept. No issues, nothing paused.
