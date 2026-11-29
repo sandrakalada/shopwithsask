@@ -622,3 +622,5 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 2026-11-29 03:35 UTC check: new day just started, 15 EGP spent, no new orders since #1435, no ad issues.
 
 - 2026-11-29 06:35 UTC check: quiet Sunday morning, 79 EGP spent, no orders today yet, no ad issues.
+
+- 2026-11-29 owner new reels: blue striped shirt (2 parts) -> blue-striped-button-up-shirt 840 (S x1); abstract print crop top (2 parts) -> abstract-print-chain-crop-top 990 (M x1). Verified matches against product photos, 1080x1920, audio stripped, Meta music OPT_IN, EN+AR, SHOP_NOW, url_tags. 8 ads (4 creatives x NEW/WARM): NEW 52566691251120/259920/279520/298120, WARM 52566691252120/262720/280120/299320. Archived paused ads in NEW/WARM to stay under 50. 10 loser ads still pending owner OK.
