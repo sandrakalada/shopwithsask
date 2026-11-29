@@ -616,3 +616,5 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 2026-11-28 18:35 UTC check: #1433 1,834 boho patchwork skirt (Giza, no utm; now sold out, paused its ads), #1434 2,080 two maxi dresses (Manial, Facebook in-app). Today 4 orders 5,944. Spend NEW 242 / 2 ATC, WARM 258 / 6 ATC / 1 pur, FB catalog 356 / 7 ATC / 2 pur.
 
 - 2026-11-28 21:35 UTC check: no new orders since #1434. Today NEW 253 / 2 ATC, WARM 295 / 6 ATC / 1 pur, FB catalog 427 / 13 ATC / 2 pur. Spend limit 2,366 of 5,000 used. No ad issues.
+
+- 2026-11-29 00:35 UTC check: #1435 815 floral wrap mini dress, Cairo, FB catalog. Nov 28 (acct day) final: 5 orders 6,759; spend NEW 267 / 2 ATC / 0, WARM 306 / 6 ATC / 1 pur, FB catalog 456 / 14 ATC / 3 pur. Spend limit 2,428 of 5,000. No ad issues.
