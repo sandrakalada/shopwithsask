@@ -458,10 +458,12 @@ const ORDER_FIELDS = `
   displayFinancialStatus displayFulfillmentStatus paymentGatewayNames note tags email phone currencyCode customerLocale
   totalPriceSet { shopMoney { amount } } subtotalPriceSet { shopMoney { amount } }
   totalShippingPriceSet { shopMoney { amount } } totalDiscountsSet { shopMoney { amount } }
+  currentTotalPriceSet { shopMoney { amount } } currentSubtotalPriceSet { shopMoney { amount } }
+  currentShippingPriceSet { shopMoney { amount } } currentTotalDiscountsSet { shopMoney { amount } }
   customer { id }
   shippingAddress { name phone address1 address2 city province }
   shippingLine { title }
-  lineItems(first: 50) { nodes { title variantTitle quantity sku originalUnitPriceSet { shopMoney { amount } } discountedTotalSet { shopMoney { amount } } variant { id } image { url } } }`;
+  lineItems(first: 50) { nodes { title variantTitle quantity currentQuantity sku originalUnitPriceSet { shopMoney { amount } } discountedTotalSet { shopMoney { amount } } variant { id } image { url } } }`;
 
 const CUSTOMER_FIELDS = `
   id displayName firstName lastName note tags createdAt updatedAt numberOfOrders amountSpent { amount }
@@ -520,20 +522,22 @@ function orderRow(o: any) {
     phone: o.phone ?? o.shippingAddress?.phone ?? null,
     currency: o.currencyCode,
     locale: o.customerLocale ?? null,
-    total: money(o.totalPriceSet),
-    subtotal: money(o.subtotalPriceSet),
-    shipping: money(o.totalShippingPriceSet),
-    discounts: money(o.totalDiscountsSet),
+    // current amounts include order edits (items removed or added after the order was placed)
+    total: money(o.currentTotalPriceSet ?? o.totalPriceSet),
+    subtotal: money(o.currentSubtotalPriceSet ?? o.subtotalPriceSet),
+    shipping: money(o.currentShippingPriceSet ?? o.totalShippingPriceSet),
+    discounts: money(o.currentTotalDiscountsSet ?? o.totalDiscountsSet),
     customer_id: o.customer?.id ? num(o.customer.id) : null,
     shipping_address: o.shippingAddress,
     shipping_title: o.shippingLine?.title ?? null,
-    line_items: (o.lineItems?.nodes ?? []).map((l: any) => ({
+    // items removed by an order edit keep a line with current quantity 0: leave them out
+    line_items: (o.lineItems?.nodes ?? []).filter((l: any) => (l.currentQuantity ?? l.quantity) > 0).map((l: any) => ({
       title: l.title,
       variant_title: l.variantTitle,
-      quantity: l.quantity,
+      quantity: l.currentQuantity ?? l.quantity,
       sku: l.sku,
       price: money(l.originalUnitPriceSet),
-      total: money(l.discountedTotalSet),
+      total: (l.currentQuantity ?? l.quantity) === l.quantity ? money(l.discountedTotalSet) : (money(l.discountedTotalSet) / Math.max(1, l.quantity)) * l.currentQuantity,
       shopify_variant_id: l.variant?.id ? num(l.variant.id) : null,
       image: l.image?.url?.split("?")[0] ?? null,
     })),
