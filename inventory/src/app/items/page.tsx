@@ -101,6 +101,7 @@ function Inventory() {
       const c = vs.map((v) => costInEgp(v, rate)).filter((x): x is number => x != null);
       return c.length ? Math.max(...c) : null;
     };
+    const marginOf = (x: (typeof rows)[number]) => { const c = cost(x.vs), pr = price(x.vs); return c != null && pr ? (pr - c) / pr : null; };
     const list = [...rows];
     const by: Record<string, (a: (typeof rows)[number], b: (typeof rows)[number]) => number> = {
       newest: (a, b) => newestFirst(a.p, b.p),
@@ -113,10 +114,9 @@ function Inventory() {
       costHigh: (a, b) => (cost(b.vs) ?? -1) - (cost(a.vs) ?? -1),
       costLow: (a, b) => (cost(a.vs) ?? 1e9) - (cost(b.vs) ?? 1e9),
       valueHigh: (a, b) => (cost(b.vs) ?? 0) * stock(b.vs) - (cost(a.vs) ?? 0) * stock(a.vs),
-      margin: (a, b) => {
-        const m = (x: (typeof rows)[number]) => { const c = cost(x.vs), pr = price(x.vs); return c != null && pr ? (pr - c) / pr : -1; };
-        return m(b) - m(a);
-      },
+      margin: (a, b) => (marginOf(b) ?? -1) - (marginOf(a) ?? -1),
+      // products without a cost go last
+      marginLow: (a, b) => (marginOf(a) ?? 9) - (marginOf(b) ?? 9),
     };
     return list.sort((a, b) => (by[sort] ?? by.newest)(a, b) || newestFirst(a.p, b.p));
   }, [rows, sort, data]);
@@ -246,6 +246,7 @@ function Inventory() {
                   <option value="costLow">Cost: low to high</option>
                   <option value="valueHigh">Stock value at cost</option>
                   <option value="margin">Best margin</option>
+                  <option value="marginLow">Lowest margin</option>
                 </>
               )}
             </select>
