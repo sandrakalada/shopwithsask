@@ -3,7 +3,8 @@
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { shopify } from "@/lib/sync";
 import { Suspense, useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { bagList, db, PLASTIC_BAGS, supplierLink, websiteLink, type Product, type Reason, type Variant } from "@/lib/db";
@@ -117,6 +118,27 @@ function Item() {
   const [showHistory, setShowHistory] = useSaved<boolean>("item-history", false);
   const [toast, setToast] = useState<string | null>(null);
   const pend = usePending();
+  const router = useRouter();
+  const [deleting, setDeleting] = useState(false);
+
+  async function remove() {
+    if (!product) return;
+    const stock = variants.filter((v) => !v.archived).reduce((s, v) => s + Math.max(0, v.quantity), 0);
+    const msg = `Delete "${product.title}" from Shopify and the app?${stock ? ` It still has ${stock} ${stock === 1 ? "piece" : "pieces"} in stock.` : ""}\n\nThis cannot be undone. Past orders and sales stay.`;
+    if (!confirm(msg)) return;
+    setDeleting(true);
+    try {
+      await shopify("delete-product", { productId: product.id });
+      await db.transaction("rw", db.products, db.variants, async () => {
+        await db.products.update(product.id, { archived: true, status: "ARCHIVED" });
+        await db.variants.where("product_id").equals(product.id).modify({ archived: true });
+      });
+      router.replace("/items");
+    } catch (e) {
+      setToast(`Could not delete: ${(e as Error).message}`);
+      setDeleting(false);
+    }
+  }
 
   if (product === undefined) return <Header title="" back="/items" />;
   if (!product) return (<><Header title="Not found" back="/items" /><p className="p-4 text-sm text-taupe">This item is not on this phone.</p></>);
@@ -170,6 +192,9 @@ function Item() {
                   Website
                 </a>
               )}
+              <button className="btn-light px-3 py-2 text-red-700" disabled={deleting} onClick={() => void remove()}>
+                {deleting ? "Deleting..." : "Delete"}
+              </button>
             </div>
             {/* nothing to store when sold out; the bag is kept and shows again once stock is added */}
             {variants.some((v) => !v.archived && v.quantity > 0) && <Storage product={product} />}

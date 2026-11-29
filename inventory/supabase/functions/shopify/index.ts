@@ -544,6 +544,23 @@ function orderRow(o: any) {
   };
 }
 
+/** Delete a product from Shopify for good and hide it in the app. Sales history and stock movements stay. */
+async function deleteProduct(productId: string) {
+  const { data: p, error } = await admin.from("products").select("id, shopify_product_id, title").eq("id", productId).maybeSingle();
+  if (error) throw error;
+  if (!p) throw new Error("Product not found");
+  if (p.shopify_product_id) {
+    const d = await gql(`mutation($id: ID!) { productDelete(input: { id: $id }) { deletedProductId userErrors { message } } }`, { id: gid("Product", p.shopify_product_id) });
+    const err = d.productDelete.userErrors?.[0]?.message;
+    // already gone from Shopify: still hide it in the app
+    if (err && !/not exist|not found/i.test(err)) throw new Error(err);
+  }
+  const at = new Date().toISOString();
+  await admin.from("variants").update({ archived: true, updated_at: at }).eq("product_id", p.id);
+  await admin.from("products").update({ archived: true, status: "ARCHIVED", updated_at: at }).eq("id", p.id);
+  return { deleted: p.title };
+}
+
 function customerRow(c: any) {
   const a = c.defaultAddress;
   return {
@@ -1438,6 +1455,7 @@ Deno.serve(async (req) => {
     if (action === "nok-awb") return json({ pdf: await nokAwbPdf(Number(body.shipmentId)) });
     if (action === "returns-sync") return json(await returnsSync());
     if (action === "return-status") return json(await returnStatus(String(body.id), String(body.status)));
+    if (action === "delete-product") return json(await deleteProduct(String(body.productId))); // the app asks the owner to confirm first
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     console.error(e);
