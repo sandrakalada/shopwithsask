@@ -6,17 +6,17 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { bagList, db, newestFirst, storedIn, WRITE_OFF, supplierLink, websiteLink, type Product, type Variant } from "@/lib/db";
-import { costIn, costInEgp, saveVariant, setSetting, variantLabel } from "@/lib/stock";
+import { bagList, db, newestFirst, storedIn, WRITE_OFF, supplierLink, websiteLink, type Variant } from "@/lib/db";
+import { costInEgp, saveVariant, setSetting, variantLabel } from "@/lib/stock";
 import { shopify } from "@/lib/sync";
 void saveVariant;
-import { pending, pendingDelta, usePending } from "@/lib/pending";
+
 import { egp } from "@/lib/pdf";
-import { Header, QtyPill, Stepper, Thumb, Toast } from "@/components/ui";
+import { Header, QtyPill, Thumb, Toast } from "@/components/ui";
 import TopProducts from "@/components/TopProducts";
 import CostRow from "@/components/CostRow";
 import { useIncremental } from "@/components/useIncremental";
-import { MinusIcon, PlusIcon, PrintIcon, SearchIcon } from "@/components/Icons";
+import { PrintIcon, SearchIcon } from "@/components/Icons";
 
 type Filter = "all" | "in" | "low" | "out" | "nosku" | "nocost" | "draft" | "live";
 type View = "stock" | "costs" | "top";
@@ -43,7 +43,7 @@ function Inventory() {
       localStorage.setItem(`sask-sort-${view}`, v);
     } catch {}
   };
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast] = useState<string | null>(null);
   // menu links such as /items?view=top switch the view even when already on this page
   useEffect(() => {
     const v = params.get("view") as View | null;
@@ -163,12 +163,6 @@ function Inventory() {
     }
   }
 
-  const pend = usePending();
-  function quick(v: Variant, p: Product, delta: number) {
-    // not saved yet: the Save bar at the bottom confirms it
-    pending.addStock(v.id, delta, delta > 0 ? "receive" : "sale");
-    void p;
-  }
 
   const filters: [Filter, string][] =
     view === "stock"

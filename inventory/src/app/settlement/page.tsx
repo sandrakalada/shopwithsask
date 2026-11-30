@@ -3,14 +3,14 @@
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Shipment } from "@/lib/db";
 import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle, type Stage } from "@/lib/settlement";
+import { NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean };
 
@@ -47,7 +47,6 @@ export default function SettlementPage() {
   const sum = (f: (r: Row) => boolean, k: "net" | "cod" | "fee") => rows.filter(f).reduce((t, r) => t + r[k], 0);
   const transfer = sum(GROUPS[0].test, "net");
   const onWay = sum(GROUPS[1].test, "net");
-  const onWayCod = sum(GROUPS[1].test, "cod");
   // still with a shipping company: on the way, or delivered and waiting for the Monday transfer
   const holding = rows.filter((r) => r.stage === "on_way" || r.stage === "transfer");
   const withCompany = holding.reduce((t, r) => t + r.net, 0);

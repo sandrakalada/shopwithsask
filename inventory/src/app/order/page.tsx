@@ -12,7 +12,7 @@ import { DocIcon, PhoneIcon, PrintIcon, TruckIcon, WhatsAppIcon } from "@/compon
 import { useShippingLabel } from "@/components/useShippingLabel";
 import CreateShipmentButton from "@/components/CreateShipmentButton";
 import OrderTimeline from "@/components/OrderTimeline";
-import { STATUS_LABEL, STATUS_TONE, statusText, trackingMessage } from "@/lib/shipments";
+import { STATUS_TONE, statusText, trackingMessage } from "@/lib/shipments";
 import { fmtDate, orderCustomerName, orderPhone, paymentLabel, StatusPills } from "@/components/orderUi";
 import { useRole } from "@/components/Shell";
 

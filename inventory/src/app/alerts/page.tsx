@@ -198,7 +198,7 @@ export default function AlertsPage() {
                         {a.detail && <p className="mt-1 whitespace-pre-wrap text-taupe">{a.detail}</p>}
                         {i > 0 && <p className="mt-0.5 text-xs text-taupe">{new Date(a.created_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>}
                         {i === 0 && a.phone && (
-                          <a href={`https://wa.me/${a.phone.replace(/\D/g, "").replace(/^0/, "20")}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="-my-2 inline-block py-2 text-xs text-taupe underline">
+                          <a href={`https://wa.me/${a.phone.replace(/\D/g, "").replace(/^0/, "20")}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="-my-1 inline-flex min-h-10 items-center text-xs text-taupe underline">
                             Message {a.phone}
                           </a>
                         )}

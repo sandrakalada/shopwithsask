@@ -160,7 +160,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   }
   const visibleTabs = shippingOnly ? tabs.filter((t) => t.href === "/orders") : tabs;
 
-  const isPrint = pathname.startsWith("/labels");
   return (
     <RoleContext.Provider value={role}>
     <div className="min-h-dvh">

@@ -206,9 +206,9 @@ function Labels() {
           <span className="text-taupe">
             {chosen.length} of {rows.length} selected · {chosen.reduce((t, r) => t + r.copies, 0)} stickers
           </span>
-          <span className="flex gap-4 font-semibold text-caramel">
-            <button className="-my-2 py-2" onClick={() => setRows((l) => l.map((r) => (visible.includes(r) ? { ...r, selected: true } : r)))}>Select all</button>
-            <button className="-my-2 py-2" onClick={() => setRows((l) => l.map((r) => ({ ...r, selected: false })))}>None</button>
+          <span className="flex gap-1 font-semibold text-caramel">
+            <button className="-my-2 min-h-11 px-2" onClick={() => setRows((l) => l.map((r) => (visible.includes(r) ? { ...r, selected: true } : r)))}>Select all</button>
+            <button className="-my-2 min-h-11 px-2" onClick={() => setRows((l) => l.map((r) => ({ ...r, selected: false })))}>None</button>
           </span>
         </div>
 

@@ -4,7 +4,7 @@ import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
 import { egp } from "@/lib/pdf";

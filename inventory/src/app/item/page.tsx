@@ -13,8 +13,8 @@ import { pending, pendingDelta, usePending } from "@/lib/pending";
 import CostRow from "@/components/CostRow";
 import ProductStats from "@/components/ProductStats";
 import { colourOf } from "@/lib/lines";
-import { AdjustSheet, Header, Labeled, QtyPill, Stepper, Thumb, timeAgo, Toast } from "@/components/ui";
-import { MinusIcon, PlusIcon, PrintIcon } from "@/components/Icons";
+import { AdjustSheet, Header, Labeled, Stepper, Thumb, timeAgo, Toast } from "@/components/ui";
+import { PrintIcon } from "@/components/Icons";
 
 const TYPES = ["Dresses", "Tops", "Bottoms", "Vests", "Jackets", "Matching Set", "Beach Set", "Accessories", "Bags"];
 

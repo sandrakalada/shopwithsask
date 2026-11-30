@@ -31,7 +31,7 @@ export default function NokProblems() {
     <section className="card border-l-4 border-danger p-4 text-sm" role="alert">
       <div className="flex items-center justify-between gap-3">
         <p className="font-semibold text-danger">Nok problems ({rows.length})</p>
-        <button className="btn-plain min-h-9 px-3 text-[13px]" onClick={clear}>Mark as read</button>
+        <button className="btn-plain min-h-11 px-3 text-[13px]" onClick={clear}>Mark as read</button>
       </div>
       <ul className="mt-2 space-y-1.5">
         {rows.map((r) => (

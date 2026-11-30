@@ -31,19 +31,21 @@ export default function AlertWatcher() {
     };
   }, []);
 
-  // each pop up closes by itself after 10 seconds; a delivery stays until it is closed
+  // pop ups close by themselves after 8 seconds (they stay in Alerts); a delivery stays until it is closed
   useEffect(() => {
-    const first = fresh.find((a) => !isDelivered(a));
-    if (!first) return;
-    const id = first.id;
-    const t = setTimeout(() => alertStore.dismiss(id), 10_000);
+    const ids = fresh.filter((a) => !isDelivered(a)).map((a) => a.id);
+    if (!ids.length) return;
+    const t = setTimeout(() => ids.forEach((id) => alertStore.dismiss(id)), 8_000);
     return () => clearTimeout(t);
   }, [fresh]);
 
   if (!fresh.length) return null;
   const party = fresh.find(isDelivered);
+  // one pop up at a time so the page stays usable; the rest are counted and wait in Alerts
+  const shown = party ? [party] : fresh.slice(-1);
+  const more = fresh.length - shown.length;
   return (
-    <div className="no-print pointer-events-none fixed inset-x-0 top-0 z-[60] flex flex-col items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)]" aria-live="assertive">
+    <div className="no-print pointer-events-none fixed inset-x-0 top-0 z-[60] flex flex-col items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] lg:right-4 lg:left-auto lg:w-[420px] lg:items-end lg:px-0 lg:pt-16" aria-live="assertive">
       {party && (
         <div className="confetti pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
           {Array.from({ length: 40 }, (_, i) => (
@@ -51,14 +53,14 @@ export default function AlertWatcher() {
           ))}
         </div>
       )}
-      {fresh.map((a) => isDelivered(a) ? (
+      {shown.map((a) => isDelivered(a) ? (
         <div key={a.id} role="alert" className="pop-in pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl bg-success p-4 text-white shadow-xl">
           <Link href="/alerts" onClick={() => alertStore.dismiss(a.id)} className="min-w-0 flex-1">
             <p className="text-[17px] font-bold">Delivered {a.order_name}</p>
             <p className="truncate text-sm opacity-90">{[a.customer, a.total ? `${Math.round(Number(a.total)).toLocaleString("en-US")} EGP collected` : ""].filter(Boolean).join(" · ")}</p>
             <p className="truncate text-xs opacity-80">Comes in the next Monday transfer{a.created_at ? ` · ${new Date(a.created_at).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" })}` : ""}</p>
           </Link>
-          <button onClick={() => alertStore.dismiss(a.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/90 hover:bg-white/15" aria-label="Close">
+          <button onClick={() => alertStore.dismiss(a.id)} className="-m-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/90 hover:bg-white/15" aria-label="Close">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
@@ -74,13 +76,21 @@ export default function AlertWatcher() {
             </p>
             {a.detail && <p className="truncate text-xs text-taupe">{a.detail}</p>}
           </Link>
-          <button onClick={() => alertStore.dismiss(a.id)} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-taupe active:bg-sand" aria-label="Close">
+          <button onClick={() => alertStore.dismiss(a.id)} className="-m-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-taupe active:bg-sand" aria-label="Close">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
               <path d="M6 6l12 12M18 6 6 18" />
             </svg>
           </button>
         </div>
       ))}
+      {more > 0 && (
+        <div className="pointer-events-auto flex items-center gap-1 rounded-full bg-ink/90 py-1 pr-1 pl-3 text-sm text-white shadow-lg">
+          <Link href="/alerts" onClick={() => fresh.forEach((a) => alertStore.dismiss(a.id))} className="py-1.5 font-semibold">
+            +{more} more alert{more === 1 ? "" : "s"}
+          </Link>
+          <button onClick={() => fresh.forEach((a) => alertStore.dismiss(a.id))} className="min-h-9 rounded-full px-3 text-white/80 active:bg-white/15">Close all</button>
+        </div>
+      )}
     </div>
   );
 }

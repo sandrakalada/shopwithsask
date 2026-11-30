@@ -4,7 +4,7 @@ import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, WRITE_OFF } from "@/lib/db";
 import { productMatcher } from "@/lib/lines";

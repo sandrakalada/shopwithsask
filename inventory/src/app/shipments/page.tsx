@@ -9,10 +9,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db, type ShipmentStatus } from "@/lib/db";
 import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
-import { TruckIcon } from "@/components/Icons";
 import { STATUS_TONE, statusText } from "@/lib/shipments";
-import { showTags } from "@/components/orderUi";
-import CreateShipmentButton from "@/components/CreateShipmentButton";
 import NokProblems from "@/components/NokProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
 
