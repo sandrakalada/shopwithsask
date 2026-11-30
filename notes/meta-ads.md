@@ -667,3 +667,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-11-30 09:36 UTC check
 - Today: FB catalog 74 (5 ATC), NEW 36 (0), WARM paused at 101, POLKA 30 (0). One order today (#1441, email). Account used 3,805 of 5,000 (1,195 left).
+
+### 2026-11-30 12:36 UTC check
+- Today: FB catalog 154 (6 ATC, 2 pur), NEW 44 (0), POLKA 47 (0), WARM paused. New order #1442 Polka Dot Asymmetrical Maxi Dress 1,225 Cairo (FB catalog; 2 left). Account used 3,911 of 5,000 (1,089 left).
