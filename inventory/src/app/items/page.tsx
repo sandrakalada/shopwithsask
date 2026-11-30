@@ -18,7 +18,7 @@ import CostRow from "@/components/CostRow";
 import { useIncremental } from "@/components/useIncremental";
 import { MinusIcon, PlusIcon, PrintIcon, SearchIcon } from "@/components/Icons";
 
-type Filter = "all" | "in" | "low" | "out" | "nosku" | "nocost";
+type Filter = "all" | "in" | "low" | "out" | "nosku" | "nocost" | "draft" | "live";
 type View = "stock" | "costs" | "top";
 
 function Inventory() {
@@ -85,6 +85,8 @@ function Inventory() {
       if (filter === "low" && !vs.some((v) => v.quantity <= v.low_stock_at)) return false;
       if (filter === "nosku" && !vs.some((v) => !v.sku)) return false;
       if (filter === "nocost" && !vs.some((v) => v.cost == null)) return false;
+      if (filter === "draft" && p.status !== "DRAFT") return false;
+      if (filter === "live" && (p.status ?? "ACTIVE") !== "ACTIVE") return false;
       if (!term) return true;
       return (
         p.title.toLowerCase().includes(term) ||
@@ -170,8 +172,8 @@ function Inventory() {
 
   const filters: [Filter, string][] =
     view === "stock"
-      ? [["all", "All"], ["in", "In stock"], ["out", "Sold out"], ["nosku", "No SKU"]]
-      : [["all", "All"], ["in", "In stock"], ["nocost", "No cost"]];
+      ? [["all", "All"], ["in", "In stock"], ["out", "Sold out"], ["draft", "Drafts"], ["live", "Live"], ["nosku", "No SKU"]]
+      : [["all", "All"], ["in", "In stock"], ["draft", "Drafts"], ["live", "Live"], ["nocost", "No cost"]];
 
   return (
     <>
