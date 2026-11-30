@@ -628,4 +628,43 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 2026-11-29 09:35 UTC check: #1436 1,040 floral print open front jacket (6 October, FB catalog; still 1 Small left). Today NEW 109 / 0 ATC, WARM 67 / 0 ATC, FB catalog 86 / 3 ATC / 1 pur. New reel ads (shirt, crop top) in review. 14 new reels uploaded to Meta library (vids in scratchpad nv2/vids.json), waiting owner OK to swap out 10 loser ads.
 
 - 2026-11-29 owner "yes swap them": archived 10 loser ads (NEW+WARM leopard tote photo, NEW polka_a/polka_b, WARM polka_a, WARM suede_back, NEW colorful patchwork, WARM velvet top, NEW pom-pom vest, NEW maroon corset). Added 9 in-stock reels per ad set (silent, Meta music, EN+AR, SHOP_NOW, url_tags): NEW part1 / WARM part2 of corduroy jacket, abstract shirt, suede fringe vest, suede jacket, floral open front jacket, navy pinstripe set, tapestry vest, toucan puffer, embroidered boho jacket (restocked M). NEW 48 ads, WARM 50 (full). Skipped sold out: boho fringe vest, brown crochet vest, brown military vest, jungle jacket, patchwork quilted vest.
-2026-11-29 daily report: Nov 28 Meta 1,088 EGP (FB catalog 457 / 3 pur; WARM 307 / 1 pur 1,834; NEW 276 / 2 ATC / 0; Bags 48 / 0). Meta counted 4 (4,679). Shopify Nov 28: 4 orders 5,944, none with paid utm (3 Instagram organic, 1 direct 1,834 = WARM's purchase). Last 7 days Meta 5,819 EGP, Shopify Meta-paid 15 kept (19,035, ROAS 3.27) + 4 cancelled (21%); prior 7 days 5. NEW: no orders since Nov 26. Nothing paused.
+
+- 2026-11-29 12:35 UTC check: all new reel ads approved and active (NEW 48, WARM 50). No new orders since #1436. Today NEW 148 / 2 ATC, WARM 121 / 3 ATC, FB catalog 136 / 6 ATC / 1 pur. Spend limit 2,843 of 5,000.
+
+- 2026-11-29 owner "push the polka dot offer until end of november last call": built PAUSED ad set 52566746810120 "POLKA LAST CALL" in campaign 52564976948720 (Purchase, high-end circles, women, IG only, engagers not excluded, end_time 2026-11-30 21:59 UTC = Cairo midnight), budget set 150/day pending owner OK. Ads: 3 silent polka videos with offer text EN+AR (buy 1 get 2nd 50% off, automatic discount ends Nov 30) linking to /collections/polka-dot, plus light blue polka skirt and black polka shirt posts.
+
+- 2026-11-29 owner: moved 150 from NEW (250 -> 100/day, weakest ad set) to POLKA LAST CALL 52566746810120 (150/day, ACTIVE, ends 2026-11-30 21:59 UTC). Added polka denim jacket edit video (polka_jacket2+polka_a+polka_b, 16.9s silent, Meta music) ad 52566747253120 linking to the jacket. Total still 1,040/day until Dec 1, then NEW stays 100 unless owner changes.
+
+### 2026-11-29 15:35 UTC check
+- Today spend: FB catalog 188 (6 ATC, 1 purchase), NEW 168 (2 ATC), WARM 137 (5 ATC), POLKA LAST CALL 17 (74 impr, delivering). Account used 2,946 of 5,000 limit.
+- Orders since last check: #1437 Retro Colorblock Zip Jacket 1,150 (no utm, direct/organic). 1 unit left; floral open front jacket 1 left; ads kept. No issues, nothing paused.
+
+### 2026-11-29 18:35 UTC check
+- Today spend: FB catalog 254 (8 ATC, 2 purchases), NEW 198 (2 ATC), WARM 162 (5 ATC), POLKA LAST CALL 42 (222 impr). Account used 3,097 of 5,000.
+- New orders: #1438 Boho Maxi Skirt 1,015 Maadi (FB catalog); #1439 Embroidered Suede Jacket 1,935 New Nozha (IG link in bio). Suede jacket now sold out: paused 11 live suede ads (6 NEW, 5 WARM) plus 1 in paused CART RT.
+
+### 2026-11-29 evening: faded reel videos colour fixed
+- Owner flagged faded colours (source files themselves were washed out). Measured all live video ads; 13 reels were faded (all "part2" reels plus floral p1, navy p1, blue striped p1, toucan p1). Graded from the 1080x1920 originals (ffmpeg eq contrast/saturation, no upscaling, silent, crf 16), uploaded, new creatives with same text/link/url_tags + Meta music, 17 ads swapped in NEW and WARM (old ads archived). Scripts: scratchpad fix/.
+- Paused 2 live Bermuda shorts video ads (summer item, cold season rule).
+
+### 2026-11-29 21:35 UTC check
+- Today spend: FB catalog 369 (11 ATC, 3 pur), NEW 236 (3 ATC), WARM 285 (7 ATC, 1 pur), POLKA 70 (0 ATC). Account used 3,389 of 5,000 (1,611 left; reminded owner).
+- New order #1440 Sage Military Vest 1,335 New Cairo (FB catalog); vest now sold out, no live API ads used it (catalog drops it automatically). Today 6 orders 7,475 (4 from FB catalog).
+
+### 2026-11-30 00:36 UTC check
+- Day (Nov 29 acct time) spend: FB catalog 418, NEW 243, WARM 323, POLKA 91 (0 ATC). No new orders. Account used 3,517 of 5,000 (1,483 left; reminded owner).
+
+### 2026-11-30 03:36 UTC check
+- New account day just started (01:36 acct time): spend 13 total, no orders overnight, no issues. Account used 3,575 of 5,000 (1,425 left; owner reminded to reset).
+
+### 2026-11-30 06:36 UTC check
+- Spend so far today: FB catalog 25, NEW 12, WARM 86, POLKA 11; no ATC yet. Account used 3,694 of 5,000 (1,306 left).
+- Order #1441 Leopard Print Mini Skirt 815, 6th of October, from Shopify email "We missed you, 100 EGP off". Skirt now sold out; no live API ads used it.
+
+### 2026-11-30 08:10 UTC: Monday loser verdict (owner pre-approved)
+- Nov 23 to 29, Shopify last-click orders (excl. cancelled): FB catalog ~17 orders on 2,616 spend (clear winner); NEW 2 orders 3,745 on 1,700 (#1417, #1420); WARM 1 order 2,050 on 1,803 (#1403; plus 2 first-touch assists #1414, #1422 that converted via catalog; #1419 cancelled).
+- Paused WARM 52564976965920 (250/day). Budget not moved. Live daily total now 790 (catalog 540, NEW 100, POLKA 150 until tonight; 640 after POLKA ends).
+
+### 2026-11-30 09:36 UTC check
+- Today: FB catalog 74 (5 ATC), NEW 36 (0), WARM paused at 101, POLKA 30 (0). One order today (#1441, email). Account used 3,805 of 5,000 (1,195 left).
+2026-11-30 daily report: Nov 29 Meta 1,126 EGP (catalog 457 / 3 pur; WARM 328 / 1 pur; NEW 247 / 3 ATC / 0; POLKA 94 / 0 ATC). Meta 4 = Shopify 4 Meta-paid (4,205); store 6 orders 7,290. Last 7 days Meta 6,420 EGP, Shopify Meta-paid 18 kept (22,355, ROAS 3.48) + 3 cancelled (14%); prior 7 days 5. Account spending limit: 1,195 of 5,000 left (~1 day at current spend). Nothing paused by this report.
