@@ -660,3 +660,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-11-30 06:36 UTC check
 - Spend so far today: FB catalog 25, NEW 12, WARM 86, POLKA 11; no ATC yet. Account used 3,694 of 5,000 (1,306 left).
 - Order #1441 Leopard Print Mini Skirt 815, 6th of October, from Shopify email "We missed you, 100 EGP off". Skirt now sold out; no live API ads used it.
+
+### 2026-11-30 08:10 UTC: Monday loser verdict (owner pre-approved)
+- Nov 23 to 29, Shopify last-click orders (excl. cancelled): FB catalog ~17 orders on 2,616 spend (clear winner); NEW 2 orders 3,745 on 1,700 (#1417, #1420); WARM 1 order 2,050 on 1,803 (#1403; plus 2 first-touch assists #1414, #1422 that converted via catalog; #1419 cancelled).
+- Paused WARM 52564976965920 (250/day). Budget not moved. Live daily total now 790 (catalog 540, NEW 100, POLKA 150 until tonight; 640 after POLKA ends).
