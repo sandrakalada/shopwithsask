@@ -656,3 +656,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-11-30 03:36 UTC check
 - New account day just started (01:36 acct time): spend 13 total, no orders overnight, no issues. Account used 3,575 of 5,000 (1,425 left; owner reminded to reset).
+
+### 2026-11-30 06:36 UTC check
+- Spend so far today: FB catalog 25, NEW 12, WARM 86, POLKA 11; no ATC yet. Account used 3,694 of 5,000 (1,306 left).
+- Order #1441 Leopard Print Mini Skirt 815, 6th of October, from Shopify email "We missed you, 100 EGP off". Skirt now sold out; no live API ads used it.
