@@ -544,6 +544,18 @@ function orderRow(o: any) {
   };
 }
 
+/** Turn a draft product ACTIVE on the website (only from the owner's "Push to live" button). */
+async function publishProduct(productId: string) {
+  const { data: p, error } = await admin.from("products").select("id, shopify_product_id, title").eq("id", productId).maybeSingle();
+  if (error) throw error;
+  if (!p?.shopify_product_id) throw new Error("This product is not on Shopify");
+  const d = await gql(`mutation($id: ID!) { productUpdate(product: { id: $id, status: ACTIVE }) { product { status handle } userErrors { message } } }`, { id: gid("Product", p.shopify_product_id) });
+  const err = d.productUpdate.userErrors?.[0]?.message;
+  if (err) throw new Error(err);
+  await admin.from("products").update({ status: "ACTIVE", handle: d.productUpdate.product.handle, updated_at: new Date().toISOString() }).eq("id", p.id);
+  return { status: "ACTIVE", handle: d.productUpdate.product.handle };
+}
+
 /** Delete a product from Shopify for good and hide it in the app. Sales history and stock movements stay. */
 async function deleteProduct(productId: string) {
   const { data: p, error } = await admin.from("products").select("id, shopify_product_id, title").eq("id", productId).maybeSingle();
@@ -1456,6 +1468,7 @@ Deno.serve(async (req) => {
     if (action === "returns-sync") return json(await returnsSync());
     if (action === "return-status") return json(await returnStatus(String(body.id), String(body.status)));
     if (action === "delete-product") return json(await deleteProduct(String(body.productId))); // the app asks the owner to confirm first
+    if (action === "publish-product") return json(await publishProduct(String(body.productId))); // owner's own tap on "Push to live", confirmed in the app
     return json({ error: "unknown action" }, 400);
   } catch (e) {
     console.error(e);
