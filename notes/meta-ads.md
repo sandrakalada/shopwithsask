@@ -676,3 +676,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-11-30 18:10 UTC
 - Owner: keep FB catalog running until end of December. Set ad set 52565506125520 end_time 2026-12-31T21:59Z (midnight Cairo). Budget unchanged 540/day.
+
+### 2026-11-30 18:40 UTC: owner restructure
+- Owner reset the spending limit (amount_spent 0 of 5,000). Paused NEW 52564976960720 and POLKA 52566746810120 (WARM already paused). Only FB catalog left.
+- New IG catalog: campaign 52567105258520 "SWS | Catalog | IG Stories + Reels | Egypt | Dec 2026" (CBO 250/day, OUTCOME_SALES, catalog 1647854970337416), ad set 52567105328120 (Purchase on pixel, product set 1646945297477460, same high-end circles and women 20-45 targeting as FB catalog, IG story + reels only so it does not overlap the FB catalog's IG feed; Explore placement is deprecated in API v24), ad 52567105344520 reusing the FB catalog creative 1130677866486407 (EN+AR text, url_tags). End 2026-12-31. Scripts: scratchpad igcat/.
