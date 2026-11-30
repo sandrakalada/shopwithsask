@@ -673,3 +673,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-11-30 15:35 UTC check
 - Today: FB catalog 205 (7 ATC, 2 pur), NEW 47 (0), POLKA 65 (0), WARM paused. No new orders since #1442. Account used 3,984 of 5,000 (1,016 left).
+
+### 2026-11-30 18:10 UTC
+- Owner: keep FB catalog running until end of December. Set ad set 52565506125520 end_time 2026-12-31T21:59Z (midnight Cairo). Budget unchanged 540/day.
