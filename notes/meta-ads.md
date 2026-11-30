@@ -683,3 +683,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-11-30 18:36 UTC check
 - FB catalog 281 today (8 ATC, 2 pur). IG catalog approved and delivering: 37 spent, 73 impr. No new orders since #1442. Limit used 31 of 5,000 since reset.
+
+### 2026-11-30 21:36 UTC check (last 3-hour check; task disabled as planned)
+- FB catalog 375 today (11 ATC, 2 pur), IG catalog 83 (3 ATC). No new orders since #1442. Today 2 orders 2,040 (1 FB catalog, 1 email). Next: Dec 1 retargeting reminder, Dec 3 verdict.
