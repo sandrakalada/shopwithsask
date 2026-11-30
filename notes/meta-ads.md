@@ -653,3 +653,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-11-30 00:36 UTC check
 - Day (Nov 29 acct time) spend: FB catalog 418, NEW 243, WARM 323, POLKA 91 (0 ATC). No new orders. Account used 3,517 of 5,000 (1,483 left; reminded owner).
+
+### 2026-11-30 03:36 UTC check
+- New account day just started (01:36 acct time): spend 13 total, no orders overnight, no issues. Account used 3,575 of 5,000 (1,425 left; owner reminded to reset).
