@@ -667,4 +667,27 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-11-30 09:36 UTC check
 - Today: FB catalog 74 (5 ATC), NEW 36 (0), WARM paused at 101, POLKA 30 (0). One order today (#1441, email). Account used 3,805 of 5,000 (1,195 left).
-2026-11-30 daily report: Nov 29 Meta 1,126 EGP (catalog 457 / 3 pur; WARM 328 / 1 pur; NEW 247 / 3 ATC / 0; POLKA 94 / 0 ATC). Meta 4 = Shopify 4 Meta-paid (4,205); store 6 orders 7,290. Last 7 days Meta 6,420 EGP, Shopify Meta-paid 18 kept (22,355, ROAS 3.48) + 3 cancelled (14%); prior 7 days 5. Account spending limit: 1,195 of 5,000 left (~1 day at current spend). Nothing paused by this report.
+
+### 2026-11-30 12:36 UTC check
+- Today: FB catalog 154 (6 ATC, 2 pur), NEW 44 (0), POLKA 47 (0), WARM paused. New order #1442 Polka Dot Asymmetrical Maxi Dress 1,225 Cairo (FB catalog; 2 left). Account used 3,911 of 5,000 (1,089 left).
+
+### 2026-11-30 15:35 UTC check
+- Today: FB catalog 205 (7 ATC, 2 pur), NEW 47 (0), POLKA 65 (0), WARM paused. No new orders since #1442. Account used 3,984 of 5,000 (1,016 left).
+
+### 2026-11-30 18:10 UTC
+- Owner: keep FB catalog running until end of December. Set ad set 52565506125520 end_time 2026-12-31T21:59Z (midnight Cairo). Budget unchanged 540/day.
+
+### 2026-11-30 18:40 UTC: owner restructure
+- Owner reset the spending limit (amount_spent 0 of 5,000). Paused NEW 52564976960720 and POLKA 52566746810120 (WARM already paused). Only FB catalog left.
+- New IG catalog: campaign 52567105258520 "SWS | Catalog | IG Stories + Reels | Egypt | Dec 2026" (CBO 250/day, OUTCOME_SALES, catalog 1647854970337416), ad set 52567105328120 (Purchase on pixel, product set 1646945297477460, same high-end circles and women 20-45 targeting as FB catalog, IG story + reels only so it does not overlap the FB catalog's IG feed; Explore placement is deprecated in API v24), ad 52567105344520 reusing the FB catalog creative 1130677866486407 (EN+AR text, url_tags). End 2026-12-31. Scripts: scratchpad igcat/.
+
+### 2026-11-30 18:36 UTC check
+- FB catalog 281 today (8 ATC, 2 pur). IG catalog approved and delivering: 37 spent, 73 impr. No new orders since #1442. Limit used 31 of 5,000 since reset.
+
+### 2026-11-30 21:36 UTC check (last 3-hour check; task disabled as planned)
+- FB catalog 375 today (11 ATC, 2 pur), IG catalog 83 (3 ATC). No new orders since #1442. Today 2 orders 2,040 (1 FB catalog, 1 email). Next: Dec 1 retargeting reminder, Dec 3 verdict.
+
+### 2026-12-01 08:10 UTC: November retargeting built PAUSED (owner's Nov 28 ask)
+- Audiences: IG engagers 30d 52567266150520, FB page engagers 30d 52567266174320, cart/checkout no purchase 30d 52565583013920, purchasers 30d 52567266177120 (excluded).
+- Campaign 52567266178720 "SWS | Retargeting | Nov engagers + cart no purchase | IG + FB Feed | Dec 2026" (catalog sales, CBO placeholder 100/day, PAUSED), ad set 52567266192320 (women 20-45, Egypt residents, IG feed + FB feed, Purchase, Advantage+ off, ends Dec 31), ad 52567266210920 = in-stock catalog creative (shows boho maxi skirt, in-stock jackets etc. dynamically). Single-post creatives cannot run in a catalog campaign (Missing Product Set). Waiting for owner's budget. Reminded owner about the bulk email.
+2026-12-01 daily report: Nov 30 Meta 818 EGP (catalog 457 / 19 ATC / Meta 5 pur; IG Stories+Reels 118 / 3 ATC; WARM 101 / 0; POLKA 84 / 0 (offer ended); NEW 58 / 1). Meta counted 5 (7,230) vs Shopify 2 Meta-paid (4,125); store 3 orders 4,940. Last 7 days Meta 6,687 EGP, Shopify Meta-paid 20 kept (27,420, ROAS 4.10) + 3 cancelled (13%). Spending limit reset for December (92 of 5,000 used). Nothing paused.
