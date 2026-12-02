@@ -8,7 +8,7 @@ import { elementToImage, imagesToPdf, preparePrint, qrDataUrl } from "@/lib/pdf"
 import { loadAwb } from "@/lib/awb";
 import ShippingLabel, { shipmentNumber, type LabelStore } from "./ShippingLabel";
 
-/** Our own label is retired: the label is always Nok's AWB (owner's decision). */
+/** Our own label is retired: the label is always the courier's (Bosta) label. */
 const OWN_LABEL = false;
 
 /** Draws the 100 x 150 mm label off-screen as soon as the data is there,
@@ -21,10 +21,10 @@ export function useShippingLabel(order: Order | null | undefined, shipment?: Shi
   const sig = order ? JSON.stringify([order.id, order.updated_at, shipment?.updated_at, shipment?.tracking, shipment?.cod_amount, shipment?.recipient, shipment?.courier, shipment?.pieces, shipment?.contents, shipment?.awb_path]) : "";
 
   const awbPath = shipment?.awb_path ?? null;
-  // Bosta label prints on A5 paper, Nok on 100 x 150 mm
-  const [pw, ph] = /bosta/i.test(shipment?.courier ?? "") ? [148, 210] : [100, 150];
+  // Bosta label prints on A5 paper
+  const [pw, ph] = [148, 210];
 
-  // Nok Courier AWB uploaded: that is the label
+  // courier label saved: that is the label
   useEffect(() => {
     if (!awbPath) return;
     let cancelled = false;
@@ -88,6 +88,6 @@ export function useShippingLabel(order: Order | null | undefined, shipment?: Shi
       </div>
     ) : null;
 
-  // waiting = a Nok AWB exists and is loading; otherwise there is no label until "Create in Nok"
+  // waiting = a label exists and is loading; otherwise there is no label until the shipment is created in Bosta
   return { label, offscreen, tracking, labelWaiting: !!awbPath && !label };
 }

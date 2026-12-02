@@ -1,12 +1,12 @@
 import type { Order, Shipment } from "./db";
-import { isDelivered, isFailedAttempt, isOutForDelivery, isReturned } from "./nokStatus";
+import { isDelivered, isFailedAttempt, isOutForDelivery, isReturned } from "./courierStatus";
 
 export type StepState = "done" | "now" | "todo" | "bad" | "skip";
 export type Step = { key: string; label: string; state: StepState; note?: string; at?: string | null };
 
 const has = (o: Order, re: RegExp) => (o.tags ?? []).some((t) => re.test(t));
 
-/** The order's journey, from placed to paid, worked out from Shopify tags, the Nok shipment and the payment. */
+/** The order's journey, from placed to paid, worked out from Shopify tags, the Bosta shipment and the payment. */
 export function orderSteps(o: Order, sh?: Shipment | null): Step[] {
   const n = (sh?.nok_status ?? "").toLowerCase();
   const cancelled = !!o.cancelled_at;

@@ -5,11 +5,11 @@ import { autoBostaShipment } from "./bosta";
 export type CourierResult = { ok: boolean; text: string } | null;
 
 /** Shipping companies the owner can choose from when tapping "Create shipment".
- * To add a company: add an entry here with its short name (shown in brackets, e.g. "Shipment created (NOK)")
+ * To add a company: add an entry here with its short name (shown in brackets, e.g. "Shipment created (Bosta)")
  * and a create() that books the shipment, or returns null to open the shipment page for that company. */
 export type Courier = {
   id: string;
-  name: string; // short name shown in the app, e.g. "NOK"
+  name: string; // short name shown in the app, e.g. "Bosta"
   fullName: string; // saved on the shipment (shipments.courier)
   note: string; // one line under the name in the chooser
   create: (order: Order, onStep: (s: string | null) => void) => Promise<CourierResult>;
@@ -30,7 +30,6 @@ export const COURIERS: Courier[] = [
         : { ok: true, text: `${order.name} created (Bosta): ${r.saved.tracking}${where ? ` · ${where}` : ""}. Label ready.` };
     },
   },
-  // Nok Courier is no longer used (moved to Bosta in Dec 2026); its code stays in nokShip.ts for old shipments.
 ];
 
 export const courierById = (id: string) => COURIERS.find((c) => c.id === id);

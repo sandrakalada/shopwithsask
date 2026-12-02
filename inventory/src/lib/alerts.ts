@@ -5,8 +5,8 @@ import { supabase } from "./supabase";
 /** WhatsApp order flow alerts: unread count for the menu badge and new ones for the pop up. */
 export type AlertRow = { id: number; created_at: string; order_name: string; customer: string | null; kind: string; detail: string | null; total?: number | null };
 
-type State = { unseen: number; fresh: AlertRow[]; nokProblems: number };
-let state: State = { unseen: 0, fresh: [], nokProblems: 0 };
+type State = { unseen: number; fresh: AlertRow[]; shipProblems: number };
+let state: State = { unseen: 0, fresh: [], shipProblems: 0 };
 const listeners = new Set<() => void>();
 const set = (s: Partial<State>) => {
   state = { ...state, ...s };
@@ -28,9 +28,9 @@ export const alertStore = {
   },
 };
 
-/** Nok delivered (first time): green celebration that stays until it is closed, even if the app was shut. */
+/** Delivered (first time): green celebration that stays until it is closed, even if the app was shut. */
 export const isDeliveredAlert = (a: { kind: string; detail: string | null }) =>
-  /^(?:Nok|Bosta): Delivered$/i.test(a.kind.trim()) || (/^(?:Nok|Bosta): Delivered/i.test(a.kind) && !/Was Delivered/i.test(a.detail ?? ""));
+  /^Bosta: Delivered$/i.test(a.kind.trim()) || (/^Bosta: Delivered/i.test(a.kind) && !/Was Delivered/i.test(a.detail ?? ""));
 const CLOSED = "sask-delivered-closed";
 function closedDelivered() {
   try { return new Set<number>(JSON.parse(localStorage.getItem(CLOSED) ?? "[]")); } catch { return new Set<number>(); }
@@ -64,7 +64,7 @@ export async function checkAlerts() {
   const keep = [...state.fresh, ...add];
   // keep every delivery pop up, and the latest 3 others
   const others = keep.filter((a) => !isDeliveredAlert(a)).slice(-3);
-  set({ unseen: rows.length, nokProblems: rows.filter((r) => /^(Nok|Bosta) problem$/.test(r.kind)).length, fresh: keep.filter((a) => isDeliveredAlert(a) || others.includes(a)) });
+  set({ unseen: rows.length, shipProblems: rows.filter((r) => /^Bosta problem$/.test(r.kind)).length, fresh: keep.filter((a) => isDeliveredAlert(a) || others.includes(a)) });
   if (add.some(isDeliveredAlert)) celebrate();
   else if (add.length) chime();
 }

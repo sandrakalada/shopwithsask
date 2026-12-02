@@ -2,9 +2,19 @@
 
 import type { Order, Shipment } from "./db";
 import { shopify } from "./sync";
-import { nokDescription, pdfFile } from "./nok";
 import { uploadAwb } from "./awb";
 import { newShipmentForOrder, saveShipment, sendToShopify } from "./shipments";
+
+export const pdfFile = (b64: string, name: string) => {
+  const bin = atob(b64);
+  const a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return new File([a], name, { type: "application/pdf" });
+};
+
+/** What is in the parcel, for the courier: "Title, Size x1 + ..." */
+export const parcelDescription = (o: Order | null | undefined, contents: string | null) =>
+  (o ? o.line_items.map((l) => `${l.title}${l.variant_title && l.variant_title !== "Default Title" ? `, ${l.variant_title}` : ""} x${l.quantity}`).join(" + ") : contents ?? "").slice(0, 250);
 
 export const BOSTA = "Bosta";
 
@@ -28,7 +38,7 @@ export async function createBostaShipment(base: Shipment, order: Order | null | 
   const c = (await shopify("bosta-create", {
     shipment: {
       orderName: base.order_name, name: r.name, phone: r.phone, address, province: r.province ?? "", cod: base.cod_amount,
-      description: o.description ?? nokDescription(order, base.contents), quantity: qty || 1, comment: base.note ?? "", cityId: o.cityId, districtId: o.districtId,
+      description: o.description ?? parcelDescription(order, base.contents), quantity: qty || 1, comment: base.note ?? "", cityId: o.cityId, districtId: o.districtId,
     },
   })) as unknown as BostaCreated;
   if (c.needArea) return null;

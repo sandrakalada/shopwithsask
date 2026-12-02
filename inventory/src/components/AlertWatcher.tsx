@@ -6,12 +6,12 @@ import { alertStore, checkAlerts, isDeliveredAlert, unlockSound } from "@/lib/al
 
 export const useAlerts = () => useSyncExternalStore(alertStore.subscribe, alertStore.get, alertStore.server);
 
-const isBad = (kind: string) => kind.startsWith("Cancelled") || /^(Nok|Bosta) problem$/.test(kind) || /^(?:Nok|Bosta): .*(undeliver|return|cancel|lost|damage|pending|refus|unsuccess|fail|attempt)/i.test(kind);
-const tone = (kind: string) => (isBad(kind) ? "border-red-400 bg-red-50" : kind.startsWith("Change") || kind.endsWith("request") ? "border-amber-300" : /^(Nok|Bosta)/.test(kind) ? "border-sky-300" : "border-emerald-300");
-/** delivered by Nok (first time): green celebration */
+const isBad = (kind: string) => kind.startsWith("Cancelled") || /^Bosta problem$/.test(kind) || /^Bosta: .*(undeliver|return|cancel|lost|damage|pending|refus|unsuccess|fail|attempt)/i.test(kind);
+const tone = (kind: string) => (isBad(kind) ? "border-red-400 bg-red-50" : kind.startsWith("Change") || kind.endsWith("request") ? "border-amber-300" : /^Bosta/.test(kind) ? "border-sky-300" : "border-emerald-300");
+/** delivered (first time): green celebration */
 const isDelivered = isDeliveredAlert;
 const isReturn = (kind: string) => kind === "Return request" || kind === "Exchange request";
-const title = (kind: string) => (/^(Nok|Bosta|Usage)/.test(kind) || kind.startsWith("Payment") || isReturn(kind) ? kind : `WhatsApp: ${kind}`);
+const title = (kind: string) => (/^(Bosta|Usage)/.test(kind) || kind.startsWith("Payment") || isReturn(kind) ? kind : `WhatsApp: ${kind}`);
 const CONFETTI = ["#1f7a4d", "#9e7856", "#f2c94c", "#56ccf2", "#eb5757", "#27ae60"];
 
 /** Checks for new WhatsApp alerts every 15 seconds while the app is open; shows a pop up and plays a sound. */

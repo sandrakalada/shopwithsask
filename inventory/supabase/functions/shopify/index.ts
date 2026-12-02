@@ -1040,321 +1040,17 @@ async function fulfillOrder(orderId: string, t: { company?: string; number?: str
   return { fulfilled: true };
 }
 
-/* ---------- Nok Courier tracking: every hour, read each open shipment's public status page ---------- */
+/* ---------- courier status helpers ---------- */
 
-const NOK_TRACK = "https://ots.nokcourier.com/shipment-status/?q=";
-const NOK_DONE = /settled|returned|lost|damage|cancel/i;
 
-const stripTags = (h: string) => h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-
-function parseNok(html: string) {
-  const pill = html.match(/class="status-pill[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
-  if (!pill) return null;
-  const status = stripTags(pill[1]);
-  const loc = html.match(/fa-location-dot[^>]*><\/i>([^<]*)</i)?.[1]?.trim() ?? null;
-  const msg = html.match(/class="alert alert-light[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
-  return { status, location: loc, message: msg ? stripTags(msg[1]) : null };
-}
-
-/** Nok status -> the app's own shipment status */
-function appStatus(nok: string, current: string) {
-  const n = nok.toLowerCase();
+/** Courier status -> the app's own shipment status */
+function appStatus(st: string, current: string) {
+  const n = st.toLowerCase();
   if (/ready to return|returned|return/.test(n)) return "returned";
   if (/unsuccess|failed|attempt|not delivered|postpon|reschedul/.test(n)) return "picked_up"; // failed attempt: still with the courier
   if (/\bdelivered\b/.test(n) && !/out for|undeliver|ready for/.test(n) || /settled|cashier|operation/.test(n)) return "delivered";
   if (/out for delivery|transit|ready for delivery|hub|picked/.test(n)) return "picked_up";
   return current;
-}
-
-async function nokStatus() {
-  const since = new Date(Date.now() - 60 * 86400_000).toISOString();
-  const { data: rows, error } = await admin
-    .from("shipments")
-    .select("id, order_id, order_name, tracking, status, cod_amount, recipient, nok_status")
-    .ilike("courier", "nok%")
-    .gte("created_at", since)
-    .not("status", "eq", "cancelled");
-  if (error) throw error;
-  let checked = 0, changed = 0;
-  for (const r of rows ?? []) {
-    if (!/^\d{6,}$/.test(r.tracking ?? "") || (r.nok_status && NOK_DONE.test(r.nok_status))) continue;
-    try {
-      const res = await fetch(NOK_TRACK + encodeURIComponent(r.tracking), { headers: { "user-agent": "Mozilla/5.0 (inventory status check)" } });
-      if (!res.ok) { await nokIssue(`Status check for AWB ${r.tracking} failed: Nok answered ${res.status}.`, r); continue; }
-      const p = parseNok(await res.text());
-      checked++;
-      if (!p) { await nokIssue(`Could not read the status of AWB ${r.tracking} on Nok's tracking page.`, r); continue; }
-      const now = new Date().toISOString();
-      const patch: Record<string, unknown> = { nok_checked_at: now, nok_location: p.location };
-      if (p.status !== r.nok_status) {
-        patch.nok_status = p.status;
-        patch.status = appStatus(p.status, r.status);
-        patch.updated_at = now;
-        changed++;
-        if (r.nok_status) await admin.from("wa_alerts").insert({
-          order_name: r.order_name ?? r.tracking,
-          order_id: r.order_id,
-          customer: r.recipient?.name ?? null,
-          phone: r.recipient?.phone ?? null,
-          total: r.cod_amount,
-          kind: `Nok: ${p.status}`,
-          detail: [`Was ${r.nok_status}`, p.location, p.message, `AWB ${r.tracking}`].filter(Boolean).join(" · "),
-        });
-      }
-      await admin.from("shipments").update(patch).eq("id", r.id);
-    } catch (e) {
-      console.error("nok", r.tracking, String(e));
-      await nokIssue(`Status check for AWB ${r.tracking} failed: ${String((e as Error).message ?? e)}`, r);
-    }
-    await new Promise((ok) => setTimeout(ok, 400)); // gentle on their site
-  }
-  return { checked, changed };
-}
-
-/** Anything that stops Nok work becomes an alert in the app (pop-up + Alerts page), once per 6 hours per problem. */
-async function nokIssue(detail: string, ref?: { order_name?: string | null; order_id?: string | null; customer?: string | null }) {
-  try {
-    const since = new Date(Date.now() - 6 * 3600_000).toISOString();
-    const text = detail.slice(0, 500);
-    const { data } = await admin.from("wa_alerts").select("id").eq("kind", "Nok problem").eq("detail", text).gte("created_at", since).limit(1);
-    if (data?.length) return;
-    await admin.from("wa_alerts").insert({ kind: "Nok problem", detail: text, order_name: ref?.order_name ?? "Nok", order_id: ref?.order_id ?? null, customer: ref?.customer ?? null });
-  } catch (e) {
-    console.error("nokIssue", String(e));
-  }
-}
-
-/* ---------- Nok portal session (login saved as server secrets NOK_USERNAME / NOK_PASSWORD; never returned) ---------- */
-const NOK = "https://ots.nokcourier.com";
-class NokSession {
-  jar = new Map<string, string>();
-  cookie() { return [...this.jar].map(([k, v]) => `${k}=${v}`).join("; "); }
-  keep(res: Response) {
-    const all = (res.headers as any).getSetCookie?.() ?? (res.headers.get("set-cookie") ? [res.headers.get("set-cookie")] : []);
-    for (const c of all) { const [kv] = String(c).split(";"); const i = kv.indexOf("="); if (i > 0) this.jar.set(kv.slice(0, i).trim(), kv.slice(i + 1).trim()); }
-  }
-  async get(path: string) {
-    const res = await fetch(NOK + path, { headers: { cookie: this.cookie(), "user-agent": "Mozilla/5.0" }, redirect: "manual" });
-    this.keep(res);
-    return { status: res.status, location: res.headers.get("location"), html: await res.text() };
-  }
-  async post(path: string, form: Record<string, string>, referer = NOK + path) {
-    const res = await fetch(NOK + path, {
-      method: "POST",
-      headers: { cookie: this.cookie(), "content-type": "application/x-www-form-urlencoded", referer, "x-csrftoken": this.jar.get("csrftoken") ?? "", "user-agent": "Mozilla/5.0" },
-      body: new URLSearchParams(form).toString(),
-      redirect: "manual",
-    });
-    this.keep(res);
-    return { status: res.status, location: res.headers.get("location"), html: await res.text() };
-  }
-  async login() {
-    const user = Deno.env.get("NOK_USERNAME"), pass = Deno.env.get("NOK_PASSWORD");
-    if (!user || !pass) throw new Error("Nok login not saved (NOK_USERNAME / NOK_PASSWORD)");
-    const page = await this.get("/accounts/login/?next=/");
-    const csrf = page.html.match(/name="csrfmiddlewaretoken" value="([^"]+)"/)?.[1] ?? "";
-    const r = await this.post("/accounts/login/?next=/", { csrfmiddlewaretoken: csrf, next: "/", username: user, password: pass }, NOK + "/accounts/login/?next=/");
-    const ok = r.status === 302 && !/login/.test(r.location ?? "");
-    if (!ok) throw new Error("Nok login failed: check the username and password");
-    return true;
-  }
-}
-
-/** Nok REST API (key saved as server secret NOK_API_KEY; never returned). */
-async function nokApi(path: string, init: { method?: string; body?: unknown } = {}) {
-  const key = Deno.env.get("NOK_API_KEY");
-  if (!key) throw new Error("NOK_API_KEY not saved");
-  const res = await fetch(NOK + path, {
-    method: init.method ?? "GET",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json", accept: "application/json" },
-    body: init.body === undefined ? undefined : JSON.stringify(init.body),
-  });
-  const text = await res.text();
-  let data: any = text;
-  try { data = JSON.parse(text); } catch {}
-  if (!res.ok) throw new Error(`Nok ${path} ${res.status}: ${typeof data === "string" ? data.slice(0, 200) : JSON.stringify(data).slice(0, 300)}`);
-  return data;
-}
-
-const NOK_SUBACCOUNT = 275; // Shop With Sask
-const NOK_PRODUCT_TYPE = 1; // Lines
-
-async function nokZones(governorateId: number) {
-  const d = await nokApi(`/governorates/${Number(governorateId)}/zones/`);
-  return d.results ?? [];
-}
-
-const b64 = (buf: ArrayBuffer) => {
-  let s = "";
-  const a = new Uint8Array(buf);
-  for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode(...a.subarray(i, i + 0x8000));
-  return btoa(s);
-};
-
-/** The AWB PDF from the portal (the same file as "Print AWB"). */
-async function nokAwbPdf(shipmentId: number) {
-  const ses = new NokSession();
-  await ses.login();
-  const res = await fetch(`${NOK}/sender/shipment/${Number(shipmentId)}/awb/`, { headers: { cookie: ses.cookie(), "user-agent": "Mozilla/5.0" } });
-  const buf = await res.arrayBuffer();
-  if (!res.ok || !(res.headers.get("content-type") ?? "").includes("pdf")) throw new Error(`AWB PDF not available (${res.status})`);
-  return b64(buf);
-}
-
-type NokShipmentInput = {
-  orderName: string; description: string; quantity?: number; governorateId: number; zoneId: number;
-  name: string; address: string; phone: string; phone2?: string; cod: number; comment?: string;
-};
-
-/** One tap: create the shipment (AWB right away), put it into today's open pickup (Nok opens a new one
- * only when none is open), then fetch the AWB PDF. Never creates the same order twice. */
-async function nokCreate(i: NokShipmentInput) {
-  const ref = String(i.orderName ?? "").replace(/\D/g, "");
-  if (!ref || !i.governorateId || !i.zoneId || !i.name || !i.phone || !i.address) throw new Error("Missing name, phone, address, governorate or zone");
-  // already in Nok? reuse it
-  const drafts = (await nokApi("/draft-shipments/")).results ?? [];
-  let draft = drafts.find((d: any) => String(d.reference_number) === ref);
-  if (!draft) {
-    const r = await nokApi("/draft-shipments/", {
-      method: "POST",
-      body: {
-        item_description: String(i.description).slice(0, 250), quantity: Math.max(1, Number(i.quantity) || 1), weight: 1,
-        governorate_id: Number(i.governorateId), zone_id: Number(i.zoneId), billing_product_type: NOK_PRODUCT_TYPE,
-        Receiver_name: i.name, Receiver_company_name: "", Receiver_address: i.address, Receiver_contact_1: i.phone,
-        Receiver_contact_2: i.phone2 ?? "", Receiver_email: "", initial_cash: Math.max(0, Math.round(Number(i.cod) || 0)),
-        visa: 0, visa_installment: 0, bank_name: null, comment: i.comment ?? "", reference_number: ref,
-      },
-    });
-    draft = { id: r.data.id, air_way_bill: r.data.air_way_bill, converted: false, converted_shipment_id: null };
-  }
-  let shipmentId = draft.converted_shipment_id as number | null;
-  let pickupId: number | null = null;
-  let pickupError: string | null = null;
-  if (!draft.converted) {
-    try {
-      const c = await nokApi("/draft-shipments/bulk-convert/", { method: "POST", body: { draft_ids: [draft.id], subaccount_id: NOK_SUBACCOUNT } });
-      pickupId = c.data?.pickup_id ?? null;
-      shipmentId = c.data?.shipments?.[0]?.shipment_id ?? null;
-      if (!shipmentId) pickupError = (c.data?.errors ?? []).map((e: any) => (typeof e === "string" ? e : JSON.stringify(e))).join("; ") || c.message || "not added to pickup";
-    } catch (e) {
-      pickupError = String((e as Error).message);
-    }
-  }
-  let pdf: string | null = null;
-  let pdfError: string | null = null;
-  if (shipmentId) {
-    try { pdf = await nokAwbPdf(shipmentId); } catch (e) { pdfError = String((e as Error).message); }
-  }
-  const who = { order_name: `#${ref}`, customer: i.name };
-  if (pickupError) await nokIssue(`#${ref} (AWB ${draft.air_way_bill}) was created but not added to the pickup: ${pickupError}`, who);
-  if (pdfError) await nokIssue(`#${ref} (AWB ${draft.air_way_bill}): label could not be downloaded: ${pdfError}`, who);
-  return { awb: String(draft.air_way_bill), draftId: draft.id, shipmentId, pickupId, pickupError, pdf, pdfError, existed: drafts.some((d: any) => d.id === draft.id) };
-}
-
-/** Nok's own message on a page (alerts / errors), as plain text. */
-function nokMessage(html: string) {
-  const m = html.match(/class="[^"]*(?:alert|error|invalid-feedback|messages)[^"]*"[^>]*>([\s\S]{0,600}?)<\/(?:div|li|ul|span)>/i);
-  const t = stripTags(m ? m[1] : html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "")).slice(0, 300);
-  return t || "no message";
-}
-
-/** Takes a shipment out of the open pickup request with the portal's own "Remove" button (only shown
- * until the pickup is locked). The shipment goes back to "Created" in Nok, with the same AWB. */
-async function nokRemoveFromPickup(awb: string) {
-  if (!/^\d{6,}$/.test(awb)) throw new Error("Not a Nok AWB");
-  const ses = new NokSession();
-  await ses.login();
-  const list = await ses.get(`/sender/subaccounts/${NOK_SUBACCOUNT}/pickups/`);
-  const pickups = [...new Set([...list.html.matchAll(/\/sender\/pickup\/(\d+)\/sender\//g)].map((m) => m[1]))];
-  let lastFail = "";
-  for (const id of pickups.slice(0, 5)) {
-    const page = await ses.get(`/sender/pickup/${id}/sender/`);
-    const html = page.html;
-    if (!html.includes(awb)) continue;
-    // the part of the page about this shipment (its row or card)
-    const blocks: string[] = [];
-    for (const m of html.matchAll(new RegExp(awb, "g"))) blocks.push(html.slice(Math.max(0, m.index! - 1500), m.index! + 2500));
-    const csrf = html.match(/name="csrfmiddlewaretoken" value="([^"]+)"/)?.[1] ?? "";
-    for (const b of blocks) {
-      // a form whose action or button says remove
-      for (const f of b.matchAll(/<form[^>]*action="([^"]+)"[^>]*>([\s\S]*?)<\/form>/g)) {
-        if (!/remove|postpone|unassign|return-to-created|delete/i.test(f[1] + f[2])) continue;
-        const fields: Record<string, string> = { csrfmiddlewaretoken: csrf };
-        for (const i of f[2].matchAll(/<input[^>]*name="([^"]+)"[^>]*value="([^"]*)"[^>]*>/g)) fields[i[1]] = i[2];
-        const r = await ses.post(f[1], fields, `${NOK}/sender/pickup/${id}/sender/`);
-        if (r.status < 400) return { removed: true, pickupId: id, via: f[1] };
-        lastFail = `Nok answered ${r.status}: ${nokMessage(r.html)}`;
-      }
-      // or a link / button with a remove address
-      const link = b.match(/(?:href|data-url|data-href|formaction)="([^"]*(?:remove|postpone|unassign)[^"]*)"/i)?.[1];
-      if (link) {
-        const r = await ses.post(link, { csrfmiddlewaretoken: csrf }, `${NOK}/sender/pickup/${id}/sender/`);
-        if (r.status < 400) return { removed: true, pickupId: id, via: link };
-        lastFail = `Nok answered ${r.status}: ${nokMessage(r.html)}`;
-      }
-    }
-    if (lastFail) throw new Error(lastFail);
-    if (/Adding Shipments Disabled/i.test(html)) {
-      const why = stripTags(html.match(/Adding Shipments Disabled[\s\S]{0,300}?(?=<\/div>\s*<\/div>|Add Shipment)/i)?.[0] ?? "Adding Shipments Disabled");
-      throw new Error(`Pickup #${id} is locked by Nok ("${why}"). Only Nok can remove AWB ${awb} now.`);
-    }
-    throw new Error(`Nok shows no Remove button for AWB ${awb} in pickup #${id}.`);
-  }
-  throw new Error(`AWB ${awb} was not found in your recent Nok pickups.`);
-}
-
-/** Read-only check of the API key: subaccounts, product types, governorates. */
-async function nokApiCheck() {
-  const [sub, types, gov] = await Promise.all([nokApi("/subaccounts/"), nokApi("/product-types/"), nokApi("/governorates/")]);
-  return { key: true, subaccounts: sub.results ?? sub, productTypes: types.results ?? types, governorates: gov.results ?? gov };
-}
-
-/** Read-only look at a portal page (forms, fields, links) to build the automation. */
-async function nokPage(path: string, from = 0, len = 3000) {
-  const s = new NokSession();
-  await s.login();
-  const p = await s.get(path);
-  const forms = [...p.html.matchAll(/<form[^>]*>/g)].map((m) => m[0]);
-  const fields = [...p.html.matchAll(/<(input|select|textarea)[^>]*name="([^"]+)"[^>]*>/g)].map((m) => `${m[1]}:${m[2]}${/type="hidden"/.test(m[0]) ? "(hidden)" : ""}`);
-  const options = [...p.html.matchAll(/<select[^>]*name="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g)].map((m) => ({ name: m[1], options: [...m[2].matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)/g)].slice(0, 40).map((o) => `${o[1]}=${o[2].trim()}`) }));
-  const links = [...new Set([...p.html.matchAll(/href="(\/[^"#]*)"/g)].map((m) => m[1]))].filter((h) => !/static|media|\.css|\.js/.test(h)).slice(0, 80);
-  const buttons = [...p.html.matchAll(/<(button|a)[^>]*>([^<]{2,60})<\/(button|a)>/g)].map((m) => m[2].trim()).filter(Boolean).slice(0, 60);
-  return { status: p.status, location: p.location, forms, fields, options, links, buttons, text: stripTags(p.html.replace(/<(script|style)[\s\S]*?<\/\1>/g, "")).slice(from, from + Math.min(len, 60000)) };
-}
-
-/** Monday: Nok transfers the collected cash. Reminder with the expected amount (same rules as the app's Settlement page). */
-const NOK_FEES: Record<string, number> = { cairo: 80, giza: 82, alex: 85, delta: 88, north: 150, upper: 180 };
-function nokZoneOf(r: any) {
-  const t = [r?.province, r?.city, r?.address2, r?.address1].filter(Boolean).join(" ").toLowerCase();
-  const has = (w: string[]) => w.some((x) => t.includes(x));
-  if (has(["north coast", "sahel", "الساحل", "matrouh", "مطروح", "alamein", "العلمين"])) return "north";
-  if (has(["alex", "اسكندري", "إسكندري"])) return "alex";
-  if (has(["asyut", "assiut", "أسيوط", "sohag", "سوهاج", "qena", "قنا", "luxor", "الأقصر", "aswan", "أسوان", "minya", "المنيا", "beni suef", "بني سويف", "fayoum", "الفيوم", "red sea", "البحر الأحمر", "hurghada", "الغردقة", "sinai", "سيناء"])) return "upper";
-  if (has(["sharq", "الشرقية", "dakahl", "الدقهلية", "gharb", "الغربية", "monuf", "المنوفية", "behe", "البحيرة", "kafr", "كفر", "damietta", "دمياط", "port said", "بورسعيد", "ismail", "الإسماعيلية", "suez", "السويس", "qalyub", "القليوبية"])) return "delta";
-  if (has(["giza", "الجيزة", "october", "اكتوبر", "أكتوبر", "zayed", "زايد", "haram", "الهرم", "dokki", "mohandes", "faisal"])) return "giza";
-  return "cairo";
-}
-
-async function settlementReminder() {
-  const since = new Date(Date.now() - 60 * 86400_000).toISOString();
-  const { data } = await admin.from("shipments").select("courier, status, cod_amount, recipient, nok_status, updated_at").ilike("courier", "nok%").gte("created_at", since);
-  const lastMonday = new Date(); lastMonday.setUTCHours(0, 0, 0, 0); lastMonday.setUTCDate(lastMonday.getUTCDate() - 7);
-  let total = 0, n = 0;
-  for (const s of data ?? []) {
-    const st = String(s.nok_status ?? "").toLowerCase();
-    const fee = NOK_FEES[nokZoneOf(s.recipient)] * 1.14;
-    if (/settled|lost|damage/.test(st)) continue;
-    if (/undeliver|return|cancel|rto|refus/.test(st)) { if (new Date(s.updated_at) >= lastMonday) { total -= fee * 0.7; n++; } continue; }
-    if (/\bdelivered\b|settled|cashier|operation/.test(st) && !/out for|ready for|unsuccess|failed|attempt|undeliver/.test(st)) { total += Number(s.cod_amount ?? 0) - fee; n++; }
-  }
-  const amount = Math.round(total);
-  await admin.from("wa_alerts").insert({
-    order_name: "Nok transfer",
-    kind: "Payment day: Nok transfer",
-    total: amount,
-    detail: `Today Nok transfers your cash. Expected about ${amount.toLocaleString("en-US")} EGP from ${n} shipments. Check Settlement.`,
-  });
-  return { amount, shipments: n };
 }
 
 /** Return / exchange requests from the website form: copy Shopify metaobjects into public.returns and pop an alert for each new one. */
@@ -1619,7 +1315,7 @@ Deno.serve(async (req) => {
         if (error) throw error;
         return json({ url: data.signedUrl });
       }
-      if (cb.action === "nok-status") return json({ nok: await nokStatus().catch(async (e) => { await nokIssue(`Hourly Nok status check failed: ${String(e.message)}`); return { error: String(e.message) }; }), bosta: await bostaStatus().catch(async (e) => { await courierIssue("Bosta", `Hourly Bosta status check failed: ${String(e.message)}`); return { error: String(e.message) }; }) }); // hourly courier status check
+      if (cb.action === "courier-status" || cb.action === "nok-status") return json({ bosta: await bostaStatus().catch((e) => ({ error: String(e.message) })) }); // hourly
       if (cb.action === "bosta-check") return json(await bostaCheck());
       // scheduled go-live (owner confirmed): Shopify product ids -> ACTIVE
       if (cb.action === "publish-products") {
@@ -1632,9 +1328,6 @@ Deno.serve(async (req) => {
       }
       if (cb.action === "bosta-area") return json(await bostaArea(String(cb.text ?? ""), String(cb.province ?? ""))); // test the area matching (read-only)
       if (cb.action === "bosta-get" && typeof cb.path === "string" && /^\/(cities|pickup-locations|pickups|deliveries\/business)/.test(cb.path)) return json(await bosta(cb.path)); // read-only lookups // confirms the Bosta key works (never returns the key)
-      if (cb.action === "nok-api-check") return json(await nokApiCheck().catch((e) => ({ key: !!Deno.env.get("NOK_API_KEY"), error: String(e.message) })));
-      if (cb.action === "nok-check") return json({ username: !!Deno.env.get("NOK_USERNAME"), password: !!Deno.env.get("NOK_PASSWORD"), login: await new NokSession().login().then(() => "ok", (e) => String(e.message)) });
-      if (cb.action === "settlement-reminder") return json(await settlementReminder()); // Monday transfer reminder
       if (cb.action === "returns-sync") return json(await returnsSync()); // website return requests, every 5 minutes
       if (cb.action === "push") return json(await push()); // live sync: a database trigger calls this on every stock change made in the app
       if (cb.action === "fulfill-order" && cb.orderId) return json(await fulfillOrder(String(cb.orderId), cb.tracking ?? {}));
@@ -1663,16 +1356,11 @@ Deno.serve(async (req) => {
     if (action === "stock-check") return json(await stockCheck());
     if (action === "fulfill-order") return json(await fulfillOrder(String(body.orderId), body.tracking ?? {}));
     if (action === "mark-paid") return json(await markOrderPaid(String(body.orderId)));
-    if (action === "nok-status") return json({ nok: await nokStatus(), bosta: await bostaStatus() });
+    if (action === "courier-status") return json({ bosta: await bostaStatus() });
     if (action === "bosta-create") return json(await bostaCreate(body.shipment));
     if (action === "bosta-area") return json(await bostaArea(String(body.text ?? ""), String(body.province ?? "")));
     if (action === "bosta-cities") return json((await bostaCities()).map((c: any) => ({ id: c._id, name: c.name })));
     if (action === "bosta-districts") return json((await bostaDistricts(String(body.cityId))).map((d: any) => ({ id: d.districtId, name: d.districtName === d.zoneName ? d.districtName : `${d.districtName} (${d.zoneName})` })));
-    if (action === "nok-governorates") return json((await nokApi("/governorates/")).results ?? []);
-    if (action === "nok-zones") return json(await nokZones(Number(body.governorateId)));
-    if (action === "nok-create") return json(await nokCreate(body.shipment).catch(async (e) => { await nokIssue(`Create shipment for ${body.shipment?.orderName ?? "an order"} failed: ${String(e.message)}`, { order_name: body.shipment?.orderName, customer: body.shipment?.name }); throw e; }));
-    if (action === "nok-remove") return json(await nokRemoveFromPickup(String(body.awb)).catch(async (e) => { await nokIssue(`Remove AWB ${body.awb} from the pickup failed: ${String(e.message)}`); throw e; }));
-    if (action === "nok-awb") return json({ pdf: await nokAwbPdf(Number(body.shipmentId)) });
     if (action === "returns-sync") return json(await returnsSync());
     if (action === "return-status") return json(await returnStatus(String(body.id), String(body.status)));
     if (action === "delete-product") return json(await deleteProduct(String(body.productId))); // the app asks the owner to confirm first

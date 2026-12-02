@@ -11,14 +11,11 @@ import { egp, printNow, shareFile, waLink } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { PrintIcon, TruckIcon, WhatsAppIcon } from "@/components/Icons";
 import { useShippingLabel } from "@/components/useShippingLabel";
-import AwbUpload, { type AwbResult } from "@/components/AwbUpload";
 import BostaPanel from "@/components/BostaPanel";
-import NokProblems from "@/components/NokProblems";
+import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, settlementProblem, shipmentProblem } from "@/lib/problems";
-import { uploadAwb } from "@/lib/awb";
-import { shopify } from "@/lib/sync";
 import {
-  STATUS_LABEL, STATUS_TONE, statusText, markPaidInShopify, deleteShipment, NOK_WHATSAPP, nokRemoveMessage, trackingMessage, trackingUrl, newManualShipment, newShipmentForOrder, saveShipment, sendToShopify, shipmentAsOrder,
+  STATUS_LABEL, STATUS_TONE, statusText, markPaidInShopify, deleteShipment, trackingMessage, trackingUrl, newManualShipment, newShipmentForOrder, saveShipment, sendToShopify, shipmentAsOrder,
 } from "@/lib/shipments";
 
 const CITIES = ["Cairo", "Giza", "Alexandria", "Qalyubia", "Sharqia", "Dakahlia", "Gharbia", "Monufia", "Beheira", "Kafr El Sheikh", "Damietta", "Port Said", "Ismailia", "Suez", "Fayoum", "Beni Suef", "Minya", "Asyut", "Sohag", "Qena", "Luxor", "Aswan", "Red Sea", "Matrouh", "North Sinai", "South Sinai", "New Valley"];
@@ -41,7 +38,6 @@ function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; e
   const [notify, setNotify] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [awb, setAwb] = useState<AwbResult | null>(null);
 
   useEffect(() => {
     if (!s && order) setS(newShipmentForOrder(order));
@@ -60,7 +56,6 @@ function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; e
     setErr(null);
     try {
       let row = await saveShipment({ ...s, tracking: s.tracking.trim(), cod_amount: Math.max(0, Number(s.cod_amount) || 0), pieces: Math.max(1, Number(s.pieces) || 1) });
-      if (awb) row = await saveShipment({ ...row, awb_path: await uploadAwb(row.id, awb.pdf) });
       if (!editing && row.order_id && toShopify) {
         try {
           await sendToShopify(row, notify);
@@ -98,25 +93,11 @@ function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; e
           )}
           <section className="card space-y-3 p-4">
             <p className="section-title px-0">Shipment</p>
-            {!editing && (
-              <details className="space-y-2 rounded-xl bg-sand/60 px-3 py-2 text-sm" open={!order}>
-                <summary className="font-semibold">Already have the shipping label? Add it</summary>
-                <AwbUpload
-                  label={awb ? "Replace shipping label" : "Add shipping label (PDF)"}
-                  orderNumber={s.order_name}
-                  onReady={(r) => { setAwb(r); setS((cur) => cur && ({ ...cur, courier: "Nok Courier", tracking: r.awb ?? cur.tracking })); }}
-                />
-                {awb && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={awb.url} alt="Nok AWB label" className="mx-auto w-40 rounded border border-line" />
-                )}
-              </details>
-            )}
             <label className="block text-sm">
               <span className="text-taupe">Tracking number</span>
               <input className="field mt-1" dir="ltr" value={s.tracking} onChange={(e) => set({ tracking: e.target.value })} placeholder="Tracking number" />
             </label>
-            <p className="text-xs text-taupe">Adding the Nok AWB fills this in, or paste the number.</p>
+            <p className="text-xs text-taupe">Filled in by Bosta, or paste the number.</p>
           </section>
 
           <section className="card space-y-3 p-4">
@@ -206,7 +187,6 @@ function ShipmentView({ id }: { id: string }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [notify, setNotify] = useState(false);
-  const [removeErr, setRemoveErr] = useState<string | null>(null);
   useEffect(() => {
     const k = `ship-note-${id}`;
     const n = sessionStorage.getItem(k);
@@ -237,7 +217,7 @@ function ShipmentView({ id }: { id: string }) {
       <Header title={s.order_name ? `Shipment ${s.order_name}` : "Shipment"} back="/shipments" />
       <main className="p-4 pb-28 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-6">
         <div className="space-y-4">
-          <NokProblems />
+          <ShippingProblems />
           {[shipmentProblem(s), settlementProblem(s)].filter(Boolean).map((p) => (
             <p key={p} className="card flex items-center gap-2 border-l-4 border-danger p-3 text-sm font-semibold text-danger" role="alert"><span className={FLAG}>!</span>{p}</p>
           ))}
@@ -266,7 +246,7 @@ function ShipmentView({ id }: { id: string }) {
                 {(s.nok_status || trackLink) && (
                   <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-sand px-3 py-2.5 text-sm">
                     <div className="min-w-0">
-                      <p className="font-semibold">{s.nok_status ? `${s.nok_status} (NOK)` : "Status not checked yet (NOK)"}</p>
+                      <p className="font-semibold">{s.nok_status ? `${s.nok_status} (${s.courier || "courier"})` : `Status not checked yet (${s.courier || "courier"})`}</p>
                       {(s.nok_location || s.nok_checked_at) && (
                         <p className="text-xs text-taupe">{[s.nok_location, s.nok_checked_at && `checked ${new Date(s.nok_checked_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`].filter(Boolean).join(" · ")}</p>
                       )}
@@ -330,36 +310,6 @@ function ShipmentView({ id }: { id: string }) {
 
               <section className="card space-y-2 p-4 text-sm">
                 <p className="section-title px-0">Remove</p>
-                {/nok/i.test(s.courier) && /^\d{6,}$/.test(s.tracking) ? (
-                  <>
-                    <p className="text-taupe">Takes the shipment out of today&apos;s Nok pickup request. It stays in the app as Cancelled.</p>
-                    <button
-                      className="btn w-full bg-red-50 text-danger hover:bg-red-100"
-                      disabled={!!busy || s.status === "cancelled"}
-                      onClick={() => {
-                        if (!confirm(`Delete AWB ${s.tracking}${s.order_name ? ` (${s.order_name})` : ""} from today's Nok pickup request? It goes back to "Created" in Nok (same AWB).`)) return;
-                        setRemoveErr(null);
-                        setBusy("remove");
-                        shopify("nok-remove", { awb: s.tracking })
-                          .then(() => saveShipment({ ...s, status: "cancelled", nok_status: "Removed from pickup" }))
-                          .then(() => setMsg({ ok: true, text: "Removed from the Nok pickup request." }))
-                          .catch((e) => setRemoveErr((e as Error).message || "Nok refused the request."))
-                          .finally(() => setBusy(null));
-                      }}
-                    >
-                      {busy === "remove" ? "Removing from Nok" : s.status === "cancelled" ? "Removed from the pickup" : "Delete shipment"}
-                    </button>
-                    {removeErr && (
-                      <div className="space-y-2 rounded-xl bg-red-50 p-3" role="alert">
-                        <p className="font-semibold text-danger">Nok refused</p>
-                        <p className="text-ink">{removeErr}</p>
-                        <a className="btn-light w-full" href={waLink(NOK_WHATSAPP, nokRemoveMessage(s))} target="_blank" rel="noreferrer">
-                          <WhatsAppIcon className="h-5 w-5" /> Ask Nok on WhatsApp to remove it
-                        </a>
-                      </div>
-                    )}
-                  </>
-                ) : (
                   <button
                     className="btn w-full bg-red-50 text-danger hover:bg-red-100"
                     disabled={!!busy}
@@ -370,7 +320,6 @@ function ShipmentView({ id }: { id: string }) {
                   >
                     {busy === "delete" ? "Deleting" : "Delete shipment"}
                   </button>
-                )}
               </section>
             </>
           )}
@@ -386,16 +335,6 @@ function ShipmentView({ id }: { id: string }) {
               }}
             />
           )}
-          <AwbUpload
-            label={s.awb_path ? "Replace shipping label" : "Add shipping label (PDF)"}
-            orderNumber={s.order_name}
-            onReady={async (a) => {
-              const path = await uploadAwb(s.id, a.pdf);
-              const row = await saveShipment({ ...s, awb_path: path, courier: "Nok Courier", tracking: a.awb ?? s.tracking });
-              // the tracking number and Nok link go on the Shopify order
-              if (row.order_id) await sendToShopify(row, false).catch(() => {});
-            }}
-          />
           <div className={`grid grid-cols-2 gap-2 ${!label && !labelWaiting ? "hidden" : ""}`}>
             <button className="btn-dark" disabled={!label} onClick={() => label && printNow()}>
               <PrintIcon className="h-5 w-5" /> {label ? "Print label" : labelWaiting ? "Preparing" : "No shipping label yet"}

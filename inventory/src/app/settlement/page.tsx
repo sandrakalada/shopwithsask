@@ -10,11 +10,11 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { BOSTA_BUNDLE, BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_MONTHLY, BOSTA_OPEN_PACKAGE, BOSTA_ZONES, isBosta, NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
+import { BOSTA_BUNDLE, BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_MONTHLY, BOSTA_OPEN_PACKAGE, BOSTA_ZONES, isBosta, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean };
 
-/** "Nok Courier" -> "NOK" */
+/** "Bosta" -> "BOSTA" */
 const courierName = (c: string) => c.replace(/\s*courier\s*/i, "").trim().toUpperCase() || "SHIPPING";
 const day = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
 const money = (n: number) => `${n < 0 ? "-" : ""}${egp(Math.abs(n))}`;
@@ -33,7 +33,7 @@ export default function SettlementPage() {
   const rows = useMemo<Row[]>(() => {
     const lm = lastMonday().getTime();
     return (ships ?? [])
-      .filter((s) => !!s.courier && /^\d{6,}$/.test(s.tracking) && s.status !== "cancelled")
+      .filter((s) => isBosta(s) && !!s.tracking && s.status !== "cancelled")
       .map((s) => {
         const r = settle(s);
         const changed = new Date(s.updated_at).getTime();
@@ -75,7 +75,7 @@ export default function SettlementPage() {
             <div>
               <p className="text-xs text-taupe">Next transfer {isToday ? "today" : day(next)}</p>
               <p className="font-semibold">{money(transfer)}</p>
-              <p className="text-xs text-taupe">delivered orders, every Monday, free</p>
+              <p className="text-xs text-taupe">delivered orders, weekly</p>
             </div>
             <div>
               <p className="text-xs text-taupe">On the way</p>
@@ -138,10 +138,9 @@ export default function SettlementPage() {
               </ul>
               <details className="group/p border-t border-line px-4 py-2 text-sm">
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{c === "BOSTA" ? (BOSTA_BUNDLE ? `Bosta bundle: ${BOSTA_BUNDLE} EGP per shipment` : `Bosta prices (small & medium, + ${Math.round(VAT * 100)}% VAT)`) : `${c} prices (1 kg, + ${Math.round(VAT * 100)}% VAT)`}</span>
+                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{(BOSTA_BUNDLE ? `Bosta bundle: ${BOSTA_BUNDLE} EGP per shipment` : `Bosta prices (small & medium, + ${Math.round(VAT * 100)}% VAT)`)}</span>
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-taupe transition-transform group-open/p:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
                 </summary>
-                {c === "BOSTA" ? (
                   <>
                     <ul className="divide-y divide-line">
                       {Object.values(BOSTA_ZONES).map((z) => (
@@ -153,19 +152,6 @@ export default function SettlementPage() {
                     </ul>
                     <p className="mt-2 pb-2 text-xs text-taupe">{BOSTA_BUNDLE ? `Starter bundle: 2,000 EGP for 20 shipments, so every shipment costs you ${BOSTA_BUNDLE} EGP in any area, delivered or returned. The list above is Bosta's normal price without the bundle.` : `Delivered: deliver fee + ${BOSTA_OPEN_PACKAGE} EGP open package, plus 1% of the cash above ${BOSTA_COD_FREE.toLocaleString("en-US")} EGP, all + VAT. Refused or not delivered: return to origin fee + VAT. Customer return: return fee + VAT. FlexShip: if the customer opens and refuses, she pays ${BOSTA_FLEX_FEE} EGP and Bosta keeps ${BOSTA_FLEX_CUT}. Fees come out of the ${BOSTA_MONTHLY.toLocaleString("en-US")} EGP you pay Bosta each month.`}</p>
                   </>
-                ) : (
-                  <>
-                    <ul className="divide-y divide-line">
-                      {Object.values(NOK_ZONES).map((z) => (
-                        <li key={z.label} className="flex justify-between py-1.5">
-                          <span>{z.label}</span>
-                          <span className="text-taupe">{z.fee} + VAT = <span className="font-semibold text-ink">{egp(z.fee * (1 + VAT))}</span></span>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-2 pb-2 text-xs text-taupe">Cancelled or returned: {Math.round(RETURN_SHARE * 100)}% of the delivery fee + VAT. Every parcel counts as 1 kg. No pickup fee, no minimum, no cash collection fee. Transfer every Monday, free.</p>
-                  </>
-                )}
               </details>
             </details>
           );

@@ -6,15 +6,15 @@ import { checkAlerts } from "@/lib/alerts";
 
 type Row = { id: number; created_at: string; order_name: string; detail: string | null };
 
-/** Anything that held back Nok work (create, pickup, label, hourly check), until it is marked as read. */
-export default function NokProblems() {
+/** Anything that held back Bosta work (create, pickup, label, hourly check), until it is marked as read. */
+export default function ShippingProblems() {
   const [rows, setRows] = useState<Row[]>([]);
   useEffect(() => {
     if (!supabase || !navigator.onLine) return;
     void supabase
       .from("wa_alerts")
       .select("id, created_at, order_name, detail")
-      .in("kind", ["Nok problem", "Bosta problem"])
+      .eq("kind", "Bosta problem")
       .eq("seen", false)
       .order("id", { ascending: false })
       .limit(10)

@@ -21,13 +21,12 @@ export const STATUS_TONE: Record<ShipmentStatus, string> = {
   cancelled: "bg-sand text-taupe",
 };
 
-/** Status in Nok's own words when we have it (e.g. "In Transit", "Out For Delivery"), else ours. */
+/** Status in the courier's own words when we have it (e.g. "In Transit", "Out For Delivery"), else ours. */
 export const statusText = (s: Pick<Shipment, "status" | "nok_status">) => s.nok_status || STATUS_LABEL[s.status];
 
 /** Courier tracking pages, so the tracking number can be sent to Shopify as a link. */
 export function trackingUrl(courier: string, tracking: string) {
   const t = encodeURIComponent(tracking);
-  if (/nok/i.test(courier)) return `https://ots.nokcourier.com/shipment-status/?q=${t}`;
   if (courier === "Bosta") return `https://bosta.co/tracking-shipments?shipment-number=${t}`;
   if (courier === "Aramex") return `https://www.aramex.com/track/results?ShipmentNumber=${t}`;
   return undefined;
@@ -98,7 +97,7 @@ export function newManualShipment(): Shipment {
     id: crypto.randomUUID(),
     order_id: null,
     order_name: null,
-    courier: "Nok Courier",
+    courier: "Bosta",
     tracking: `SWM${ymd}${String(Math.floor(Math.random() * 900) + 100)}`,
     status: "ready",
     cod_amount: 0,
@@ -135,31 +134,6 @@ export function shipmentAsOrder(s: Shipment): Order {
     shipping_title: s.courier || null,
     line_items: [],
   } as unknown as Order;
-}
-
-/** Nok Courier: the "Create shipment" button opens their portal with the order's details on the clipboard. */
-export const NOK_URL = "https://ots.nokcourier.com/accounts/login/?next=/";
-
-export function nokDetails(o: Order) {
-  const s = newShipmentForOrder(o);
-  const r = s.recipient;
-  return [
-    `Order: ${o.name}`,
-    `Name: ${r.name ?? ""}`,
-    `Phone: ${r.phone ?? ""}`,
-    `Address: ${[r.address1, r.address2].filter(Boolean).join(", ")}`,
-    `City: ${[r.city, r.province].filter(Boolean).join(", ")}`,
-    `Cash to collect: ${s.cod_amount} EGP`,
-    `Pieces: ${s.pieces}`,
-    `Contents: ${s.contents}`,
-    o.note ? `Note: ${o.note}` : "",
-  ].filter(Boolean).join("\n");
-}
-
-/** Must run straight from the tap, so the browser allows the new tab and the clipboard. */
-export function openNok(o: Order) {
-  try { void navigator.clipboard?.writeText(nokDetails(o)).catch(() => {}); } catch {}
-  window.open(NOK_URL, "_blank", "noopener");
 }
 
 /** WhatsApp message for the customer: name, order, items, total, tracking number and link. English and Arabic. */
@@ -200,8 +174,3 @@ export async function deleteShipment(s: Shipment) {
     await db.outbox.bulkDelete(queued.filter((o) => o.row.id === s.id).map((o) => o.seq!));
   });
 }
-
-/** Nok locks a shipment once it is in a pickup request; removing it is done by Nok. */
-export const NOK_WHATSAPP = "201024084844";
-export const nokRemoveMessage = (s: Shipment) =>
-  `Hello, this is Shop With Sask. Please remove this shipment from our pickup request: AWB ${s.tracking}${s.order_name ? `, REF ${s.order_name.replace(/\D/g, "")}` : ""}. Thank you.`;

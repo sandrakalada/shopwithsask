@@ -10,7 +10,7 @@ import { db, type ShipmentStatus } from "@/lib/db";
 import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { STATUS_TONE, statusText } from "@/lib/shipments";
-import NokProblems from "@/components/NokProblems";
+import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
 
 type Filter = "active" | ShipmentStatus | "all";
@@ -38,7 +38,7 @@ export default function ShipmentsPage() {
     <>
       <Header title="Order tracking" />
       <main className="space-y-4 p-4">
-        <NokProblems />
+        <ShippingProblems />
         {note && (
           <p role="status" className={`card flex items-start justify-between gap-3 p-3 text-sm ${note.ok ? "text-emerald-800" : "text-amber-800"}`}>
             <span>{note.text}</span>

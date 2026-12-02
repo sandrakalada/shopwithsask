@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Order, Shipment } from "@/lib/db";
 import { bostaCities, bostaDistricts, bostaGuess, createBostaShipment } from "@/lib/bosta";
-import { nokDescription } from "@/lib/nok";
+import { parcelDescription } from "@/lib/bosta";
 import { egp } from "@/lib/pdf";
 import { TruckIcon } from "./Icons";
 
@@ -13,7 +13,7 @@ export default function BostaPanel({ s, order, onDone }: { s: Shipment; order: O
   const [city, setCity] = useState("");
   const [districts, setDistricts] = useState<{ id: string; name: string }[] | null>(null);
   const [district, setDistrict] = useState("");
-  const [desc, setDesc] = useState(() => nokDescription(order, s.contents));
+  const [desc, setDesc] = useState(() => parcelDescription(order, s.contents));
   const [step, setStep] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 

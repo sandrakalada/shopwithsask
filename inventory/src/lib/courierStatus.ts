@@ -1,4 +1,4 @@
-/** Reading the shipping company's status words (e.g. Nok's "Delivery Attempt Unsuccessful"). */
+/** Reading the shipping company's status words (e.g. "Delivery Attempt Unsuccessful"). */
 export const FAILED_ATTEMPT = /unsuccess|failed|attempt|not delivered|postpon|reschedul|no answer|customer not available/i;
 export const isFailedAttempt = (s?: string | null) => !!s && FAILED_ATTEMPT.test(s);
 export const isReturned = (s?: string | null) => !!s && /undeliver|return|refus|rto|lost|damage/i.test(s);

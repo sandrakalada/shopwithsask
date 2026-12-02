@@ -35,11 +35,11 @@ const CATS: { id: Cat; label: string }[] = [
   { id: "problems", label: "Problems" },
 ];
 const catOf = (k: string): Cat =>
-  /^(Nok|Bosta) problem$/.test(k) || k.startsWith("Cancelled") || /^(?:Nok|Bosta): .*(undeliver|return|cancel|lost|damage|refus|unsuccess|fail|attempt)/i.test(k) ? "problems"
-  : /^(Nok|Bosta)/.test(k) ? "shipping" : k.startsWith("Payment") ? "payments" : k.endsWith(" request") ? "returns" : "whatsapp";
+  /^Bosta problem$/.test(k) || k.startsWith("Cancelled") || /^Bosta: .*(undeliver|return|cancel|lost|damage|refus|unsuccess|fail|attempt)/i.test(k) ? "problems"
+  : /^Bosta/.test(k) ? "shipping" : k.startsWith("Payment") ? "payments" : k.endsWith(" request") ? "returns" : "whatsapp";
 
 const tone = (kind: string) =>
-  /^(Nok|Bosta) problem$/.test(kind) ? "bg-red-50 text-red-700" : /^(?:Nok|Bosta): .*(undeliver|return|cancel|lost|damage|pending|refus|unsuccess|fail|attempt)/i.test(kind) ? "bg-red-50 text-red-700" : /^(?:Nok|Bosta): Delivered/i.test(kind) ? "bg-emerald-100 text-emerald-800" : /^(Nok|Bosta)/.test(kind) ? "bg-sky-50 text-sky-800" : kind.startsWith("Payment") ? "bg-amber-50 text-amber-800" :
+  /^Bosta problem$/.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: .*(undeliver|return|cancel|lost|damage|pending|refus|unsuccess|fail|attempt)/i.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: Delivered/i.test(kind) ? "bg-emerald-100 text-emerald-800" : /^Bosta/.test(kind) ? "bg-sky-50 text-sky-800" : kind.startsWith("Payment") ? "bg-amber-50 text-amber-800" :
   kind.startsWith("Cancelled") ? "bg-red-50 text-red-700" : kind.endsWith(" request") ? "bg-amber-50 text-amber-800" : kind.startsWith("Change") ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-700";
 
 export default function AlertsPage() {
@@ -86,7 +86,7 @@ export default function AlertsPage() {
     }
     if (a.kind.startsWith("Payment")) return router.push("/settlement");
     if (a.kind === "Return request" || a.kind === "Exchange request") return router.push("/returns");
-    if (/^(Nok|Bosta) problem$/.test(a.kind) && !a.order_id && !/^#\d/.test(a.order_name)) return router.push("/shipments");
+    if (/^Bosta problem$/.test(a.kind) && !a.order_id && !/^#\d/.test(a.order_name)) return router.push("/shipments");
     const name = a.order_name.startsWith("#") ? a.order_name : `#${a.order_name}`;
     const o = (a.order_id ? await db.orders.get(String(a.order_id)) : undefined) ?? (await db.orders.where("name").equals(name).first());
     if (o) router.push(`/order?id=${o.id}`);
