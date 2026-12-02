@@ -11,6 +11,7 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
+        "npm:@huggingface/transformers@^4.3.2",
         "npm:@supabase/supabase-js@^2.119.2",
         "npm:@tailwindcss/postcss@^4.3.5",
         "npm:@types/node@^20.19.43",
@@ -26,10 +27,13 @@
         "npm:jsbarcode@^3.12.3",
         "npm:jspdf@^4.2.1",
         "npm:next@^16.2.11",
+        "npm:pdf-lib@^1.17.1",
+        "npm:pdfjs-dist@^4.10.38",
         "npm:qrcode@^1.5.4",
         "npm:react-dom@^19.2.4",
         "npm:react@^19.2.4",
         "npm:tailwindcss@^4.3.5",
+        "npm:tesseract.js@7",
         "npm:typescript@^5.9.3"
       ]
     }
