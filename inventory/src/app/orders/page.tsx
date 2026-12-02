@@ -10,7 +10,7 @@ import { db } from "@/lib/db";
 import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { PlusIcon, SearchIcon } from "@/components/Icons";
-import { fmtDate, orderCustomerName, orderPhone, StatusPills } from "@/components/orderUi";
+import { DeliveryPill, fmtDate, orderCustomerName, orderPhone, StatusPills } from "@/components/orderUi";
 import { useRole } from "@/components/Shell";
 import { useIncremental } from "@/components/useIncremental";
 import CreateShipmentButton from "@/components/CreateShipmentButton";
@@ -127,6 +127,7 @@ function Orders() {
                 <th className="px-5 py-3 font-medium">Order</th>
                 <th className="px-3 py-3 font-medium">Customer</th>
                 <th className="px-3 py-3 font-medium">Date</th>
+                <th className="px-3 py-3 font-medium">Delivery</th>
                 <th className="px-3 py-3 font-medium">Status</th>
                 <th className="px-3 py-3 font-medium">Shipment</th>
                 {role !== "shipping" && <th className="px-5 py-3 text-right font-medium">Total</th>}
@@ -140,7 +141,8 @@ function Orders() {
                   </td>
                   <td className="max-w-[220px] truncate px-3 py-3">{orderCustomerName(o)}</td>
                   <td className="px-3 py-3 whitespace-nowrap text-taupe">{fmtDate(o.created_at)}</td>
-                  <td className="px-3 py-3"><span className="flex flex-wrap items-center gap-1">{(() => { const st = orderStage(o, ships.get(o.id)); return st ? <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${st.tone}`}>{st.text}</span> : null; })()}<StatusPills o={o} /></span></td>
+                  <td className="px-3 py-3"><DeliveryPill o={o} /></td>
+                  <td className="px-3 py-3"><span className="flex flex-wrap items-center gap-1">{(() => { const st = orderStage(o, ships.get(o.id)); return st ? <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${st.tone}`}>{st.text}</span> : null; })()}<StatusPills o={o} compact /></span></td>
                   <td className="px-3 py-3" onClick={(e) => e.stopPropagation()}><Ship o={o} /></td>
                   {role !== "shipping" && <td className="px-5 py-3 text-right font-semibold whitespace-nowrap">{egp(o.total)}</td>}
                 </tr>
@@ -161,11 +163,11 @@ function Orders() {
                   {role !== "shipping" && <p className="shrink-0 text-sm font-semibold">{egp(o.total)}</p>}
                 </div>
                 <div className="mt-1 flex items-center justify-between gap-2">
-                  <p className="text-xs text-taupe">{fmtDate(o.created_at)}</p>
+                  <p className="flex items-center gap-2 text-xs text-taupe">{fmtDate(o.created_at)}<DeliveryPill o={o} /></p>
                   {(() => { const st = orderStage(o, ships.get(o.id)); return st ? <span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${st.tone}`}>{st.text}</span> : null; })()}
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2">
-                  <div className="min-w-0 flex-1"><StatusPills o={o} /></div>
+                  <div className="min-w-0 flex-1"><StatusPills o={o} compact /></div>
                   {(ships.get(o.id) || canShip(o)) && <div className="shrink-0"><Ship o={o} /></div>}
                 </div>
               </Link>

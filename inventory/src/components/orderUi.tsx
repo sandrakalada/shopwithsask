@@ -21,15 +21,17 @@ const FUL: Record<string, [string, string]> = {
   RESTOCKED: ["Restocked", "bg-sand text-taupe"],
 };
 
-export function StatusPills({ o }: { o: Order }) {
+/** compact = Orders list preview: no Unpaid / Unfulfilled and no instapay-pending tag (the Pending Instapay badge shows it). */
+export function StatusPills({ o, compact = false }: { o: Order; compact?: boolean }) {
   if (o.cancelled_at) return <Pill cls="bg-red-50 text-red-700">Cancelled</Pill>;
-  const f = FIN[o.financial_status ?? ""] ?? [o.financial_status ?? "", "bg-sand text-taupe"];
-  const u = FUL[o.fulfillment_status ?? ""] ?? [o.fulfillment_status ?? "", "bg-sand text-taupe"];
+  const f = compact && o.financial_status === "PENDING" ? ["", ""] : FIN[o.financial_status ?? ""] ?? [o.financial_status ?? "", "bg-sand text-taupe"];
+  const u = compact && o.fulfillment_status === "UNFULFILLED" ? ["", ""] : FUL[o.fulfillment_status ?? ""] ?? [o.fulfillment_status ?? "", "bg-sand text-taupe"];
+  const tags = showTags(o).filter((t) => !compact || !/^instapay-pending$/i.test(t));
   return (
     <span className="flex flex-wrap gap-1">
       {f[0] && <Pill cls={f[1]}>{f[0]}</Pill>}
       {u[0] && <Pill cls={u[1]}>{u[0]}</Pill>}
-      {showTags(o).map((t) => <Pill key={t} cls={tagTone(t)}>{t}</Pill>)}
+      {tags.map((t) => <Pill key={t} cls={tagTone(t)}>{t}</Pill>)}
     </span>
   );
 }
@@ -50,6 +52,14 @@ export const waStatus = (o: Order) => {
 };
 const tagTone = (t: string) =>
   t === "WhatsApp read" || t === "WhatsApp delivered" ? "bg-sky-50 text-sky-700" : t === "WhatsApp failed" ? "bg-red-50 text-red-700" : /^WhatsApp/.test(t) ? "bg-sand text-taupe" : /confirm|verified/i.test(t) ? "bg-emerald-50 text-emerald-700" : /change|request/i.test(t) ? "bg-amber-50 text-amber-800" : /cancel|reject|fake/i.test(t) ? "bg-red-50 text-red-700" : "bg-sand text-taupe";
+
+/** Express or Standard delivery from the checkout shipping line (nothing for old imported orders). */
+export const deliverySpeed = (o: Order) => (!o.shipping_title ? null : /express/i.test(o.shipping_title) ? "Express" : "Standard");
+export function DeliveryPill({ o }: { o: Order }) {
+  const d = deliverySpeed(o);
+  if (!d) return null;
+  return <Pill cls={d === "Express" ? "bg-orange-500 text-white" : "bg-slate-100 text-slate-700"}>{d}</Pill>;
+}
 
 function Pill({ cls, children }: { cls: string; children: React.ReactNode }) {
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${cls}`}>{children}</span>;
