@@ -698,3 +698,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Owner: retargeting ON at 100/day (campaign, ad set 52567266192320, ad 52567266210920 set ACTIVE; in review). Total 990/day incl. Google.
 - Owner uploaded 2K images for Floral Print Sleeveless Vest (7 imgs, 1536+ px, 4 in stock) and Star Embroidered Denim Vest (5 imgs, 1362+ px, 1 left). Both already synced to the catalog (image_url = new SASK-...-2K files, Shopify pads to 1080x1080). In-stock product set has 169 items. Many other in-stock products still have main images under 1080 px (900x1200 and similar); offered owner the list.
 - 3-hour check prompt updated with stock and image checks.
+
+### 2026-12-02 09:36 UTC check
+- Today so far: FB catalog 103 (2 ATC), IG catalog 31, Retargeting 31 (live, delivering). All 3 ads ACTIVE, no issues. Product set 169; sold-out sync OK (Leopard Print Mini Skirt shows out of stock). Floral Print Sleeveless Vest new front image (1365x2048) synced to catalog. Limit used 784 of 5,000.
+- Orders Dec 1 (Cairo): #1445 Polka Dot Asym Maxi 1,225, #1447 Striped Dress 885, #1448 Boho Chic Vest 1,125, #1449 Black Boho Vest 1,065 (all FB catalog); #1446 Embroidered Boho Jacket 1,215 (IG organic). Overnight Dec 2: #1450 Lace Top + Brown Ruffled Skirt 1,875 (IG catalog, first order from it).
