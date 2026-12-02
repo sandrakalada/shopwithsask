@@ -710,3 +710,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-02 15:35 UTC check
 - Today: FB catalog 257 (5 ATC), IG catalog 104 (2 ATC, 2 pur), Retargeting 65 (2 ATC, 1 pur). All ads ACTIVE. Product set 165 (blazer and corset top sold out, dropped). No new images. Limit used 1,049 of 5,000.
 - New orders: #1453 Floral Embroidered Corset Top 815 Rehab (IG catalog); #1454 Black Blazer Floral Lapel 1,875 Hadaba Wosta (IG organic). Today 5 orders 6,815, 2 from IG catalog.
+
+### 2026-12-02 18:35 UTC check
+- Today: FB catalog 345 (6 ATC, 1 pur), IG catalog 153 (2 ATC, 2 pur), Retargeting 85 (2 ATC, 1 pur). All ads ACTIVE. Product set 164 (purple bomber sold out, dropped). No new images. Limit used 1,201 of 5,000.
+- New order #1455 Iridescent Purple Bomber Jacket 935 Cairo (FB catalog). Today 6 orders 7,750: 3 from catalog ads (FB 1, IG 2), 3 organic.
