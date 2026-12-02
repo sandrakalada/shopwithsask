@@ -61,6 +61,22 @@ export function DeliveryPill({ o }: { o: Order }) {
   return <Pill cls={d === "Express" ? "bg-orange-500 text-white" : "bg-slate-100 text-slate-700"}>{d}</Pill>;
 }
 
+/** Same customer: Shopify customer id, else the phone number's last 10 digits. */
+export const customerKey = (o: Order) => o.customer_id || (orderPhone(o) ?? "").replace(/\D/g, "").slice(-10) || null;
+/** Order number for each customer (1st, 2nd, 3rd ...), by date. Cancelled orders do not count. */
+export function orderRanks(orders: Order[]) {
+  const by = new Map<string, Order[]>();
+  for (const o of orders) { const k = customerKey(o); if (k && !o.cancelled_at) (by.get(k) ?? by.set(k, []).get(k)!).push(o); }
+  const rank = new Map<string, number>();
+  for (const list of by.values()) list.sort((a, b) => a.created_at.localeCompare(b.created_at)).forEach((o, i) => rank.set(o.id, i + 1));
+  return rank;
+}
+/** "x2", "x3" next to the name from the customer's 2nd order on. */
+export function RepeatPill({ n }: { n?: number }) {
+  if (!n || n < 2) return null;
+  return <span className="ml-1.5 inline-block rounded-full bg-violet-100 px-1.5 py-0.5 align-middle text-[11px] font-bold text-violet-800" title={`Order number ${n} from this customer`}>x{n}</span>;
+}
+
 function Pill({ cls, children }: { cls: string; children: React.ReactNode }) {
   return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${cls}`}>{children}</span>;
 }

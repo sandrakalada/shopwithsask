@@ -3,7 +3,7 @@
 import { imagesToPdf } from "./pdf";
 import { supabase } from "./supabase";
 
-/** Shipping label (Bosta, A5) saved in storage bucket awb: upload, and load for preview + printing. */
+/** Shipping label (Bosta, A6 thermal 100 x 150 mm) saved in storage bucket awb: upload, and load for preview + printing. */
 
 /** Renders a PDF page to a PNG at print resolution (600 dpi) for the preview and iPhone printing. */
 async function renderPdf(bytes: Uint8Array, dpi = 600) {
@@ -63,5 +63,5 @@ export async function loadAwb(path: string): Promise<{ url: string; pdf: Blob } 
     return { url, pdf };
   }
   const url = await blobToDataUrl(blob);
-  return { url, pdf: await imagesToPdf([{ url, ratio: 210 / 148 }], 148, 210) };
+  return { url, pdf: await imagesToPdf([{ url, ratio: 150 / 100 }], 100, 150) };
 }

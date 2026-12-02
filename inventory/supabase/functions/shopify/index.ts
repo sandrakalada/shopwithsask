@@ -649,7 +649,7 @@ async function bostaEnsurePickup() {
 }
 /** Shipping label PDF (base64) for a Bosta delivery. */
 async function bostaAwb(deliveryId: string, tracking: string) {
-  const tries = [`/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A5`, `/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A6`, `/deliveries/awb/${deliveryId}`, `/deliveries/mass-awb?ids=${tracking}`];
+  const tries = [`/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A6`, `/deliveries/mass-awb?trackingNumbers=${tracking}&requestedAwbType=A6`, `/deliveries/awb/${deliveryId}`, `/deliveries/mass-awb?ids=${tracking}`];
   let last = "";
   for (const t of tries) {
     const r = await bosta(t);
@@ -660,7 +660,7 @@ async function bostaAwb(deliveryId: string, tracking: string) {
   }
   throw new Error(last);
 }
-type BostaInput = { orderName: string; name: string; phone: string; address: string; province?: string; cod: number; description: string; quantity: number; comment?: string; cityId?: string; districtId?: string };
+type BostaInput = { images?: string[]; orderName: string; name: string; phone: string; address: string; province?: string; cod: number; description: string; quantity: number; comment?: string; cityId?: string; districtId?: string };
 async function bostaCreate(i: BostaInput) {
   const ref = String(i.orderName ?? "").replace(/\D/g, "");
   if (!ref || !i.name || !i.phone || !i.address) throw new Error("Missing name, phone or address");
@@ -686,7 +686,20 @@ async function bostaCreate(i: BostaInput) {
     businessLocationId: BOSTA_PICKUP_LOCATION,
     allowToOpenPackage: true,
   };
-  const r = await bosta("/deliveries?apiVersion=1", { method: "POST", body: JSON.stringify(body) });
+  // opening the parcel needs product photos (Bosta error 2150); the field name differs between Bosta versions,
+  // so try the known shapes in turn (a rejected request creates nothing)
+  const imgs = [...new Set((i.images ?? []).filter((u) => /^https:\/\//.test(String(u))))].slice(0, 5);
+  if (!imgs.length) throw new Error("No product photo found for this order. Bosta needs product photos because customers may open the parcel.");
+  const shapes: Record<string, unknown>[] = [
+    { specs: { ...body.specs, packageDetails: { ...body.specs.packageDetails, productsImages: imgs } } },
+    { specs: { ...body.specs, packageDetails: { ...body.specs.packageDetails, productsImages: imgs } }, deliveryImages: [{ type: "ALLOW_TO_OPEN_THE_PACKAGE", images: imgs, urls: imgs }] },
+    { deliveryImages: imgs.map((u) => ({ type: "ALLOW_TO_OPEN_THE_PACKAGE", url: u, imageUrl: u })) },
+  ];
+  let r: any;
+  for (const extra of shapes) {
+    r = await bosta("/deliveries?apiVersion=1", { method: "POST", body: JSON.stringify({ ...body, ...extra }) });
+    if (r.status < 300 || !/image/i.test(bostaMsg(r))) break;
+  }
   const d = r.body?.data;
   if (r.status >= 300 || !d?.trackingNumber) throw new Error(`Bosta did not create it: ${bostaMsg(r)}`);
   const tracking = String(d.trackingNumber);

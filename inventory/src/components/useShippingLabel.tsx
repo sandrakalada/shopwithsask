@@ -21,8 +21,8 @@ export function useShippingLabel(order: Order | null | undefined, shipment?: Shi
   const sig = order ? JSON.stringify([order.id, order.updated_at, shipment?.updated_at, shipment?.tracking, shipment?.cod_amount, shipment?.recipient, shipment?.courier, shipment?.pieces, shipment?.contents, shipment?.awb_path]) : "";
 
   const awbPath = shipment?.awb_path ?? null;
-  // Bosta label prints on A5 paper
-  const [pw, ph] = [148, 210];
+  // thermal sticker, A6 (100 x 150 mm), as Bosta requires
+  const [pw, ph] = [100, 150];
 
   // courier label saved: that is the label
   useEffect(() => {

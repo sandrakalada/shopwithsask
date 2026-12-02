@@ -10,7 +10,7 @@ import { db } from "@/lib/db";
 import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { PlusIcon, SearchIcon } from "@/components/Icons";
-import { DeliveryPill, fmtDate, orderCustomerName, orderPhone, StatusPills } from "@/components/orderUi";
+import { DeliveryPill, RepeatPill, orderRanks, fmtDate, orderCustomerName, orderPhone, StatusPills } from "@/components/orderUi";
 import { useRole } from "@/components/Shell";
 import { useIncremental } from "@/components/useIncremental";
 import CreateShipmentButton from "@/components/CreateShipmentButton";
@@ -80,6 +80,7 @@ function Orders() {
   }, [orders, q, f, month]);
 
   // same orders the tab lists (follows "This month only")
+  const ranks = useMemo(() => orderRanks(orders), [orders]);
   const changedCount = useMemo(() => {
     const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
     return orders.filter((o) => (!month || o.created_at >= monthStart) && isChanged(o)).length;
@@ -140,7 +141,7 @@ function Orders() {
                   <td className="px-5 py-3 font-semibold">
                     <Link href={`/order?id=${o.id}`}>{o.name}</Link>
                   </td>
-                  <td className="max-w-[220px] truncate px-3 py-3">{orderCustomerName(o)}</td>
+                  <td className="max-w-[240px] truncate px-3 py-3">{orderCustomerName(o)}<RepeatPill n={ranks.get(o.id)} /></td>
                   <td className="px-3 py-3 whitespace-nowrap text-taupe">{fmtDate(o.created_at)}</td>
                   <td className="px-3 py-3"><DeliveryPill o={o} /></td>
                   <td className="px-3 py-3"><span className="flex flex-wrap items-center gap-1">{(() => { const st = orderStage(o, ships.get(o.id)); return st ? <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${st.tone}`}>{st.text}</span> : null; })()}<StatusPills o={o} compact /></span></td>
@@ -159,7 +160,7 @@ function Orders() {
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="min-w-0 truncate">
                     <span className="font-semibold">{o.name}</span>
-                    <span className="text-sm text-taupe"> · {orderCustomerName(o)}</span>
+                    <span className="text-sm text-taupe"> · {orderCustomerName(o)}</span><RepeatPill n={ranks.get(o.id)} />
                   </p>
                   {role !== "shipping" && <p className="shrink-0 text-sm font-semibold">{egp(o.total)}</p>}
                 </div>

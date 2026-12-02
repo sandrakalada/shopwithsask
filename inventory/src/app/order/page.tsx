@@ -13,13 +13,21 @@ import { useShippingLabel } from "@/components/useShippingLabel";
 import CreateShipmentButton from "@/components/CreateShipmentButton";
 import OrderTimeline from "@/components/OrderTimeline";
 import { STATUS_TONE, statusText, trackingMessage, trackingUrl } from "@/lib/shipments";
-import { fmtDate, orderCustomerName, orderPhone, paymentLabel, StatusPills } from "@/components/orderUi";
+import { RepeatPill, orderRanks, customerKey, fmtDate, orderCustomerName, orderPhone, paymentLabel, StatusPills } from "@/components/orderUi";
 import { useRole } from "@/components/Shell";
 
 function OrderView() {
   const id = useSearchParams().get("id") ?? "";
   const shippingOnly = useRole() === "shipping";
   const order = useLiveQuery(() => db.orders.get(id), [id]);
+  // this order's number for the customer (x2, x3 ...)
+  const rank = useLiveQuery(async () => {
+    if (!order) return 0;
+    const k = customerKey(order);
+    if (!k) return 0;
+    const all = order.customer_id ? await db.orders.where("customer_id").equals(order.customer_id).toArray() : (await db.orders.toArray()).filter((o) => customerKey(o) === k);
+    return orderRanks(all).get(order.id) ?? 0;
+  }, [order?.id, order?.customer_id]);
   const customer = useLiveQuery(async () => (order?.customer_id ? db.customers.get(order.customer_id) : undefined), [order?.customer_id]);
   const invoice = useLiveQuery(() => db.invoices.where("order_id").equals(id).first(), [id]);
   // product page for each item: by the Shopify size, then the SKU, then the name (older orders)
@@ -159,10 +167,10 @@ function OrderView() {
           <p className="text-xs uppercase tracking-wide text-taupe">Customer</p>
           {customer && !shippingOnly ? (
             <Link href={`/customer?id=${customer.id}`} className="-my-1 block py-2 font-semibold underline">
-              {name}
+              {name}<RepeatPill n={rank} />
             </Link>
           ) : (
-            <p className="mt-1 font-semibold">{name}</p>
+            <p className="mt-1 font-semibold">{name}<RepeatPill n={rank} /></p>
           )}
           {phone && <p className="text-sm" dir="ltr">{phone}</p>}
           {order.email && <p className="text-sm text-taupe">{order.email}</p>}

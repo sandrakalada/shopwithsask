@@ -1,6 +1,7 @@
 "use client";
 
-import type { Order, Shipment } from "./db";
+import { db, type Order, type Shipment } from "./db";
+import { productMatcher } from "./lines";
 import { shopify } from "./sync";
 import { uploadAwb } from "./awb";
 import { newShipmentForOrder, saveShipment, sendToShopify } from "./shipments";
@@ -35,8 +36,12 @@ export async function createBostaShipment(base: Shipment, order: Order | null | 
   if (!r.name?.trim() || !r.phone?.trim() || !address || !base.order_name) throw new Error("Name, phone and address are needed");
   onStep?.("Creating in Bosta");
   const qty = order ? order.line_items.reduce((t, l) => t + l.quantity, 0) : base.pieces;
+  // product photos: Bosta asks for them because customers may open the parcel
+  const match = productMatcher(await db.products.toArray());
+  const images = (order?.line_items ?? []).map((l) => l.image || match(l.title).product?.image_url || null).filter((u): u is string => !!u);
   const c = (await shopify("bosta-create", {
     shipment: {
+      images,
       orderName: base.order_name, name: r.name, phone: r.phone, address, province: r.province ?? "", cod: base.cod_amount,
       description: o.description ?? parcelDescription(order, base.contents), quantity: qty || 1, comment: base.note ?? "", cityId: o.cityId, districtId: o.districtId,
     },
