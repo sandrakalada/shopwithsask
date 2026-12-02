@@ -706,3 +706,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-02 12:36 UTC check
 - Today: FB catalog 192 (3 ATC), IG catalog 74 (1 ATC, 1 pur), Retargeting 50 (1 ATC). All ads ACTIVE. Product set 169 -> 167 (both puffer vests sold out, dropped automatically). No new product images since last check. Limit used 936 of 5,000.
 - Orders today (Cairo): #1450 1,875 IG catalog; #1451 Black Faux Leather Puffer Vest 1,125 (Google organic); #1452 Beige Puffer Vest 1,125 Almaza (IG organic).
+
+### 2026-12-02 15:35 UTC check
+- Today: FB catalog 257 (5 ATC), IG catalog 104 (2 ATC, 2 pur), Retargeting 65 (2 ATC, 1 pur). All ads ACTIVE. Product set 165 (blazer and corset top sold out, dropped). No new images. Limit used 1,049 of 5,000.
+- New orders: #1453 Floral Embroidered Corset Top 815 Rehab (IG catalog); #1454 Black Blazer Floral Lapel 1,875 Hadaba Wosta (IG organic). Today 5 orders 6,815, 2 from IG catalog.
