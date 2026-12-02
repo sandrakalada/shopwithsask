@@ -10,7 +10,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
+import { BOSTA_ZONES, NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean };
 
@@ -110,7 +110,7 @@ export default function SettlementPage() {
                         <p className="flex items-center gap-1.5 text-sm font-semibold">{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
                         <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-taupe">
                           <span className={`rounded-full px-2 py-0.5 font-semibold ${STATUS_TONE[r.status]}`}>{r.nok_status ?? "Status not read yet"}</span>
-                          <span>{NOK_ZONES[r.zone].label} · COD {egp(r.cod)} · fee {egp(r.fee)}</span>
+                          <span>{r.zoneLabel} · COD {egp(r.cod)} · fee {egp(r.fee)}</span>
                         </p>
                         {r.nok_checked_at && <p className="text-[11px] text-faint">checked {new Date(r.nok_checked_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>}
                       </div>
@@ -122,18 +122,34 @@ export default function SettlementPage() {
               </ul>
               <details className="group/p border-t border-line px-4 py-2 text-sm">
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{c} prices (1 kg, + {Math.round(VAT * 100)}% VAT)</span>
+                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{c === "BOSTA" ? "Bosta prices (small & medium parcel)" : `${c} prices (1 kg, + ${Math.round(VAT * 100)}% VAT)`}</span>
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-taupe transition-transform group-open/p:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
                 </summary>
-                <ul className="divide-y divide-line">
-                  {Object.values(NOK_ZONES).map((z) => (
-                    <li key={z.label} className="flex justify-between py-1.5">
-                      <span>{z.label}</span>
-                      <span className="text-taupe">{z.fee} + VAT = <span className="font-semibold text-ink">{egp(z.fee * (1 + VAT))}</span></span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-2 pb-2 text-xs text-taupe">Cancelled or returned: {Math.round(RETURN_SHARE * 100)}% of the delivery fee + VAT. Every parcel counts as 1 kg. No pickup fee, no minimum, no cash collection fee. Transfer every Monday, free.</p>
+                {c === "BOSTA" ? (
+                  <>
+                    <ul className="divide-y divide-line">
+                      {Object.values(BOSTA_ZONES).map((z) => (
+                        <li key={z.label} className="flex justify-between py-1.5">
+                          <span>{z.label}</span>
+                          <span className="text-taupe">deliver <span className="font-semibold text-ink">{egp(z.fee)}</span> · return {egp(z.ret)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 pb-2 text-xs text-taupe">Returned or refused parcels pay the return to origin fee. Larger parcel sizes cost more.</p>
+                  </>
+                ) : (
+                  <>
+                    <ul className="divide-y divide-line">
+                      {Object.values(NOK_ZONES).map((z) => (
+                        <li key={z.label} className="flex justify-between py-1.5">
+                          <span>{z.label}</span>
+                          <span className="text-taupe">{z.fee} + VAT = <span className="font-semibold text-ink">{egp(z.fee * (1 + VAT))}</span></span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 pb-2 text-xs text-taupe">Cancelled or returned: {Math.round(RETURN_SHARE * 100)}% of the delivery fee + VAT. Every parcel counts as 1 kg. No pickup fee, no minimum, no cash collection fee. Transfer every Monday, free.</p>
+                  </>
+                )}
               </details>
             </details>
           );
@@ -167,7 +183,7 @@ export default function SettlementPage() {
                         <p className="flex items-center gap-1.5 text-sm font-semibold">{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
                         {settlementProblem(r) && <p className="text-xs font-semibold text-danger">{settlementProblem(r)}</p>}
                         <p className="text-xs text-taupe">
-                          {[r.nok_status ?? "Not checked yet", NOK_ZONES[r.zone].label, r.stage === "returned" ? `return fee ${egp(r.fee)}` : `COD ${egp(r.cod)} · fee ${egp(r.fee)}`, r.overdue ? "overdue" : ""].filter(Boolean).join(" · ")}
+                          {[r.nok_status ?? "Not checked yet", r.zoneLabel, r.stage === "returned" ? `return fee ${egp(r.fee)}` : `COD ${egp(r.cod)} · fee ${egp(r.fee)}`, r.overdue ? "overdue" : ""].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       <span className={`shrink-0 text-sm font-semibold ${r.net < 0 ? "text-danger" : "text-success"}`}>{money(r.net)}</span>
