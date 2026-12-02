@@ -21,7 +21,7 @@ export const BOSTA_OPEN_PACKAGE = 7;
 export const BOSTA_COD_FREE = 2000;
 export const BOSTA_COD_PCT = 0.01;
 /** FlexShip: customer opens and refuses, pays this fee; Bosta keeps 20 of it. */
-export const BOSTA_FLEX_FEE = 75;
+export const BOSTA_FLEX_FEE = 85;
 export const BOSTA_FLEX_CUT = 20;
 /** Paid to Bosta every month; fees are taken from this balance. */
 export const BOSTA_MONTHLY = 2000;
@@ -73,17 +73,18 @@ export function settle(s: Shipment) {
   return { zone, zoneLabel, stage: st, cod: st === "returned" || st === "lost" ? 0 : cod, fee, net, deliveryFee, returnFee };
 }
 
-/** Weekly transfer day (Monday). */
-export function nextMonday(from = new Date()) {
+/** Bosta pays out weekly on Wednesday (3), 25 EGP per transfer. */
+export const PAYDAY = 3;
+export const BOSTA_TRANSFER_FEE = 25;
+export function nextPayday(from = new Date()) {
   const d = new Date(from);
   d.setHours(0, 0, 0, 0);
-  const add = (8 - d.getDay()) % 7;
-  d.setDate(d.getDate() + add);
+  d.setDate(d.getDate() + ((PAYDAY - d.getDay() + 7) % 7));
   return d;
 }
-export function lastMonday(from = new Date()) {
+export function lastPayday(from = new Date()) {
   const d = new Date(from);
   d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  d.setDate(d.getDate() - ((d.getDay() - PAYDAY + 7) % 7));
   return d;
 }

@@ -4,7 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useSyncExternalStore } from "react";
 import { db, type Shipment } from "./db";
 import { alertStore } from "./alerts";
-import { lastMonday, stage } from "./settlement";
+import { lastPayday, stage } from "./settlement";
 import { isFailedAttempt } from "./courierStatus";
 
 const isCourier = (s: Shipment) => /bosta/i.test(s.courier) && !!s.tracking;
@@ -45,7 +45,7 @@ export function settlementProblem(s: Shipment): string | null {
   if (!isCourier(s) || s.status === "cancelled") return null;
   const st = stage(s);
   if (st === "lost") return "Lost or damaged: follow up with Bosta";
-  if (st === "transfer" && new Date(s.updated_at).getTime() < lastMonday().getTime()) return "Delivered but not paid yet";
+  if (st === "transfer" && new Date(s.updated_at).getTime() < lastPayday().getTime()) return "Delivered but not paid yet";
   return null;
 }
 

@@ -12,7 +12,7 @@ export type Courier = {
   name: string; // short name shown in the app, e.g. "Bosta"
   fullName: string; // saved on the shipment (shipments.courier)
   note: string; // one line under the name in the chooser
-  create: (order: Order, onStep: (s: string | null) => void) => Promise<CourierResult>;
+  create: (order: Order, onStep: (s: string | null) => void, locationId?: string) => Promise<CourierResult>;
 };
 
 export const COURIERS: Courier[] = [
@@ -20,9 +20,9 @@ export const COURIERS: Courier[] = [
     id: "bosta",
     name: "Bosta",
     fullName: "Bosta",
-    note: "Creates the delivery, books today's pickup and saves the shipping label",
-    create: async (order, onStep) => {
-      const r = await autoBostaShipment(order, onStep);
+    note: "Creates the delivery, books that day's pickup and saves the shipping label",
+    create: async (order, onStep, locationId) => {
+      const r = await autoBostaShipment(order, onStep, locationId);
       if (!r) return null; // area not clear from the address: choose it on the shipment page
       const where = [r.area.district, r.area.city].filter(Boolean).join(", ");
       return r.note

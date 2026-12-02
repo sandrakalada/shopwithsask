@@ -628,24 +628,30 @@ function bostaPickupDate() {
   while (d.getUTCDay() === 5) d.setUTCDate(d.getUTCDate() + 1); // no pickups on Friday
   return d.toISOString().slice(0, 10);
 }
-/** One Bosta pickup per day for all shipments: created by the first shipment of the day, reused after that. */
-async function bostaEnsurePickup() {
+/** One Bosta pickup per day per pickup location: created by that location's first shipment of the day, reused after that. */
+async function bostaEnsurePickup(loc = BOSTA_PICKUP_LOCATION) {
   const date = bostaPickupDate();
-  const { data } = await admin.from("app_settings").select("value").eq("key", "bosta_pickup").maybeSingle();
+  const key = loc === BOSTA_PICKUP_LOCATION ? "bosta_pickup" : `bosta_pickup_${loc}`;
+  const { data } = await admin.from("app_settings").select("value").eq("key", key).maybeSingle();
   if ((data?.value as any)?.date === date) return { pickupId: (data!.value as any).id, date, created: false };
-  // a pickup for that day already open in Bosta (made in the portal or by a tap at the same moment): join it
+  // a pickup for that day and place already open in Bosta (made in the portal or by a tap at the same moment): join it
   const s = await bosta("/pickups/search?pageId=1&pageLimit=50");
-  const open = ((s.body?.data?.list ?? []) as any[]).find((p) => String(p.scheduledDate ?? "").slice(0, 10) === date && !/cancel|done|complete|picked/i.test(String(p.state?.value ?? p.state ?? "")));
+  const open = ((s.body?.data?.list ?? []) as any[]).find((p) => String(p.scheduledDate ?? "").slice(0, 10) === date && String(p.businessLocationId ?? p.pickupLocation?._id ?? loc) === loc && !/cancel|done|complete|picked/i.test(String(p.state?.value ?? p.state ?? "")));
   if (open?._id || open?.puid) {
     const id = open._id ?? open.puid;
-    await admin.from("app_settings").upsert({ key: "bosta_pickup", value: { date, id } });
+    await admin.from("app_settings").upsert({ key, value: { date, id } });
     return { pickupId: id, date, created: false };
   }
-  const r = await bosta("/pickups", { method: "POST", body: JSON.stringify({ businessLocationId: BOSTA_PICKUP_LOCATION, scheduledDate: date }) });
+  const r = await bosta("/pickups", { method: "POST", body: JSON.stringify({ businessLocationId: loc, scheduledDate: date }) });
   const id = r.body?.data?._id ?? r.body?.data?.puid ?? null;
   if (r.status >= 300 || !id) throw new Error(bostaMsg(r));
-  await admin.from("app_settings").upsert({ key: "bosta_pickup", value: { date, id } });
+  await admin.from("app_settings").upsert({ key, value: { date, id } });
   return { pickupId: id, date, created: true };
+}
+/** The owner's pickup locations in Bosta (she chooses one every time she creates a shipment). */
+async function bostaLocations() {
+  const r = await bosta("/pickup-locations");
+  return ((r.body?.data?.list ?? []) as any[]).map((l) => ({ id: l._id, name: l.locationName ?? l.address?.district?.name ?? "Location", area: [l.address?.district?.name, l.address?.city?.name].filter(Boolean).join(", "), isDefault: !!l.isDefault }));
 }
 /** Shipping label PDF (base64) for a Bosta delivery. */
 async function bostaAwb(deliveryId: string, tracking: string) {
@@ -660,7 +666,7 @@ async function bostaAwb(deliveryId: string, tracking: string) {
   }
   throw new Error(last);
 }
-type BostaInput = { images?: string[]; orderName: string; name: string; phone: string; address: string; province?: string; cod: number; description: string; quantity: number; comment?: string; cityId?: string; districtId?: string };
+type BostaInput = { images?: string[]; locationId?: string; orderName: string; name: string; phone: string; address: string; province?: string; cod: number; description: string; quantity: number; comment?: string; cityId?: string; districtId?: string };
 async function bostaCreate(i: BostaInput) {
   const ref = String(i.orderName ?? "").replace(/\D/g, "");
   if (!ref || !i.name || !i.phone || !i.address) throw new Error("Missing name, phone or address");
@@ -683,7 +689,7 @@ async function bostaCreate(i: BostaInput) {
     dropOffAddress: { city: area.cityName, districtId: area.districtId, firstLine: i.address.slice(0, 250) },
     businessReference: ref,
     receiver: { firstName, lastName: rest.join(" ") || firstName, phone },
-    businessLocationId: BOSTA_PICKUP_LOCATION,
+    businessLocationId: i.locationId || BOSTA_PICKUP_LOCATION,
     allowToOpenPackage: true,
   };
   // opening the parcel needs product photos (Bosta error 2150); the field name differs between Bosta versions,
@@ -706,7 +712,7 @@ async function bostaCreate(i: BostaInput) {
   const who = { order_name: `#${ref}`, customer: i.name };
   let pdf: string | null = null, pdfError: string | null = null, pickupError: string | null = null, pickup: any = null;
   try { pdf = await bostaAwb(d._id, tracking); } catch (e) { pdfError = String((e as Error).message); await courierIssue("Bosta", `#${ref} (${tracking}): label could not be downloaded: ${pdfError}`, who); }
-  try { pickup = await bostaEnsurePickup(); } catch (e) { pickupError = String((e as Error).message); await courierIssue("Bosta", `#${ref} (${tracking}) was created but today's pickup could not be booked: ${pickupError}`, who); }
+  try { pickup = await bostaEnsurePickup(i.locationId || BOSTA_PICKUP_LOCATION); } catch (e) { pickupError = String((e as Error).message); await courierIssue("Bosta", `#${ref} (${tracking}) was created but today's pickup could not be booked: ${pickupError}`, who); }
   return { tracking, deliveryId: d._id, area: { city: area.cityName, district: area.districtName ?? null }, pdf, pdfError, pickup, pickupError };
 }
 async function courierIssue(courier: string, detail: string, r: { order_name?: string | null; order_id?: string | null; customer?: string | null } = {}) {
@@ -1370,6 +1376,7 @@ Deno.serve(async (req) => {
     if (action === "fulfill-order") return json(await fulfillOrder(String(body.orderId), body.tracking ?? {}));
     if (action === "mark-paid") return json(await markOrderPaid(String(body.orderId)));
     if (action === "courier-status") return json({ bosta: await bostaStatus() });
+    if (action === "bosta-locations") return json(await bostaLocations());
     if (action === "bosta-create") return json(await bostaCreate(body.shipment));
     if (action === "bosta-area") return json(await bostaArea(String(body.text ?? ""), String(body.province ?? "")));
     if (action === "bosta-cities") return json((await bostaCities()).map((c: any) => ({ id: c._id, name: c.name })));

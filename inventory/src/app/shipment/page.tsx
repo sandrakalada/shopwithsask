@@ -32,6 +32,7 @@ function ShipmentRouter() {
 
 function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; editing?: Shipment; onDone?: () => void }) {
   const router = useRouter();
+  const loc = useSearchParams().get("loc");
   const order = useLiveQuery(async () => (orderId ? (await db.orders.get(orderId)) ?? null : null), [orderId]);
   const [s, setS] = useState<Shipment | null>(editing ?? (orderId ? null : newManualShipment()));
   const [toShopify, setToShopify] = useSaved<boolean>("shipment-shopify", true);
@@ -85,6 +86,7 @@ function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; e
             <BostaPanel
               s={s}
               order={order}
+              loc={loc}
               onDone={async (saved, note) => {
                 if (note) sessionStorage.setItem(`ship-note-${saved.id}`, note);
                 router.replace(`/shipment?id=${saved.id}`);

@@ -10,7 +10,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { BOSTA_BUNDLE, BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_MONTHLY, BOSTA_OPEN_PACKAGE, BOSTA_ZONES, isBosta, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
+import { BOSTA_BUNDLE, BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_MONTHLY, BOSTA_OPEN_PACKAGE, BOSTA_ZONES, isBosta, VAT, BOSTA_TRANSFER_FEE, lastPayday, nextPayday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean };
 
@@ -31,7 +31,7 @@ export default function SettlementPage() {
   const [month, setMonth] = useSaved<number>("settlement-month", 0, null, "session");
 
   const rows = useMemo<Row[]>(() => {
-    const lm = lastMonday().getTime();
+    const lm = lastPayday().getTime();
     return (ships ?? [])
       .filter((s) => isBosta(s) && !!s.tracking && s.status !== "cancelled")
       .map((s) => {
@@ -42,12 +42,14 @@ export default function SettlementPage() {
       .sort((a, b) => b.created_at.localeCompare(a.created_at));
   }, [ships]);
 
-  const next = nextMonday();
+  const next = nextPayday();
   const isToday = next.toDateString() === new Date().toDateString();
   const sum = (f: (r: Row) => boolean, k: "net" | "cod" | "fee") => rows.filter(f).reduce((t, r) => t + r[k], 0);
-  const transfer = sum(GROUPS[0].test, "net");
+  const transferRaw = sum(GROUPS[0].test, "net");
+  // Bosta takes 25 EGP for each weekly transfer
+  const transfer = transferRaw !== 0 ? transferRaw - BOSTA_TRANSFER_FEE : 0;
   const onWay = sum(GROUPS[1].test, "net");
-  // still with a shipping company: on the way, or delivered and waiting for the Monday transfer
+  // still with a shipping company: on the way, or delivered and waiting for the Wednesday transfer
   const holding = rows.filter((r) => r.stage === "on_way" || r.stage === "transfer");
   const withCompany = holding.reduce((t, r) => t + r.net, 0);
   const withCompanyCod = holding.reduce((t, r) => t + r.cod, 0);
@@ -75,7 +77,7 @@ export default function SettlementPage() {
             <div>
               <p className="text-xs text-taupe">Next transfer {isToday ? "today" : day(next)}</p>
               <p className="font-semibold">{money(transfer)}</p>
-              <p className="text-xs text-taupe">delivered orders, weekly</p>
+              <p className="text-xs text-taupe">delivered orders, every Wednesday, after the {BOSTA_TRANSFER_FEE} EGP transfer fee</p>
             </div>
             <div>
               <p className="text-xs text-taupe">On the way</p>
@@ -84,7 +86,7 @@ export default function SettlementPage() {
             </div>
             {sum((r) => r.overdue, "net") !== 0 && (
               <div className="col-span-2">
-                <p className="text-xs text-taupe">Overdue from last Monday</p>
+                <p className="text-xs text-taupe">Overdue from last Wednesday</p>
                 <p className="font-semibold text-danger">{money(sum((r) => r.overdue, "net"))}</p>
               </div>
             )}

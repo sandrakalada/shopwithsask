@@ -58,7 +58,7 @@ export default function AlertWatcher() {
           <Link href="/alerts" onClick={() => alertStore.dismiss(a.id)} className="min-w-0 flex-1">
             <p className="text-[17px] font-bold">Delivered {a.order_name}</p>
             <p className="truncate text-sm opacity-90">{[a.customer, a.total ? `${Math.round(Number(a.total)).toLocaleString("en-US")} EGP collected` : ""].filter(Boolean).join(" · ")}</p>
-            <p className="truncate text-xs opacity-80">Comes in the next Monday transfer{a.created_at ? ` · ${new Date(a.created_at).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" })}` : ""}</p>
+            <p className="truncate text-xs opacity-80">Comes in the next Wednesday transfer{a.created_at ? ` · ${new Date(a.created_at).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" })}` : ""}</p>
           </Link>
           <button onClick={() => alertStore.dismiss(a.id)} className="-m-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white/90 hover:bg-white/15" aria-label="Close">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>

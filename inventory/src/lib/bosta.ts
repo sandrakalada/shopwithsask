@@ -23,6 +23,8 @@ type BostaCreated =
   | { needArea: true; cityId: string | null; cityName: string | null }
   | { needArea?: false; tracking: string; deliveryId: string; area: { city: string; district: string | null }; pdf: string | null; pdfError: string | null; pickup: { date: string } | null; pickupError: string | null };
 
+export type BostaLocation = { id: string; name: string; area: string; isDefault: boolean };
+export const bostaLocations = () => shopify("bosta-locations") as unknown as Promise<BostaLocation[]>;
 export const bostaCities = () => shopify("bosta-cities") as unknown as Promise<{ id: string; name: string }[]>;
 export const bostaDistricts = (cityId: string) => shopify("bosta-districts", { cityId }) as unknown as Promise<{ id: string; name: string }[]>;
 export const bostaGuess = (s: Shipment) =>
@@ -30,7 +32,7 @@ export const bostaGuess = (s: Shipment) =>
 
 /** Creates the Bosta delivery (area from the address, or the one chosen), saves the label and puts the tracking on Shopify.
  * Returns null when the area could not be read from the address. */
-export async function createBostaShipment(base: Shipment, order: Order | null | undefined, o: { cityId?: string; districtId?: string; description?: string } = {}, onStep?: (s: string) => void) {
+export async function createBostaShipment(base: Shipment, order: Order | null | undefined, o: { cityId?: string; districtId?: string; description?: string; locationId?: string } = {}, onStep?: (s: string) => void) {
   const r = base.recipient;
   const address = [r.address1, r.address2, r.city].filter(Boolean).join(", ");
   if (!r.name?.trim() || !r.phone?.trim() || !address || !base.order_name) throw new Error("Name, phone and address are needed");
@@ -42,6 +44,7 @@ export async function createBostaShipment(base: Shipment, order: Order | null | 
   const c = (await shopify("bosta-create", {
     shipment: {
       images,
+      locationId: o.locationId,
       orderName: base.order_name, name: r.name, phone: r.phone, address, province: r.province ?? "", cod: base.cod_amount,
       description: o.description ?? parcelDescription(order, base.contents), quantity: qty || 1, comment: base.note ?? "", cityId: o.cityId, districtId: o.districtId,
     },
@@ -60,6 +63,6 @@ export async function createBostaShipment(base: Shipment, order: Order | null | 
 }
 
 /** One tap from a list. Returns null when the area must be chosen on the shipment page. */
-export async function autoBostaShipment(order: Order, onStep?: (s: string) => void) {
-  return createBostaShipment(newShipmentForOrder(order), order, {}, onStep);
+export async function autoBostaShipment(order: Order, onStep?: (s: string) => void, locationId?: string) {
+  return createBostaShipment(newShipmentForOrder(order), order, { locationId }, onStep);
 }
