@@ -32,19 +32,33 @@ export function nokZone(s: Pick<Shipment, "recipient">): NokZone {
   return pick(prov) ?? pick(all) ?? "cairo";
 }
 
-/** Bosta price list (EGP, Small & Medium parcel, Dec 2026 plan). Returned = "Return to Origin" fee. */
+/** Bosta price list (EGP before 14% VAT, Small & Medium parcel, Dec 2026). fee = deliver, ret = return to origin (refused / not delivered), cret = customer return pickup. */
 export const BOSTA_ZONES = {
-  cairo: { label: "Cairo & Giza", fee: 97, ret: 87 },
-  alex: { label: "Alexandria & Behira", fee: 102, ret: 92 },
-  delta: { label: "Delta & Canal", fee: 110, ret: 100 },
-  near: { label: "Near Upper", fee: 124, ret: 114 },
-  far: { label: "Far Upper, Red Sea & Matrouh", fee: 140, ret: 130 },
-  north: { label: "North Coast", fee: 144, ret: 134 },
-  sinai: { label: "Sinai & New Valley", fee: 160, ret: 150 },
+  cairo: { label: "Cairo & Giza", fee: 97, ret: 87, cret: 107 },
+  alex: { label: "Alexandria & Behira", fee: 102, ret: 92, cret: 112 },
+  delta: { label: "Delta & Canal", fee: 110, ret: 100, cret: 120 },
+  near: { label: "Near Upper", fee: 124, ret: 114, cret: 134 },
+  far: { label: "Far Upper, Red Sea & Matrouh", fee: 140, ret: 130, cret: 150 },
+  north: { label: "North Coast", fee: 144, ret: 134, cret: 154 },
+  sinai: { label: "Sinai & New Valley", fee: 160, ret: 150, cret: 170 },
 } as const;
+/** Every order allows opening the parcel: + 7 EGP on the delivery fee. */
+export const BOSTA_OPEN_PACKAGE = 7;
+/** 1% of the cash collected above 2,000 EGP. */
+export const BOSTA_COD_FREE = 2000;
+export const BOSTA_COD_PCT = 0.01;
+/** FlexShip: customer opens and refuses, pays this fee; Bosta keeps 20 of it. */
+export const BOSTA_FLEX_FEE = 75;
+export const BOSTA_FLEX_CUT = 20;
+/** Paid to Bosta every month; fees are taken from this balance. */
+export const BOSTA_MONTHLY = 2000;
+/** Old flat per-shipment cost; null = use the real fees above. */
+export const BOSTA_BUNDLE: number | null = null;
+/** Bosta fee for one delivered order, VAT included. */
+export function bostaDeliverFee(z: BostaZone, cod: number) {
+  return (BOSTA_ZONES[z].fee + BOSTA_OPEN_PACKAGE + Math.max(0, cod - BOSTA_COD_FREE) * BOSTA_COD_PCT) * (1 + VAT);
+}
 export type BostaZone = keyof typeof BOSTA_ZONES;
-/** Bosta Starter bundle (Dec 2026): 2,000 EGP for 20 shipments = 100 EGP per shipment, any area. One shipment is used at pickup, returned or not. Set to null to go back to the price list. */
-export const BOSTA_BUNDLE: number | null = 100;
 export const isBosta = (s: Pick<Shipment, "courier">) => /bosta/i.test(s.courier ?? "");
 
 export function bostaZone(s: Pick<Shipment, "recipient">): BostaZone {
@@ -81,8 +95,8 @@ export function settle(s: Shipment, kg = 1) {
   if (isBosta(s)) {
     const z = bostaZone(s);
     zone = z; zoneLabel = BOSTA_ZONES[z].label;
-    deliveryFee = BOSTA_BUNDLE ?? BOSTA_ZONES[z].fee;
-    returnFee = BOSTA_BUNDLE ?? BOSTA_ZONES[z].ret;
+    deliveryFee = BOSTA_BUNDLE ?? bostaDeliverFee(z, cod);
+    returnFee = BOSTA_BUNDLE ?? BOSTA_ZONES[z].ret * (1 + VAT);
   } else {
     const z = nokZone(s);
     const base = NOK_ZONES[z].fee + Math.max(0, Math.ceil(kg) - 1) * EXTRA_KG;

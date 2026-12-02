@@ -10,7 +10,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { BOSTA_BUNDLE, BOSTA_ZONES, NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
+import { BOSTA_BUNDLE, BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_MONTHLY, BOSTA_OPEN_PACKAGE, BOSTA_ZONES, isBosta, NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean };
 
@@ -91,6 +91,22 @@ export default function SettlementPage() {
           </div>
         </section>
 
+        {mRows.some((r) => isBosta(r)) && (() => {
+          const used = mRows.filter((r) => isBosta(r)).reduce((t, r) => t + r.fee, 0);
+          const left = BOSTA_MONTHLY - used;
+          return (
+            <section className="card p-4">
+              <p className="text-xs uppercase tracking-wide text-taupe">Bosta balance · {start.toLocaleDateString("en-GB", { month: "long" })}</p>
+              <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
+                <div><p className="text-xs text-taupe">Paid</p><p className="font-semibold">{egp(BOSTA_MONTHLY)}</p></div>
+                <div><p className="text-xs text-taupe">Fees used</p><p className="font-semibold">{egp(Math.round(used * 100) / 100)}</p></div>
+                <div><p className="text-xs text-taupe">Left</p><p className={`font-semibold ${left < 0 ? "text-danger" : "text-success"}`}>{egp(Math.round(left * 100) / 100)}</p></div>
+              </div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className={`h-full ${left < 0 ? "bg-danger" : "bg-success"}`} style={{ width: `${Math.min(100, (used / BOSTA_MONTHLY) * 100)}%` }} /></div>
+            </section>
+          );
+        })()}
+
         {couriers.map((c) => {
           const list = holding.filter((r) => courierName(r.courier) === c);
           return (
@@ -122,7 +138,7 @@ export default function SettlementPage() {
               </ul>
               <details className="group/p border-t border-line px-4 py-2 text-sm">
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{c === "BOSTA" ? (BOSTA_BUNDLE ? `Bosta bundle: ${BOSTA_BUNDLE} EGP per shipment` : "Bosta prices (small & medium parcel)") : `${c} prices (1 kg, + ${Math.round(VAT * 100)}% VAT)`}</span>
+                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{c === "BOSTA" ? (BOSTA_BUNDLE ? `Bosta bundle: ${BOSTA_BUNDLE} EGP per shipment` : `Bosta prices (small & medium, + ${Math.round(VAT * 100)}% VAT)`) : `${c} prices (1 kg, + ${Math.round(VAT * 100)}% VAT)`}</span>
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-taupe transition-transform group-open/p:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
                 </summary>
                 {c === "BOSTA" ? (
@@ -131,11 +147,11 @@ export default function SettlementPage() {
                       {Object.values(BOSTA_ZONES).map((z) => (
                         <li key={z.label} className="flex justify-between py-1.5">
                           <span>{z.label}</span>
-                          <span className="text-taupe">deliver <span className="font-semibold text-ink">{egp(z.fee)}</span> · return {egp(z.ret)}</span>
+                          <span className="text-right text-taupe">deliver <span className="font-semibold text-ink">{egp(z.fee)}</span> · not delivered {egp(z.ret)} · return {egp(z.cret)}</span>
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-2 pb-2 text-xs text-taupe">{BOSTA_BUNDLE ? `Starter bundle: 2,000 EGP for 20 shipments, so every shipment costs you ${BOSTA_BUNDLE} EGP in any area, delivered or returned. The list above is Bosta's normal price without the bundle.` : "Returned or refused parcels pay the return to origin fee. Larger parcel sizes cost more."}</p>
+                    <p className="mt-2 pb-2 text-xs text-taupe">{BOSTA_BUNDLE ? `Starter bundle: 2,000 EGP for 20 shipments, so every shipment costs you ${BOSTA_BUNDLE} EGP in any area, delivered or returned. The list above is Bosta's normal price without the bundle.` : `Delivered: deliver fee + ${BOSTA_OPEN_PACKAGE} EGP open package, plus 1% of the cash above ${BOSTA_COD_FREE.toLocaleString("en-US")} EGP, all + VAT. Refused or not delivered: return to origin fee + VAT. Customer return: return fee + VAT. FlexShip: if the customer opens and refuses, she pays ${BOSTA_FLEX_FEE} EGP and Bosta keeps ${BOSTA_FLEX_CUT}. Fees come out of the ${BOSTA_MONTHLY.toLocaleString("en-US")} EGP you pay Bosta each month.`}</p>
                   </>
                 ) : (
                   <>
