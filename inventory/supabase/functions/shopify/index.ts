@@ -537,7 +537,7 @@ function orderRow(o: any) {
       quantity: l.currentQuantity ?? l.quantity,
       sku: l.sku,
       price: money(l.originalUnitPriceSet),
-      total: (l.currentQuantity ?? l.quantity) === l.quantity ? money(l.discountedTotalSet) : (money(l.discountedTotalSet) / Math.max(1, l.quantity)) * l.currentQuantity,
+      total: (l.currentQuantity ?? l.quantity) === l.quantity ? money(l.discountedTotalSet) : ((money(l.discountedTotalSet) ?? 0) / Math.max(1, l.quantity)) * l.currentQuantity,
       shopify_variant_id: l.variant?.id ? num(l.variant.id) : null,
       image: l.image?.url?.split("?")[0] ?? null,
     })),
@@ -555,6 +555,168 @@ async function bosta(path: string, init: RequestInit = {}) {
   try { body = JSON.parse(text); } catch { /* not json */ }
   return { status: res.status, body };
 }
+
+const BOSTA_EG = "60e4482c7cb7d4bc4849c4d5";
+const BOSTA_PICKUP_LOCATION = "K0jNqW3mGw"; // Giza, 6 October, October Gardens (owner's default pickup location)
+const BOSTA_TRACK = "https://bosta.co/tracking-shipments?shipment-number=";
+const bostaMsg = (r: { status: number; body: any }) => (typeof r.body === "object" ? r.body?.message || JSON.stringify(r.body).slice(0, 200) : String(r.body).slice(0, 200)) || `Bosta answered ${r.status}`;
+let bostaCityCache: any[] | null = null;
+const bostaDistrictCache = new Map<string, any[]>();
+async function bostaCities() {
+  if (bostaCityCache) return bostaCityCache;
+  const r = await bosta(`/cities?countryId=${BOSTA_EG}`);
+  if (r.status !== 200) throw new Error(`Bosta cities: ${bostaMsg(r)}`);
+  return (bostaCityCache = r.body?.data?.list ?? []);
+}
+async function bostaDistricts(cityId: string) {
+  if (bostaDistrictCache.has(cityId)) return bostaDistrictCache.get(cityId)!;
+  const r = await bosta(`/cities/${cityId}/districts`);
+  if (r.status !== 200) throw new Error(`Bosta areas: ${bostaMsg(r)}`);
+  const list = Array.isArray(r.body?.data) ? r.body.data : [];
+  bostaDistrictCache.set(cityId, list);
+  return list;
+}
+/** lower case, Arabic letter variants unified, "el"/"al"/"ال" prefixes dropped */
+const bnorm = (x: string) => ` ${String(x ?? "").toLowerCase()
+  .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ً-ْ]/g, "")
+  .replace(/[\u060C\u061B\u061F\u0640]/g, " ").replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660))
+  .replace(/[^a-z0-9؀-ۿ]+/g, " ")
+  .replace(/(^|\s)(el|al)\s?(?=[a-z])/g, "$1").replace(/(^|\s)ال(?=\S)/g, "$1")
+  .replace(/\s+/g, " ").trim()} `;
+const CITY_WORDS: Record<string, string[]> = {
+  Cairo: ["cairo", "القاهره", "nasr city", "مدينه نصر", "heliopolis", "مصر الجديده", "new cairo", "تجمع", "maadi", "معادي", "rehab", "رحاب", "shorouk", "شروق", "obour", "عبور", "mokattam", "مقطم"],
+  Giza: ["giza", "جيزه", "october", "اكتوبر", "zayed", "زايد", "haram", "هرم", "dokki", "دقي", "mohandessin", "مهندسين", "faisal", "فيصل"],
+  Alexandria: ["alexandria", "اسكندريه", "alex"],
+};
+async function bostaArea(text: string, province: string) {
+  const cities = await bostaCities();
+  // spellings people use -> Bosta's names
+  const SYN: [RegExp, string][] = [[/gad[ie]da/gi, "gedida"], [/heliopolis/gi, "heliopolis masr gedida"], [/nozaha/gi, "nozha"], [/nozha gedida|new nozha/gi, "new nozha"], [/tagamo?u?a|tagmo3|التجمع/gi, "new cairo"], [/manial/gi, "manyal"], [/(tagamo?u?a|tagammoa|التجمع)\s*(5|الخامس)|fifth settlement|5th settlement/gi, "5th settlement fifth settlement"], [/(tagamo?u?a|tagammoa|التجمع)\s*(1|الاول)|first settlement/gi, "1st settlement"], [/champ?[oi]ll?[io]on|شامبليون/gi, "downtown cairo"], [/rab[a3]a|رابعه/gi, "nasr city"], [/zamalek|الزمالك/gi, "zamalek"]];
+  let raw = `${text} ${province}`;
+  for (const [re, to] of SYN) raw = raw.replace(re, (m) => `${m} ${to}`);
+  const t = bnorm(raw);
+  const p = bnorm(province);
+  const found = (w: string) => { const n = bnorm(w); return n.trim().length >= 3 && t.includes(n); };
+  let cands = cities.filter((c: any) => [c.name, c.nameAr, c.alias, ...(CITY_WORDS[c.name] ?? [])].filter(Boolean).some(found));
+  // Shopify addresses often say Cairo for Giza areas (and the other way round): always look in both
+  if (!cands.length || cands.some((c: any) => /cairo|giza/i.test(c.name))) {
+    for (const n of ["Cairo", "Giza"]) { const c = cities.find((x: any) => x.name === n); if (c && !cands.includes(c)) cands.push(c); }
+  }
+  let best: any = null;
+  for (const c of cands) {
+    for (const d of await bostaDistricts(c._id)) {
+      // "Heliopolis Square (Masr ElGedida)": try the name with and without the part in brackets
+      const parts = (x: string) => { const m = String(x ?? "").match(/^(.*?)\s*\((.*)\)\s*$/); return m ? [x, m[1]] : [x]; };
+      const zoneMain = d.districtName === d.zoneName || bnorm(d.districtName).includes(bnorm(d.zoneName)) ? 1 : 0; // the zone's own district wins a zone-only match
+      const names: [string, number][] = [...parts(d.districtName).map((n) => [n, 2] as [string, number]), ...parts(d.districtOtherName).map((n) => [n, 2] as [string, number]), [d.zoneName, zoneMain], [d.zoneOtherName, zoneMain]];
+      for (const [name, bonus] of names) {
+        const n = bnorm(name);
+        if (n.trim().length < 3 || !t.includes(n)) continue;
+        const inProv = [c.name, c.nameAr].some((x) => x && p.includes(bnorm(x)));
+        const score = n.trim().length + bonus + (inProv ? 1 : 0);
+        if (!best || score > best.score) best = { score, cityId: c._id, cityName: c.name, districtId: d.districtId, districtName: d.districtName, zoneName: d.zoneName };
+      }
+    }
+  }
+  return best ? { ...best, cities: null } : { cityId: cands[0]?._id ?? null, cityName: cands[0]?.name ?? null, districtId: null, districtName: null, zoneName: null };
+}
+/** Cairo date (YYYY-MM-DD) for today's pickup; after 1 pm or on Friday it moves to the next working day. */
+function bostaPickupDate() {
+  const now = new Date(Date.now() + 2 * 3600_000); // Cairo time (UTC+2)
+  const d = new Date(now);
+  if (now.getUTCHours() >= 13) d.setUTCDate(d.getUTCDate() + 1);
+  while (d.getUTCDay() === 5) d.setUTCDate(d.getUTCDate() + 1); // no pickups on Friday
+  return d.toISOString().slice(0, 10);
+}
+/** One Bosta pickup per day for all shipments: created by the first shipment of the day, reused after that. */
+async function bostaEnsurePickup() {
+  const date = bostaPickupDate();
+  const { data } = await admin.from("app_settings").select("value").eq("key", "bosta_pickup").maybeSingle();
+  if ((data?.value as any)?.date === date) return { pickupId: (data!.value as any).id, date, created: false };
+  const r = await bosta("/pickups", { method: "POST", body: JSON.stringify({ businessLocationId: BOSTA_PICKUP_LOCATION, scheduledDate: date }) });
+  const id = r.body?.data?._id ?? r.body?.data?.puid ?? null;
+  if (r.status >= 300 || !id) throw new Error(bostaMsg(r));
+  await admin.from("app_settings").upsert({ key: "bosta_pickup", value: { date, id } });
+  return { pickupId: id, date, created: true };
+}
+/** Shipping label PDF (base64) for a Bosta delivery. */
+async function bostaAwb(deliveryId: string, tracking: string) {
+  const tries = [`/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A6`, `/deliveries/awb/${deliveryId}`, `/deliveries/mass-awb?ids=${tracking}`];
+  let last = "";
+  for (const t of tries) {
+    const r = await bosta(t);
+    const d = r.body?.data;
+    const b64 = typeof d === "string" ? d : d?.data ?? d?.pdf ?? null;
+    if (r.status === 200 && typeof b64 === "string" && b64.length > 500) return b64.replace(/^data:application\/pdf;base64,/, "");
+    last = `${t}: ${bostaMsg(r)}`;
+  }
+  throw new Error(last);
+}
+type BostaInput = { orderName: string; name: string; phone: string; address: string; province?: string; cod: number; description: string; quantity: number; comment?: string; cityId?: string; districtId?: string };
+async function bostaCreate(i: BostaInput) {
+  const ref = String(i.orderName ?? "").replace(/\D/g, "");
+  if (!ref || !i.name || !i.phone || !i.address) throw new Error("Missing name, phone or address");
+  // never the same order twice
+  const { data: dup } = await admin.from("shipments").select("tracking").eq("order_name", `#${ref}`).ilike("courier", "bosta%").neq("status", "cancelled").limit(1);
+  if (dup?.length) throw new Error(`#${ref} already has a Bosta shipment (${dup[0].tracking})`);
+  let area: any;
+  if (i.districtId && i.cityId) {
+    const c = (await bostaCities()).find((x: any) => x._id === i.cityId);
+    area = { cityId: i.cityId, cityName: c?.name, districtId: i.districtId };
+  } else area = await bostaArea(i.address, i.province ?? "");
+  if (!area.districtId) return { needArea: true, cityId: area.cityId, cityName: area.cityName };
+  const [firstName, ...rest] = i.name.trim().split(/\s+/);
+  const phone = i.phone.replace(/\D/g, "").replace(/^20(?=1\d{9}$)/, "0");
+  const body = {
+    type: 10,
+    specs: { packageType: "Parcel", size: "SMALL", packageDetails: { itemsCount: Math.max(1, Number(i.quantity) || 1), description: String(i.description).slice(0, 200) } },
+    notes: i.comment ?? "",
+    cod: Math.max(0, Math.round(Number(i.cod) || 0)),
+    dropOffAddress: { city: area.cityName, districtId: area.districtId, firstLine: i.address.slice(0, 250) },
+    businessReference: ref,
+    receiver: { firstName, lastName: rest.join(" ") || firstName, phone },
+    businessLocationId: BOSTA_PICKUP_LOCATION,
+    allowToOpenPackage: true,
+  };
+  const r = await bosta("/deliveries?apiVersion=1", { method: "POST", body: JSON.stringify(body) });
+  const d = r.body?.data;
+  if (r.status >= 300 || !d?.trackingNumber) throw new Error(`Bosta did not create it: ${bostaMsg(r)}`);
+  const tracking = String(d.trackingNumber);
+  const who = { order_name: `#${ref}`, customer: i.name };
+  let pdf: string | null = null, pdfError: string | null = null, pickupError: string | null = null, pickup: any = null;
+  try { pdf = await bostaAwb(d._id, tracking); } catch (e) { pdfError = String((e as Error).message); await courierIssue("Bosta", `#${ref} (${tracking}): label could not be downloaded: ${pdfError}`, who); }
+  try { pickup = await bostaEnsurePickup(); } catch (e) { pickupError = String((e as Error).message); await courierIssue("Bosta", `#${ref} (${tracking}) was created but today's pickup could not be booked: ${pickupError}`, who); }
+  return { tracking, deliveryId: d._id, area: { city: area.cityName, district: area.districtName ?? null }, pdf, pdfError, pickup, pickupError };
+}
+async function courierIssue(courier: string, detail: string, r: { order_name?: string | null; order_id?: string | null; customer?: string | null } = {}) {
+  await admin.from("wa_alerts").insert({ order_name: r.order_name ?? courier, order_id: r.order_id ?? null, customer: r.customer ?? null, kind: `${courier} problem`, detail });
+}
+/** Hourly: reads each open Bosta shipment's status; a change updates the shipment and pops an alert. */
+async function bostaStatus() {
+  const since = new Date(Date.now() - 60 * 86400_000).toISOString();
+  const { data: rows, error } = await admin.from("shipments").select("id, order_id, order_name, tracking, status, cod_amount, recipient, nok_status").ilike("courier", "bosta%").gte("created_at", since).not("status", "eq", "cancelled");
+  if (error) throw error;
+  let checked = 0, changed = 0;
+  for (const r of rows ?? []) {
+    if (r.nok_status && /^(delivered|returned|terminated|lost|damaged|archived|cancel)/i.test(r.nok_status)) continue;
+    try {
+      const res = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
+      checked++;
+      const st = res.body?.data?.state?.value ?? res.body?.data?.state;
+      if (res.status !== 200 || !st) { await courierIssue("Bosta", `Status check for ${r.tracking} failed: ${bostaMsg(res)}`, r); continue; }
+      const now = new Date().toISOString();
+      const patch: Record<string, unknown> = { nok_checked_at: now };
+      if (st !== r.nok_status) {
+        Object.assign(patch, { nok_status: st, status: appStatus(st, r.status), updated_at: now });
+        changed++;
+        if (r.nok_status) await admin.from("wa_alerts").insert({ order_name: r.order_name ?? r.tracking, order_id: r.order_id, customer: r.recipient?.name ?? null, phone: r.recipient?.phone ?? null, total: r.cod_amount, kind: `Bosta: ${st}`, detail: [`Was ${r.nok_status}`, `Tracking ${r.tracking}`].join(" · ") });
+      }
+      await admin.from("shipments").update(patch).eq("id", r.id);
+    } catch (e) { await courierIssue("Bosta", `Status check for ${r.tracking} failed: ${String((e as Error).message)}`, r); }
+  }
+  return { checked, changed };
+}
+
 async function bostaCheck() {
   const out: Record<string, unknown> = { key: !!Deno.env.get("BOSTA_API_KEY") };
   for (const path of ["/pickup-locations", "/cities?countryId=60e4482c7cb7d4bc4849c4d5"]) {
@@ -1449,8 +1611,10 @@ Deno.serve(async (req) => {
         if (error) throw error;
         return json({ url: data.signedUrl });
       }
-      if (cb.action === "nok-status") return json(await nokStatus().catch(async (e) => { await nokIssue(`Hourly Nok status check failed: ${String(e.message)}`); throw e; })); // hourly courier status check
-      if (cb.action === "bosta-check") return json(await bostaCheck()); // confirms the Bosta key works (never returns the key)
+      if (cb.action === "nok-status") return json({ nok: await nokStatus().catch(async (e) => { await nokIssue(`Hourly Nok status check failed: ${String(e.message)}`); return { error: String(e.message) }; }), bosta: await bostaStatus().catch(async (e) => { await courierIssue("Bosta", `Hourly Bosta status check failed: ${String(e.message)}`); return { error: String(e.message) }; }) }); // hourly courier status check
+      if (cb.action === "bosta-check") return json(await bostaCheck());
+      if (cb.action === "bosta-area") return json(await bostaArea(String(cb.text ?? ""), String(cb.province ?? ""))); // test the area matching (read-only)
+      if (cb.action === "bosta-get" && typeof cb.path === "string" && /^\/(cities|pickup-locations|pickups|deliveries\/business)/.test(cb.path)) return json(await bosta(cb.path)); // read-only lookups // confirms the Bosta key works (never returns the key)
       if (cb.action === "nok-api-check") return json(await nokApiCheck().catch((e) => ({ key: !!Deno.env.get("NOK_API_KEY"), error: String(e.message) })));
       if (cb.action === "nok-check") return json({ username: !!Deno.env.get("NOK_USERNAME"), password: !!Deno.env.get("NOK_PASSWORD"), login: await new NokSession().login().then(() => "ok", (e) => String(e.message)) });
       if (cb.action === "settlement-reminder") return json(await settlementReminder()); // Monday transfer reminder
@@ -1482,7 +1646,11 @@ Deno.serve(async (req) => {
     if (action === "stock-check") return json(await stockCheck());
     if (action === "fulfill-order") return json(await fulfillOrder(String(body.orderId), body.tracking ?? {}));
     if (action === "mark-paid") return json(await markOrderPaid(String(body.orderId)));
-    if (action === "nok-status") return json(await nokStatus());
+    if (action === "nok-status") return json({ nok: await nokStatus(), bosta: await bostaStatus() });
+    if (action === "bosta-create") return json(await bostaCreate(body.shipment));
+    if (action === "bosta-area") return json(await bostaArea(String(body.text ?? ""), String(body.province ?? "")));
+    if (action === "bosta-cities") return json((await bostaCities()).map((c: any) => ({ id: c._id, name: c.name })));
+    if (action === "bosta-districts") return json((await bostaDistricts(String(body.cityId))).map((d: any) => ({ id: d.districtId, name: d.districtName === d.zoneName ? d.districtName : `${d.districtName} (${d.zoneName})` })));
     if (action === "nok-governorates") return json((await nokApi("/governorates/")).results ?? []);
     if (action === "nok-zones") return json(await nokZones(Number(body.governorateId)));
     if (action === "nok-create") return json(await nokCreate(body.shipment).catch(async (e) => { await nokIssue(`Create shipment for ${body.shipment?.orderName ?? "an order"} failed: ${String(e.message)}`, { order_name: body.shipment?.orderName, customer: body.shipment?.name }); throw e; }));

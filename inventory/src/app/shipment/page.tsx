@@ -12,7 +12,7 @@ import { Header } from "@/components/ui";
 import { PrintIcon, TruckIcon, WhatsAppIcon } from "@/components/Icons";
 import { useShippingLabel } from "@/components/useShippingLabel";
 import AwbUpload, { type AwbResult } from "@/components/AwbUpload";
-import NokPanel from "@/components/NokPanel";
+import BostaPanel from "@/components/BostaPanel";
 import NokProblems from "@/components/NokProblems";
 import { FLAG, settlementProblem, shipmentProblem } from "@/lib/problems";
 import { uploadAwb } from "@/lib/awb";
@@ -87,7 +87,7 @@ function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; e
       <main className={editing ? "space-y-4" : "space-y-4 p-4 pb-32 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0"}>
         <div className="space-y-4">
           {!editing && order && (
-            <NokPanel
+            <BostaPanel
               s={s}
               order={order}
               onDone={async (saved, note) => {
@@ -182,7 +182,7 @@ function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; e
           <div className="grid grid-cols-2 gap-2">
             {editing && <button className="btn-light" onClick={onDone}>Cancel</button>}
             <button className={`${order && !editing ? "btn-light" : "btn-dark"} ${editing ? "" : "col-span-2"}`} disabled={!valid || busy} onClick={save}>
-              <TruckIcon className="h-5 w-5" /> {busy ? "Saving" : editing ? "Save changes" : order ? "Save without Nok" : "Create shipment"}
+              <TruckIcon className="h-5 w-5" /> {busy ? "Saving" : editing ? "Save changes" : order ? "Save without Bosta" : "Create shipment"}
             </button>
           </div>
           {!valid && <p className="text-xs text-taupe">Name, phone, address and tracking number are needed.</p>}
@@ -378,11 +378,11 @@ function ShipmentView({ id }: { id: string }) {
 
         <aside className="mt-4 space-y-3 lg:sticky lg:top-24 lg:mt-0">
           {!s.awb_path && order && (
-            <NokPanel
+            <BostaPanel
               s={s}
               order={order}
               onDone={async (_saved, note) => {
-                setMsg(note ? { ok: false, text: note } : { ok: true, text: "Created in Nok. The label is ready." });
+                setMsg(note ? { ok: false, text: note } : { ok: true, text: "Created in Bosta. The label is ready." });
               }}
             />
           )}

@@ -76,7 +76,7 @@ export function newShipmentForOrder(o: Order): Shipment {
     id: crypto.randomUUID(),
     order_id: o.id,
     order_name: o.name,
-    courier: "Nok Courier",
+    courier: "Bosta",
     tracking: `SWS${o.name.replace(/\D/g, "")}`,
     status: "ready",
     cod_amount: codFor(o),

@@ -1,0 +1,50 @@
+"use client";
+
+import type { Order, Shipment } from "./db";
+import { shopify } from "./sync";
+import { nokDescription, pdfFile } from "./nok";
+import { uploadAwb } from "./awb";
+import { newShipmentForOrder, saveShipment, sendToShopify } from "./shipments";
+
+export const BOSTA = "Bosta";
+
+type BostaCreated =
+  | { needArea: true; cityId: string | null; cityName: string | null }
+  | { needArea?: false; tracking: string; deliveryId: string; area: { city: string; district: string | null }; pdf: string | null; pdfError: string | null; pickup: { date: string } | null; pickupError: string | null };
+
+export const bostaCities = () => shopify("bosta-cities") as unknown as Promise<{ id: string; name: string }[]>;
+export const bostaDistricts = (cityId: string) => shopify("bosta-districts", { cityId }) as unknown as Promise<{ id: string; name: string }[]>;
+export const bostaGuess = (s: Shipment) =>
+  shopify("bosta-area", { text: [s.recipient.address1, s.recipient.address2, s.recipient.city].filter(Boolean).join(", "), province: s.recipient.province ?? "" }) as unknown as Promise<{ cityId: string | null; districtId: string | null }>;
+
+/** Creates the Bosta delivery (area from the address, or the one chosen), saves the label and puts the tracking on Shopify.
+ * Returns null when the area could not be read from the address. */
+export async function createBostaShipment(base: Shipment, order: Order | null | undefined, o: { cityId?: string; districtId?: string; description?: string } = {}, onStep?: (s: string) => void) {
+  const r = base.recipient;
+  const address = [r.address1, r.address2, r.city].filter(Boolean).join(", ");
+  if (!r.name?.trim() || !r.phone?.trim() || !address || !base.order_name) throw new Error("Name, phone and address are needed");
+  onStep?.("Creating in Bosta");
+  const qty = order ? order.line_items.reduce((t, l) => t + l.quantity, 0) : base.pieces;
+  const c = (await shopify("bosta-create", {
+    shipment: {
+      orderName: base.order_name, name: r.name, phone: r.phone, address, province: r.province ?? "", cod: base.cod_amount,
+      description: o.description ?? nokDescription(order, base.contents), quantity: qty || 1, comment: base.note ?? "", cityId: o.cityId, districtId: o.districtId,
+    },
+  })) as unknown as BostaCreated;
+  if (c.needArea) return null;
+  let row: Shipment = { ...base, courier: BOSTA, tracking: c.tracking };
+  if (c.pdf) {
+    onStep?.("Saving the label");
+    row = { ...row, awb_path: await uploadAwb(row.id, pdfFile(c.pdf, `bosta-${c.tracking}.pdf`)) };
+  }
+  const saved = await saveShipment(row);
+  onStep?.("Updating Shopify");
+  const notes = [c.pickupError && `Pickup not booked: ${c.pickupError}`, c.pdfError && `Label not ready yet: ${c.pdfError}`];
+  try { await sendToShopify(saved, false); } catch (e) { notes.push(`Shopify not updated: ${(e as Error).message}`); }
+  return { saved, area: c.area, pickupDate: c.pickup?.date ?? null, note: notes.filter(Boolean).join(" ") || null };
+}
+
+/** One tap from a list. Returns null when the area must be chosen on the shipment page. */
+export async function autoBostaShipment(order: Order, onStep?: (s: string) => void) {
+  return createBostaShipment(newShipmentForOrder(order), order, {}, onStep);
+}

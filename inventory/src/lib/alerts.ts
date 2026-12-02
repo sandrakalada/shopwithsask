@@ -30,7 +30,7 @@ export const alertStore = {
 
 /** Nok delivered (first time): green celebration that stays until it is closed, even if the app was shut. */
 export const isDeliveredAlert = (a: { kind: string; detail: string | null }) =>
-  /^Nok: Delivered$/i.test(a.kind.trim()) || (/^Nok: Delivered/i.test(a.kind) && !/Was Delivered/i.test(a.detail ?? ""));
+  /^(?:Nok|Bosta): Delivered$/i.test(a.kind.trim()) || (/^(?:Nok|Bosta): Delivered/i.test(a.kind) && !/Was Delivered/i.test(a.detail ?? ""));
 const CLOSED = "sask-delivered-closed";
 function closedDelivered() {
   try { return new Set<number>(JSON.parse(localStorage.getItem(CLOSED) ?? "[]")); } catch { return new Set<number>(); }
@@ -64,7 +64,7 @@ export async function checkAlerts() {
   const keep = [...state.fresh, ...add];
   // keep every delivery pop up, and the latest 3 others
   const others = keep.filter((a) => !isDeliveredAlert(a)).slice(-3);
-  set({ unseen: rows.length, nokProblems: rows.filter((r) => r.kind === "Nok problem").length, fresh: keep.filter((a) => isDeliveredAlert(a) || others.includes(a)) });
+  set({ unseen: rows.length, nokProblems: rows.filter((r) => /^(Nok|Bosta) problem$/.test(r.kind)).length, fresh: keep.filter((a) => isDeliveredAlert(a) || others.includes(a)) });
   if (add.some(isDeliveredAlert)) celebrate();
   else if (add.length) chime();
 }

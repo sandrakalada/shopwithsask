@@ -14,7 +14,7 @@ export default function NokProblems() {
     void supabase
       .from("wa_alerts")
       .select("id, created_at, order_name, detail")
-      .eq("kind", "Nok problem")
+      .in("kind", ["Nok problem", "Bosta problem"])
       .eq("seen", false)
       .order("id", { ascending: false })
       .limit(10)
@@ -30,7 +30,7 @@ export default function NokProblems() {
   return (
     <section className="card border-l-4 border-danger p-4 text-sm" role="alert">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-semibold text-danger">Nok problems ({rows.length})</p>
+        <p className="font-semibold text-danger">Shipping problems ({rows.length})</p>
         <button className="btn-plain min-h-11 px-3 text-[13px]" onClick={clear}>Mark as read</button>
       </div>
       <ul className="mt-2 space-y-1.5">

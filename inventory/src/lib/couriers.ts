@@ -1,5 +1,5 @@
 import type { Order } from "./db";
-import { autoNokShipment } from "./nokShip";
+import { autoBostaShipment } from "./bosta";
 
 /** Result of a one-tap shipment: null means "open the shipment page to finish it". */
 export type CourierResult = { ok: boolean; text: string } | null;
@@ -17,18 +17,20 @@ export type Courier = {
 
 export const COURIERS: Courier[] = [
   {
-    id: "nok",
-    name: "NOK",
-    fullName: "Nok Courier",
-    note: "Creates the shipment, adds it to today's pickup and saves the shipping label",
+    id: "bosta",
+    name: "Bosta",
+    fullName: "Bosta",
+    note: "Creates the delivery, books today's pickup and saves the shipping label",
     create: async (order, onStep) => {
-      const r = await autoNokShipment(order, onStep);
+      const r = await autoBostaShipment(order, onStep);
       if (!r) return null; // area not clear from the address: choose it on the shipment page
+      const where = [r.area.district, r.area.city].filter(Boolean).join(", ");
       return r.note
-        ? { ok: false, text: `${order.name}: AWB ${r.saved.tracking}. ${r.note}` }
-        : { ok: true, text: `${order.name} created (NOK): AWB ${r.saved.tracking}. Label ready.` };
+        ? { ok: false, text: `${order.name}: ${r.saved.tracking}. ${r.note}` }
+        : { ok: true, text: `${order.name} created (Bosta): ${r.saved.tracking}${where ? ` · ${where}` : ""}. Label ready.` };
     },
   },
+  // Nok Courier is no longer used (moved to Bosta in Dec 2026); its code stays in nokShip.ts for old shipments.
 ];
 
 export const courierById = (id: string) => COURIERS.find((c) => c.id === id);
