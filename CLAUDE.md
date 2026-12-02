@@ -11,6 +11,7 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 
 ## Always
 - Bilingual: everything customer-facing in English and Arabic (natural Egyptian-market Arabic; never use "حريمي", never repeat "للسيدات").
+- Never use the words "breast" or "breasted" (e.g. double-breasted, single-breasted) in any product title, description, SEO, alt text or app name. Say "two rows of buttons" / "button front" instead.
 - NO TAXES anywhere. Every variant taxable:false. No tax wording in products, SEO, theme or emails.
 - No emojis anywhere.
 - Keep replies to the owner brief.
