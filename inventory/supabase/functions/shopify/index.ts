@@ -1613,6 +1613,15 @@ Deno.serve(async (req) => {
       }
       if (cb.action === "nok-status") return json({ nok: await nokStatus().catch(async (e) => { await nokIssue(`Hourly Nok status check failed: ${String(e.message)}`); return { error: String(e.message) }; }), bosta: await bostaStatus().catch(async (e) => { await courierIssue("Bosta", `Hourly Bosta status check failed: ${String(e.message)}`); return { error: String(e.message) }; }) }); // hourly courier status check
       if (cb.action === "bosta-check") return json(await bostaCheck());
+      // scheduled go-live (owner confirmed): Shopify product ids -> ACTIVE
+      if (cb.action === "publish-products") {
+        const out: Record<string, string> = {};
+        for (const sid of (cb.ids ?? []) as string[]) {
+          const { data: p } = await admin.from("products").select("id").eq("shopify_product_id", String(sid)).maybeSingle();
+          try { out[sid] = p ? (await publishProduct(p.id)).status : "not in app"; } catch (e) { out[sid] = String((e as Error).message); }
+        }
+        return json(out);
+      }
       if (cb.action === "bosta-area") return json(await bostaArea(String(cb.text ?? ""), String(cb.province ?? ""))); // test the area matching (read-only)
       if (cb.action === "bosta-get" && typeof cb.path === "string" && /^\/(cities|pickup-locations|pickups|deliveries\/business)/.test(cb.path)) return json(await bosta(cb.path)); // read-only lookups // confirms the Bosta key works (never returns the key)
       if (cb.action === "nok-api-check") return json(await nokApiCheck().catch((e) => ({ key: !!Deno.env.get("NOK_API_KEY"), error: String(e.message) })));
