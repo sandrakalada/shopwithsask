@@ -714,3 +714,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-02 18:35 UTC check
 - Today: FB catalog 345 (6 ATC, 1 pur), IG catalog 153 (2 ATC, 2 pur), Retargeting 85 (2 ATC, 1 pur). All ads ACTIVE. Product set 164 (purple bomber sold out, dropped). No new images. Limit used 1,201 of 5,000.
 - New order #1455 Iridescent Purple Bomber Jacket 935 Cairo (FB catalog). Today 6 orders 7,750: 3 from catalog ads (FB 1, IG 2), 3 organic.
+
+### 2026-12-02 21:36 UTC check
+- Today: FB catalog 445 (10 ATC, 3 pur), IG catalog 208 (8 ATC, 3 pur), Retargeting 98 (2 ATC, 1 pur). All ads ACTIVE. Product set 161. Limit used 1,373 of 5,000.
+- New: #1456 Velvet Buttoned Top 1,025 (FB catalog), #1457 Sheer Polka Dot Mesh Maxi Skirt 1,345 Shorouk (FB catalog), #1458 3 items 2,740 New Cairo (IG organic). Day total 9 orders 12,860; catalog ads 5 orders 5,995 on ~751 spend.
+- New products: 2 drafts (Striped Rose Hooded Knit Cardigan, Beige Stand Collar Button Vest) set up correctly, not yet published; images 900x1200 (flagged to owner). Morning check scheduled 06:30 UTC.
