@@ -693,3 +693,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-02 08:25 UTC
 - Owner: keep the 3-hour check. Re-enabled trig_0113qSo59m5SVLCUM1JsbnDq with the new setup (no end date). Yesterday spend: FB catalog 575, IG catalog 257. Limit used 692 of 5,000 since Nov 30 reset. Daily plan: Meta 790 + Google 100 = 890. Retargeting still paused awaiting budget.
+
+### 2026-12-02 08:30 UTC
+- Owner: retargeting ON at 100/day (campaign, ad set 52567266192320, ad 52567266210920 set ACTIVE; in review). Total 990/day incl. Google.
+- Owner uploaded 2K images for Floral Print Sleeveless Vest (7 imgs, 1536+ px, 4 in stock) and Star Embroidered Denim Vest (5 imgs, 1362+ px, 1 left). Both already synced to the catalog (image_url = new SASK-...-2K files, Shopify pads to 1080x1080). In-stock product set has 169 items. Many other in-stock products still have main images under 1080 px (900x1200 and similar); offered owner the list.
+- 3-hour check prompt updated with stock and image checks.
