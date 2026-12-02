@@ -43,6 +43,8 @@ export const BOSTA_ZONES = {
   sinai: { label: "Sinai & New Valley", fee: 160, ret: 150 },
 } as const;
 export type BostaZone = keyof typeof BOSTA_ZONES;
+/** Bosta Starter bundle (Dec 2026): 2,000 EGP for 20 shipments = 100 EGP per shipment, any area. One shipment is used at pickup, returned or not. Set to null to go back to the price list. */
+export const BOSTA_BUNDLE: number | null = 100;
 export const isBosta = (s: Pick<Shipment, "courier">) => /bosta/i.test(s.courier ?? "");
 
 export function bostaZone(s: Pick<Shipment, "recipient">): BostaZone {
@@ -78,7 +80,9 @@ export function settle(s: Shipment, kg = 1) {
   let zone: string, zoneLabel: string, deliveryFee: number, returnFee: number;
   if (isBosta(s)) {
     const z = bostaZone(s);
-    zone = z; zoneLabel = BOSTA_ZONES[z].label; deliveryFee = BOSTA_ZONES[z].fee; returnFee = BOSTA_ZONES[z].ret;
+    zone = z; zoneLabel = BOSTA_ZONES[z].label;
+    deliveryFee = BOSTA_BUNDLE ?? BOSTA_ZONES[z].fee;
+    returnFee = BOSTA_BUNDLE ?? BOSTA_ZONES[z].ret;
   } else {
     const z = nokZone(s);
     const base = NOK_ZONES[z].fee + Math.max(0, Math.ceil(kg) - 1) * EXTRA_KG;

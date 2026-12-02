@@ -10,7 +10,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { BOSTA_ZONES, NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
+import { BOSTA_BUNDLE, BOSTA_ZONES, NOK_ZONES, RETURN_SHARE, VAT, lastMonday, nextMonday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean };
 
@@ -122,7 +122,7 @@ export default function SettlementPage() {
               </ul>
               <details className="group/p border-t border-line px-4 py-2 text-sm">
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{c === "BOSTA" ? "Bosta prices (small & medium parcel)" : `${c} prices (1 kg, + ${Math.round(VAT * 100)}% VAT)`}</span>
+                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{c === "BOSTA" ? (BOSTA_BUNDLE ? `Bosta bundle: ${BOSTA_BUNDLE} EGP per shipment` : "Bosta prices (small & medium parcel)") : `${c} prices (1 kg, + ${Math.round(VAT * 100)}% VAT)`}</span>
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-taupe transition-transform group-open/p:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
                 </summary>
                 {c === "BOSTA" ? (
@@ -135,7 +135,7 @@ export default function SettlementPage() {
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-2 pb-2 text-xs text-taupe">Returned or refused parcels pay the return to origin fee. Larger parcel sizes cost more.</p>
+                    <p className="mt-2 pb-2 text-xs text-taupe">{BOSTA_BUNDLE ? `Starter bundle: 2,000 EGP for 20 shipments, so every shipment costs you ${BOSTA_BUNDLE} EGP in any area, delivered or returned. The list above is Bosta's normal price without the bundle.` : "Returned or refused parcels pay the return to origin fee. Larger parcel sizes cost more."}</p>
                   </>
                 ) : (
                   <>
