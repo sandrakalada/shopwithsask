@@ -649,7 +649,7 @@ async function bostaEnsurePickup() {
 }
 /** Shipping label PDF (base64) for a Bosta delivery. */
 async function bostaAwb(deliveryId: string, tracking: string) {
-  const tries = [`/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A6`, `/deliveries/awb/${deliveryId}`, `/deliveries/mass-awb?ids=${tracking}`];
+  const tries = [`/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A5`, `/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A6`, `/deliveries/awb/${deliveryId}`, `/deliveries/mass-awb?ids=${tracking}`];
   let last = "";
   for (const t of tries) {
     const r = await bosta(t);

@@ -21,6 +21,8 @@ export function useShippingLabel(order: Order | null | undefined, shipment?: Shi
   const sig = order ? JSON.stringify([order.id, order.updated_at, shipment?.updated_at, shipment?.tracking, shipment?.cod_amount, shipment?.recipient, shipment?.courier, shipment?.pieces, shipment?.contents, shipment?.awb_path]) : "";
 
   const awbPath = shipment?.awb_path ?? null;
+  // Bosta label prints on A5 paper, Nok on 100 x 150 mm
+  const [pw, ph] = /bosta/i.test(shipment?.courier ?? "") ? [148, 210] : [100, 150];
 
   // Nok Courier AWB uploaded: that is the label
   useEffect(() => {
@@ -32,12 +34,12 @@ export function useShippingLabel(order: Order | null | undefined, shipment?: Shi
       if (!got || cancelled) return;
       const { url, pdf } = got;
       setLabel({ url, pdf });
-      preparePrint([url], 100, 150, pdf);
+      preparePrint([url], pw, ph, pdf);
     })();
     return () => {
       cancelled = true;
     };
-  }, [awbPath]);
+  }, [awbPath, pw, ph]);
 
   useEffect(() => {
     if (!order || awbPath || !OWN_LABEL) return;
