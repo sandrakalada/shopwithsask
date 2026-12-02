@@ -690,3 +690,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-01 08:10 UTC: November retargeting built PAUSED (owner's Nov 28 ask)
 - Audiences: IG engagers 30d 52567266150520, FB page engagers 30d 52567266174320, cart/checkout no purchase 30d 52565583013920, purchasers 30d 52567266177120 (excluded).
 - Campaign 52567266178720 "SWS | Retargeting | Nov engagers + cart no purchase | IG + FB Feed | Dec 2026" (catalog sales, CBO placeholder 100/day, PAUSED), ad set 52567266192320 (women 20-45, Egypt residents, IG feed + FB feed, Purchase, Advantage+ off, ends Dec 31), ad 52567266210920 = in-stock catalog creative (shows boho maxi skirt, in-stock jackets etc. dynamically). Single-post creatives cannot run in a catalog campaign (Missing Product Set). Waiting for owner's budget. Reminded owner about the bulk email.
+
+### 2026-12-02 08:25 UTC
+- Owner: keep the 3-hour check. Re-enabled trig_0113qSo59m5SVLCUM1JsbnDq with the new setup (no end date). Yesterday spend: FB catalog 575, IG catalog 257. Limit used 692 of 5,000 since Nov 30 reset. Daily plan: Meta 790 + Google 100 = 890. Retargeting still paused awaiting budget.
