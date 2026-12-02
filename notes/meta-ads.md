@@ -702,3 +702,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-02 09:36 UTC check
 - Today so far: FB catalog 103 (2 ATC), IG catalog 31, Retargeting 31 (live, delivering). All 3 ads ACTIVE, no issues. Product set 169; sold-out sync OK (Leopard Print Mini Skirt shows out of stock). Floral Print Sleeveless Vest new front image (1365x2048) synced to catalog. Limit used 784 of 5,000.
 - Orders Dec 1 (Cairo): #1445 Polka Dot Asym Maxi 1,225, #1447 Striped Dress 885, #1448 Boho Chic Vest 1,125, #1449 Black Boho Vest 1,065 (all FB catalog); #1446 Embroidered Boho Jacket 1,215 (IG organic). Overnight Dec 2: #1450 Lace Top + Brown Ruffled Skirt 1,875 (IG catalog, first order from it).
+
+### 2026-12-02 12:36 UTC check
+- Today: FB catalog 192 (3 ATC), IG catalog 74 (1 ATC, 1 pur), Retargeting 50 (1 ATC). All ads ACTIVE. Product set 169 -> 167 (both puffer vests sold out, dropped automatically). No new product images since last check. Limit used 936 of 5,000.
+- Orders today (Cairo): #1450 1,875 IG catalog; #1451 Black Faux Leather Puffer Vest 1,125 (Google organic); #1452 Beige Puffer Vest 1,125 Almaza (IG organic).
