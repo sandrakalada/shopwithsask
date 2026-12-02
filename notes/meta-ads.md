@@ -690,4 +690,16 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-01 08:10 UTC: November retargeting built PAUSED (owner's Nov 28 ask)
 - Audiences: IG engagers 30d 52567266150520, FB page engagers 30d 52567266174320, cart/checkout no purchase 30d 52565583013920, purchasers 30d 52567266177120 (excluded).
 - Campaign 52567266178720 "SWS | Retargeting | Nov engagers + cart no purchase | IG + FB Feed | Dec 2026" (catalog sales, CBO placeholder 100/day, PAUSED), ad set 52567266192320 (women 20-45, Egypt residents, IG feed + FB feed, Purchase, Advantage+ off, ends Dec 31), ad 52567266210920 = in-stock catalog creative (shows boho maxi skirt, in-stock jackets etc. dynamically). Single-post creatives cannot run in a catalog campaign (Missing Product Set). Waiting for owner's budget. Reminded owner about the bulk email.
-2026-12-01 daily report: Nov 30 Meta 818 EGP (catalog 457 / 19 ATC / Meta 5 pur; IG Stories+Reels 118 / 3 ATC; WARM 101 / 0; POLKA 84 / 0 (offer ended); NEW 58 / 1). Meta counted 5 (7,230) vs Shopify 2 Meta-paid (4,125); store 3 orders 4,940. Last 7 days Meta 6,687 EGP, Shopify Meta-paid 20 kept (27,420, ROAS 4.10) + 3 cancelled (13%). Spending limit reset for December (92 of 5,000 used). Nothing paused.
+
+### 2026-12-02 08:25 UTC
+- Owner: keep the 3-hour check. Re-enabled trig_0113qSo59m5SVLCUM1JsbnDq with the new setup (no end date). Yesterday spend: FB catalog 575, IG catalog 257. Limit used 692 of 5,000 since Nov 30 reset. Daily plan: Meta 790 + Google 100 = 890. Retargeting still paused awaiting budget.
+
+### 2026-12-02 08:30 UTC
+- Owner: retargeting ON at 100/day (campaign, ad set 52567266192320, ad 52567266210920 set ACTIVE; in review). Total 990/day incl. Google.
+- Owner uploaded 2K images for Floral Print Sleeveless Vest (7 imgs, 1536+ px, 4 in stock) and Star Embroidered Denim Vest (5 imgs, 1362+ px, 1 left). Both already synced to the catalog (image_url = new SASK-...-2K files, Shopify pads to 1080x1080). In-stock product set has 169 items. Many other in-stock products still have main images under 1080 px (900x1200 and similar); offered owner the list.
+- 3-hour check prompt updated with stock and image checks.
+
+### 2026-12-02 09:36 UTC check
+- Today so far: FB catalog 103 (2 ATC), IG catalog 31, Retargeting 31 (live, delivering). All 3 ads ACTIVE, no issues. Product set 169; sold-out sync OK (Leopard Print Mini Skirt shows out of stock). Floral Print Sleeveless Vest new front image (1365x2048) synced to catalog. Limit used 784 of 5,000.
+- Orders Dec 1 (Cairo): #1445 Polka Dot Asym Maxi 1,225, #1447 Striped Dress 885, #1448 Boho Chic Vest 1,125, #1449 Black Boho Vest 1,065 (all FB catalog); #1446 Embroidered Boho Jacket 1,215 (IG organic). Overnight Dec 2: #1450 Lace Top + Brown Ruffled Skirt 1,875 (IG catalog, first order from it).
+2026-12-02 daily report: Dec 1 Meta 832 EGP (FB catalog 575 / 3 pur; IG Stories+Reels 257 / 1 pur). Meta 4 = Shopify 4 Meta-paid (4,300); store 5 orders 5,515. Last 7 days Meta 6,809 EGP, Shopify Meta-paid 22 kept (28,575, ROAS 4.20) + 3 cancelled (12%); prior 7 days 6. Spending limit 837 of 5,000 used (~5 days left at current pace). Nothing paused.
