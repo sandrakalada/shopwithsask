@@ -1,6 +1,6 @@
 "use client";
 
-import type { Order } from "@/lib/db";
+import type { Order, Shipment } from "@/lib/db";
 
 const FIN: Record<string, [string, string]> = {
   PAID: ["Paid", "bg-emerald-50 text-emerald-700"],
@@ -75,6 +75,38 @@ export function orderRanks(orders: Order[]) {
 export function RepeatPill({ n }: { n?: number }) {
   if (!n || n < 2) return null;
   return <span className="ml-1.5 inline-block rounded-full bg-violet-100 px-1.5 py-0.5 align-middle text-[11px] font-bold text-violet-800" title={`Order number ${n} from this customer`}>x{n}</span>;
+}
+
+/** Working days (Friday off) between two dates. */
+function workingDaysSince(fromIso: string, to = new Date()) {
+  const d = new Date(fromIso);
+  d.setHours(0, 0, 0, 0);
+  const end = new Date(to);
+  end.setHours(0, 0, 0, 0);
+  let n = 0;
+  while (d < end) { d.setDate(d.getDate() + 1); if (d.getDay() !== 5) n++; }
+  return n;
+}
+/** Promised delivery time: Express 2 working days, Standard 5. */
+export const maxDeliveryDays = (o: Order) => (deliverySpeed(o) === "Express" ? 2 : 5);
+/** Bar that fills from the order date to the promised delivery time: green, then amber, red on the last day, dark red when late.
+ * Hidden once delivered, returned, cancelled or delivered in person. */
+export function DeliveryBar({ o, ship }: { o: Order; ship?: Shipment | null }) {
+  if (o.cancelled_at || !o.shipping_title) return null;
+  if (ship && ["delivered", "returned", "cancelled"].includes(ship.status)) return null;
+  if (!ship && o.fulfillment_status === "FULFILLED") return null;
+  const max = maxDeliveryDays(o);
+  const days = workingDaysSince(o.created_at);
+  const pct = Math.min(100, Math.max(4, (days / max) * 100));
+  const late = days > max;
+  const color = late ? "bg-red-800" : days >= max ? "bg-red-500" : days >= max - 1 ? "bg-orange-500" : days / max >= 0.5 ? "bg-amber-400" : "bg-emerald-500";
+  const text = late ? `Late by ${days - max} day${days - max === 1 ? "" : "s"}` : `Day ${days} of ${max}`;
+  return (
+    <div className="flex items-center gap-2" title={`${deliverySpeed(o)}: up to ${max} working days`}>
+      <div className="h-1.5 min-w-16 flex-1 overflow-hidden rounded-full bg-sand"><div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} /></div>
+      <span className={`shrink-0 text-[11px] font-semibold ${late ? "text-red-800" : days >= max ? "text-red-600" : "text-taupe"}`}>{text}</span>
+    </div>
+  );
 }
 
 function Pill({ cls, children }: { cls: string; children: React.ReactNode }) {
