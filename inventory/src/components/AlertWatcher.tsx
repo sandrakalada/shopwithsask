@@ -11,7 +11,7 @@ const tone = (kind: string) => (isBad(kind) ? "border-red-400 bg-red-50" : kind.
 /** delivered by Nok (first time): green celebration */
 const isDelivered = isDeliveredAlert;
 const isReturn = (kind: string) => kind === "Return request" || kind === "Exchange request";
-const title = (kind: string) => (/^(Nok|Bosta)/.test(kind) || kind.startsWith("Payment") || isReturn(kind) ? kind : `WhatsApp: ${kind}`);
+const title = (kind: string) => (/^(Nok|Bosta|Usage)/.test(kind) || kind.startsWith("Payment") || isReturn(kind) ? kind : `WhatsApp: ${kind}`);
 const CONFETTI = ["#1f7a4d", "#9e7856", "#f2c94c", "#56ccf2", "#eb5757", "#27ae60"];
 
 /** Checks for new WhatsApp alerts every 15 seconds while the app is open; shows a pop up and plays a sound. */

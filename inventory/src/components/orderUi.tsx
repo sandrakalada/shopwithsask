@@ -21,12 +21,12 @@ const FUL: Record<string, [string, string]> = {
   RESTOCKED: ["Restocked", "bg-sand text-taupe"],
 };
 
-/** compact = Orders list preview: no Unpaid / Unfulfilled and no instapay-pending tag (the Pending Instapay badge shows it). */
+/** compact = Orders list preview: no Unpaid / Unfulfilled and no instapay-pending / cod-confirmed tags (the Confirmed Instapay / Confirmed COD badges show them). */
 export function StatusPills({ o, compact = false }: { o: Order; compact?: boolean }) {
   if (o.cancelled_at) return <Pill cls="bg-red-50 text-red-700">Cancelled</Pill>;
   const f = compact && o.financial_status === "PENDING" ? ["", ""] : FIN[o.financial_status ?? ""] ?? [o.financial_status ?? "", "bg-sand text-taupe"];
   const u = compact && o.fulfillment_status === "UNFULFILLED" ? ["", ""] : FUL[o.fulfillment_status ?? ""] ?? [o.fulfillment_status ?? "", "bg-sand text-taupe"];
-  const tags = showTags(o).filter((t) => !compact || !/^instapay-pending$/i.test(t));
+  const tags = showTags(o).filter((t) => !compact || !/^(instapay-pending|cod-confirmed)$/i.test(t));
   return (
     <span className="flex flex-wrap gap-1">
       {f[0] && <Pill cls={f[1]}>{f[0]}</Pill>}

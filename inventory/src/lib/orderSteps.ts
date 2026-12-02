@@ -98,11 +98,13 @@ export function orderStage(o: Order, sh?: Shipment | null): { text: string; tone
     paid: ["Completed", "bg-emerald-100 text-emerald-800"],
   };
   // customer chose Instapay on WhatsApp and the transfer has not arrived yet
-  if (has(o, /instapay-pending/i) && o.financial_status !== "PAID") return { text: "Pending Instapay", tone: INSTAPAY };
+  if (has(o, /instapay-pending/i) && o.financial_status !== "PAID") return { text: "Confirmed Instapay", tone: INSTAPAY };
   const change = steps.find((s) => s.key === "confirmed" && s.state === "now" && s.note);
   if (change && done.key === "sent") return { text: "Change requested", tone: "bg-amber-50 text-amber-800" };
   // "New order" only for the first 3 days after it came in
   if (done.key === "placed") return Date.now() - new Date(o.created_at).getTime() < 3 * 86400_000 ? { text: "New order", tone: "bg-sand text-taupe" } : null;
+  // confirmed on WhatsApp with cash on delivery
+  if (done.key === "confirmed" && has(o, /^cod-confirmed$/i)) return { text: "Confirmed COD", tone: "bg-emerald-600 text-white" };
   const [text, tone] = map[done.key];
   return { text, tone };
 }

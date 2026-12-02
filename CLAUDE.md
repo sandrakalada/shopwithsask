@@ -83,5 +83,5 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 
 ## Inventory app hosting
 - Publish app updates in batches (not after every small change): each Vercel deployment counts toward the 10 GB free Deployment Storage. All 3 Vercel projects (sask-inventory, sask-whatsapp-flow, sask-returns) delete old deployments after 1 day (Deployment Retention).
-- Stay inside the free tiers: Supabase cron "sask-cleanup-logs" (daily) deletes cron run logs older than 3 days and net HTTP responses older than 1 day. Dec 2026: database 17 MB of 500 MB, storage about 73 MB of 1 GB.
+- Stay inside the free tiers (weekly cron sask-usage-guard pops a "Usage warning" alert if the database passes 400 MB or storage 800 MB; Vercel is not linked to git, so pushes never build): Supabase cron "sask-cleanup-logs" (daily) deletes cron run logs older than 3 days and net HTTP responses older than 1 day. Dec 2026: database 17 MB of 500 MB, storage about 73 MB of 1 GB.
 - Big static files are NOT in the app: the recognition model (2 parts, joined in src/lib/vision.ts), the ONNX .wasm and the OCR languages live in Supabase Storage public bucket "app-assets" (originals in asset-store/). Upload changes there (edge action asset-upload-url), never back into inventory/public.
