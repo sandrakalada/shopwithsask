@@ -633,6 +633,14 @@ async function bostaEnsurePickup() {
   const date = bostaPickupDate();
   const { data } = await admin.from("app_settings").select("value").eq("key", "bosta_pickup").maybeSingle();
   if ((data?.value as any)?.date === date) return { pickupId: (data!.value as any).id, date, created: false };
+  // a pickup for that day already open in Bosta (made in the portal or by a tap at the same moment): join it
+  const s = await bosta("/pickups/search?pageId=1&pageLimit=50");
+  const open = ((s.body?.data?.list ?? []) as any[]).find((p) => String(p.scheduledDate ?? "").slice(0, 10) === date && !/cancel|done|complete|picked/i.test(String(p.state?.value ?? p.state ?? "")));
+  if (open?._id || open?.puid) {
+    const id = open._id ?? open.puid;
+    await admin.from("app_settings").upsert({ key: "bosta_pickup", value: { date, id } });
+    return { pickupId: id, date, created: false };
+  }
   const r = await bosta("/pickups", { method: "POST", body: JSON.stringify({ businessLocationId: BOSTA_PICKUP_LOCATION, scheduledDate: date }) });
   const id = r.body?.data?._id ?? r.body?.data?.puid ?? null;
   if (r.status >= 300 || !id) throw new Error(bostaMsg(r));

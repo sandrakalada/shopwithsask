@@ -12,7 +12,7 @@ import { DocIcon, PhoneIcon, PrintIcon, TruckIcon, WhatsAppIcon } from "@/compon
 import { useShippingLabel } from "@/components/useShippingLabel";
 import CreateShipmentButton from "@/components/CreateShipmentButton";
 import OrderTimeline from "@/components/OrderTimeline";
-import { STATUS_TONE, statusText, trackingMessage } from "@/lib/shipments";
+import { STATUS_TONE, statusText, trackingMessage, trackingUrl } from "@/lib/shipments";
 import { fmtDate, orderCustomerName, orderPhone, paymentLabel, StatusPills } from "@/components/orderUi";
 import { useRole } from "@/components/Shell";
 
@@ -110,10 +110,20 @@ function OrderView() {
               <span className="text-[13px] font-semibold text-caramel">Open</span>
             </Link>
           ) : null}
-          {shipment?.nok_status && <p className="mt-2 text-sm text-taupe">Status (NOK): <span className="font-semibold text-ink">{shipment.nok_status}</span>{shipment.nok_location ? ` · ${shipment.nok_location}` : ""}</p>}
+          {shipment?.nok_status && <p className="mt-2 text-sm text-taupe">Status ({shipment.courier || "courier"}): <span className="font-semibold text-ink">{shipment.nok_status}</span>{shipment.nok_location ? ` · ${shipment.nok_location}` : ""}</p>}
+          {shipment && trackingUrl(shipment.courier, shipment.tracking) && (
+            <div className="mt-3 rounded-xl bg-sand/60 p-3">
+              <p className="text-xs uppercase tracking-wide text-taupe">Order tracker</p>
+              <a href={trackingUrl(shipment.courier, shipment.tracking)!} target="_blank" rel="noreferrer" className="mt-1 block truncate text-sm font-semibold text-caramel underline" dir="ltr">{trackingUrl(shipment.courier, shipment.tracking)}</a>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <a className="btn-light" href={trackingUrl(shipment.courier, shipment.tracking)!} target="_blank" rel="noreferrer"><TruckIcon className="h-5 w-5" /> Open tracker</a>
+                <button className="btn-light" onClick={() => void navigator.clipboard?.writeText(trackingUrl(shipment.courier, shipment.tracking)!).catch(() => {})}>Copy link</button>
+              </div>
+            </div>
+          )}
           {shipment && (shipment.recipient.phone || order.phone) && (
-            <a className="btn-light mt-3 w-full" href={waLink(shipment.recipient.phone || order.phone, trackingMessage(shipment, order))} target="_blank" rel="noreferrer">
-              <WhatsAppIcon className="h-5 w-5" /> Send tracking on WhatsApp
+            <a className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 font-semibold text-white active:opacity-90" href={waLink(shipment.recipient.phone || order.phone, trackingMessage(shipment, order))} target="_blank" rel="noreferrer">
+              <WhatsAppIcon className="h-5 w-5" /> Send tracker on WhatsApp
             </a>
           )}
           {shipment ? null : (

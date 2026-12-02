@@ -76,7 +76,7 @@ function CourierChooser({ order, onPick, onClose }: { order: Order; onPick: (c: 
               <button onClick={() => onPick(c)} className="card flex w-full items-center gap-3 p-4 text-left active:bg-sand">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand text-[13px] font-bold">{c.name.slice(0, 3)}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[16px] font-semibold">{c.fullName} ({c.name})</span>
+                  <span className="block text-[16px] font-semibold">{c.fullName === c.name ? c.name : `${c.fullName} (${c.name})`}</span>
                   <span className="block text-[13px] text-taupe">{c.note}</span>
                 </span>
                 <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-faint" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
