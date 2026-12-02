@@ -270,6 +270,8 @@ function Item() {
           <p className="mt-2 text-xs text-taupe">Switch EGP / SAR to see the price in either. Changes wait for Save.</p>
         </section>
 
+        <SellPrice variants={live} />
+
         <SkuByColour variants={live} />
         </div>
 
@@ -299,6 +301,45 @@ function Item() {
       {edit && edit !== "product" && <VariantForm productId={product.id} variant={edit === "new" ? null : edit} onClose={() => setEdit(null)} />}
       <Toast msg={toast} />
     </>
+  );
+}
+
+/** Selling price (one for all sizes). Saving sends it to the Shopify website within seconds. */
+function SellPrice({ variants }: { variants: Variant[] }) {
+  const prices = [...new Set(variants.map((v) => v.price).filter((p): p is number => p != null))];
+  const current = prices.length === 1 ? String(prices[0]) : "";
+  const [text, setText] = useState(current);
+  const [touched, setTouched] = useState(false);
+  const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
+  useEffect(() => {
+    if (!touched) setText(current);
+  }, [current, touched]);
+  if (!variants.length) return null;
+  const n = Number(text);
+  const valid = text.trim() !== "" && n > 0;
+  const changed = valid && variants.some((v) => v.price !== n);
+  async function save() {
+    if (!changed) return;
+    if (!confirm(`Change the selling price to ${n.toLocaleString("en-US")} EGP for all sizes? It updates the website straight away.`)) return;
+    setState("saving");
+    for (const v of variants) if (v.price !== n) await saveVariant({ ...v, price: n });
+    setTouched(false);
+    setState("saved");
+    setTimeout(() => setState("idle"), 1800);
+  }
+  return (
+    <section>
+      <div className="mb-2 flex items-center justify-between">
+        <h2 className="font-semibold">Selling price</h2>
+        <span className="text-xs text-taupe">{prices.length > 1 ? `Sizes differ: ${prices.map((p) => p.toLocaleString("en-US")).join(" / ")} EGP` : "Same for all sizes"}</span>
+      </div>
+      <div className="card flex items-center gap-2 p-3">
+        <input className="field flex-1 py-2 text-right text-lg" inputMode="decimal" value={text} placeholder="Price" onChange={(e) => { setText(e.target.value.replace(/[^\d.]/g, "")); setTouched(true); }} />
+        <span className="text-sm font-semibold text-taupe">EGP</span>
+        <button className="btn-dark px-5" disabled={!changed || state === "saving"} onClick={() => void save()}>{state === "saving" ? "Saving" : state === "saved" ? "Saved" : "Save"}</button>
+      </div>
+      <p className="mt-2 text-xs text-taupe">Saving updates the price on the website within seconds.</p>
+    </section>
   );
 }
 
