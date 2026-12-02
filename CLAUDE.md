@@ -6,7 +6,7 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 
 ## Store facts
 - Currency EGP. Ships to Egypt only.
-- Delivery (Shopify checkout rates): Cairo/Giza 85 EGP (free from 1,999 EGP), Express Cairo/Giza 125, Alexandria 95, Delta & Canal 100, North Coast 165, Upper Egypt & Red Sea 199.
+- Delivery (Shopify checkout rates, checked Dec 2026): Cairo & Helwan and Giza & 6th of October 85 EGP (free from 1,999 EGP), Express Cairo/Giza 125, Alexandria 120, Delta & Canal (incl. Beheira) 100, North Coast (Matrouh, North & South Sinai) 165, Upper Egypt & Red Sea (incl. New Valley) 199. Never change these.
 - Payment: cash on delivery or Instapay.
 
 ## Always
