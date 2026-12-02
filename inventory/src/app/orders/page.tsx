@@ -79,10 +79,11 @@ function Orders() {
     });
   }, [orders, q, f, month]);
 
+  // same orders the tab lists (follows "This month only")
   const changedCount = useMemo(() => {
-    const since = new Date(Date.now() - 30 * 86400_000).toISOString();
-    return orders.filter((o) => o.created_at >= since && isChanged(o)).length;
-  }, [orders]);
+    const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
+    return orders.filter((o) => (!month || o.created_at >= monthStart) && isChanged(o)).length;
+  }, [orders, month]);
   const { count, Sentinel } = useIncremental(rows.length, 40, `${q}|${f}|${month}`);
 
   return (
