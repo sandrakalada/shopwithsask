@@ -544,6 +544,28 @@ function orderRow(o: any) {
   };
 }
 
+/* ---------- Bosta ---------- */
+const BOSTA = "https://app.bosta.co/api/v2";
+async function bosta(path: string, init: RequestInit = {}) {
+  const key = Deno.env.get("BOSTA_API_KEY");
+  if (!key) throw new Error("BOSTA_API_KEY is not set");
+  const res = await fetch(BOSTA + path, { ...init, headers: { "content-type": "application/json", authorization: key, ...(init.headers ?? {}) } });
+  const text = await res.text();
+  let body: any = text;
+  try { body = JSON.parse(text); } catch { /* not json */ }
+  return { status: res.status, body };
+}
+async function bostaCheck() {
+  const out: Record<string, unknown> = { key: !!Deno.env.get("BOSTA_API_KEY") };
+  for (const path of ["/pickup-locations", "/cities?countryId=60e4482c7cb7d4bc4849c4d5"]) {
+    try {
+      const r = await bosta(path);
+      out[path] = { status: r.status, sample: JSON.stringify(r.body).slice(0, 600) };
+    } catch (e) { out[path] = { error: String((e as Error).message) }; }
+  }
+  return out;
+}
+
 /** Turn a draft product ACTIVE on the website (only from the owner's "Push to live" button). */
 async function publishProduct(productId: string) {
   const { data: p, error } = await admin.from("products").select("id, shopify_product_id, title").eq("id", productId).maybeSingle();
@@ -1428,6 +1450,7 @@ Deno.serve(async (req) => {
         return json({ url: data.signedUrl });
       }
       if (cb.action === "nok-status") return json(await nokStatus().catch(async (e) => { await nokIssue(`Hourly Nok status check failed: ${String(e.message)}`); throw e; })); // hourly courier status check
+      if (cb.action === "bosta-check") return json(await bostaCheck()); // confirms the Bosta key works (never returns the key)
       if (cb.action === "nok-api-check") return json(await nokApiCheck().catch((e) => ({ key: !!Deno.env.get("NOK_API_KEY"), error: String(e.message) })));
       if (cb.action === "nok-check") return json({ username: !!Deno.env.get("NOK_USERNAME"), password: !!Deno.env.get("NOK_PASSWORD"), login: await new NokSession().login().then(() => "ok", (e) => String(e.message)) });
       if (cb.action === "settlement-reminder") return json(await settlementReminder()); // Monday transfer reminder
