@@ -742,3 +742,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-03 06:35 UTC check
 - Early day: spend 33 total, no new orders since #1460. All ACTIVE. Product set 190. Limit used 1,495 of 5,000. New-product morning check: nothing new published, all 23 live.
+
+### 2026-12-03 08:10 UTC: Thursday verdict (Dec 1 to Dec 3 morning, Cairo days)
+- FB catalog: 8 orders 8,670 on 1,104 spend (~7.9x). Winner.
+- IG catalog (Stories + Reels): 2 orders 2,690 on 521 (~5.2x). Winner, smaller.
+- Retargeting: 1 order 2,005 on 116 (since Dec 2).
+- Asked owner whether to move more budget to FB catalog; no change made.
