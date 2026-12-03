@@ -702,4 +702,53 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-02 09:36 UTC check
 - Today so far: FB catalog 103 (2 ATC), IG catalog 31, Retargeting 31 (live, delivering). All 3 ads ACTIVE, no issues. Product set 169; sold-out sync OK (Leopard Print Mini Skirt shows out of stock). Floral Print Sleeveless Vest new front image (1365x2048) synced to catalog. Limit used 784 of 5,000.
 - Orders Dec 1 (Cairo): #1445 Polka Dot Asym Maxi 1,225, #1447 Striped Dress 885, #1448 Boho Chic Vest 1,125, #1449 Black Boho Vest 1,065 (all FB catalog); #1446 Embroidered Boho Jacket 1,215 (IG organic). Overnight Dec 2: #1450 Lace Top + Brown Ruffled Skirt 1,875 (IG catalog, first order from it).
-2026-12-02 daily report: Dec 1 Meta 832 EGP (FB catalog 575 / 3 pur; IG Stories+Reels 257 / 1 pur). Meta 4 = Shopify 4 Meta-paid (4,300); store 5 orders 5,515. Last 7 days Meta 6,809 EGP, Shopify Meta-paid 22 kept (28,575, ROAS 4.20) + 3 cancelled (12%); prior 7 days 6. Spending limit 837 of 5,000 used (~5 days left at current pace). Nothing paused.
+
+### 2026-12-02 12:36 UTC check
+- Today: FB catalog 192 (3 ATC), IG catalog 74 (1 ATC, 1 pur), Retargeting 50 (1 ATC). All ads ACTIVE. Product set 169 -> 167 (both puffer vests sold out, dropped automatically). No new product images since last check. Limit used 936 of 5,000.
+- Orders today (Cairo): #1450 1,875 IG catalog; #1451 Black Faux Leather Puffer Vest 1,125 (Google organic); #1452 Beige Puffer Vest 1,125 Almaza (IG organic).
+
+### 2026-12-02 15:35 UTC check
+- Today: FB catalog 257 (5 ATC), IG catalog 104 (2 ATC, 2 pur), Retargeting 65 (2 ATC, 1 pur). All ads ACTIVE. Product set 165 (blazer and corset top sold out, dropped). No new images. Limit used 1,049 of 5,000.
+- New orders: #1453 Floral Embroidered Corset Top 815 Rehab (IG catalog); #1454 Black Blazer Floral Lapel 1,875 Hadaba Wosta (IG organic). Today 5 orders 6,815, 2 from IG catalog.
+
+### 2026-12-02 18:35 UTC check
+- Today: FB catalog 345 (6 ATC, 1 pur), IG catalog 153 (2 ATC, 2 pur), Retargeting 85 (2 ATC, 1 pur). All ads ACTIVE. Product set 164 (purple bomber sold out, dropped). No new images. Limit used 1,201 of 5,000.
+- New order #1455 Iridescent Purple Bomber Jacket 935 Cairo (FB catalog). Today 6 orders 7,750: 3 from catalog ads (FB 1, IG 2), 3 organic.
+
+### 2026-12-02 21:36 UTC check
+- Today: FB catalog 445 (10 ATC, 3 pur), IG catalog 208 (8 ATC, 3 pur), Retargeting 98 (2 ATC, 1 pur). All ads ACTIVE. Product set 161. Limit used 1,373 of 5,000.
+- New: #1456 Velvet Buttoned Top 1,025 (FB catalog), #1457 Sheer Polka Dot Mesh Maxi Skirt 1,345 Shorouk (FB catalog), #1458 3 items 2,740 New Cairo (IG organic). Day total 9 orders 12,860; catalog ads 5 orders 5,995 on ~751 spend.
+- New products: 2 drafts (Striped Rose Hooded Knit Cardigan, Beige Stand Collar Button Vest) set up correctly, not yet published; images 900x1200 (flagged to owner). Morning check scheduled 06:30 UTC.
+
+### 2026-12-02 ~22:00 UTC: owner's new products checked
+- Owner set 23 products ACTIVE at 21:55 UTC; only 4 were published to channels. Published the other 19 (Blue & White Patchwork Knit Top, Cream Asymmetric Frog-Button Vest, Blue Tie-Dye Satin Mini Dress, Black Plaid Frog Closure Shirt, Coffee Brown Studded Pilot Jacket, Dark Brown Studded Fringe Jacket, Black Celestial Embroidered Cardigan, Black Silver Studded Fringe Vest, Navy Floral Embroidered Jacket, Olive Green Napoleon Cuff Jacket, Black Gold Napoleon Braid Jacket, Black Embroidered Faux Leather Frog Jacket, Burgundy Cream Reversible Padded Vest, Navy Heart Embroidered Sweater Vest, Black Floral Embroidered Cropped Jacket, Colorblock Cat Graphic Knit Tank, Black Cream Floral Western Jacket, Black Lace Sleeve Baseball Jacket, Forest Green Faux Leather Vest) to Online Store, Google & YouTube and Facebook & Instagram (catalog). Also added FB channel to Striped Rose Cardigan, Beige Stand Collar Vest, Navy Boho Print Padded Jacket.
+- All 23: titles, SEO, alts, Arabic (title, body, type, meta), category, Google metafields, taxable false, DENY, collections and top of New Collection / Shop All already correct.
+- Photos at 900x1200 (below ad quality): Striped Rose Cardigan, Beige Stand Collar Vest, Black Silver Studded Fringe Vest, Black Celestial Cardigan, Dark Brown Studded Fringe Jacket, Coffee Brown Pilot Jacket, Black Plaid Frog Shirt. Navy Boho Padded Jacket has only 1 photo. Catalog sync to be confirmed in morning check.
+
+### 2026-12-02 23:25 UTC
+- Owner replaced photos on the 7 low-res products (now 1800x2400 or 1600x2400) and added 5 photos (1365x2048) to Navy Boho Print Padded Jacket. Checked full size: sharp. Alts kept. New products show in Meta catalog in stock with the new images.
+
+### 2026-12-03: new products vs SHEIN links (custom.shein_id)
+- Compared main photos with SHEIN pages (m.shein.com/us/x-p-{id}.html) for 8: Striped Rose Cardigan, Plaid Frog Shirt, Coffee Pilot Jacket, Celestial Cardigan, Olive Napoleon Jacket, Navy Heart Vest, Cat Knit Tank, Lace Sleeve Baseball Jacket. All match the SHEIN items. Fixed Celestial Cardigan text (EN+AR body and meta description): "hearts, sun faces and stars" (was "moons"). Note: productUpdate with seo.description alone cleared seo.title; restored it. Always pass both.
+- 11 others hit SHEIN's captcha (could not check): Beige Stand Collar Vest, Blue Tie-Dye Dress, Dark Brown Fringe Jacket, Silver Studded Fringe Vest, Navy Floral Jacket, Black Gold Napoleon Jacket, Faux Leather Frog Jacket, Burgundy Reversible Vest, Black Floral Cropped Jacket, Black Cream Western Jacket, Forest Green Vest. 4 have no shein_id: Navy Boho Padded Jacket, Embroidered Denim Puff Jacket, Blue & White Patchwork Top, Cream Asymmetric Frog Vest.
+
+### 2026-12-03 00:36 UTC check
+- Day (Dec 2 acct): FB catalog 488 (11 ATC, 4 pur), IG catalog 235 (8 ATC, 3 pur), Retargeting 106 (3 ATC, 1 pur). All ACTIVE. Product set 164. Limit used 1,450 of 5,000.
+- New: #1459 Asymmetric Black Ruffle Skirt 1,065 Giza (FB catalog). Dec 2 (Cairo) total 10 orders 13,925; catalog ads 6 orders 7,060 on ~830 spend.
+
+### 2026-12-03 03:36 UTC check
+- New day just started (spend 10). All ads ACTIVE. Product set now 192 (new products synced). Limit used 1,471 of 5,000.
+- Overnight order #1460 Blue Layered Lace Maxi Skirt + Boho Maxi Skirt 2,005 (Retargeting campaign, its first attributed order).
+
+### 2026-12-03 06:35 UTC check
+- Early day: spend 33 total, no new orders since #1460. All ACTIVE. Product set 190. Limit used 1,495 of 5,000. New-product morning check: nothing new published, all 23 live.
+
+### 2026-12-03 08:10 UTC: Thursday verdict (Dec 1 to Dec 3 morning, Cairo days)
+- FB catalog: 8 orders 8,670 on 1,104 spend (~7.9x). Winner.
+- IG catalog (Stories + Reels): 2 orders 2,690 on 521 (~5.2x). Winner, smaller.
+- Retargeting: 1 order 2,005 on 116 (since Dec 2).
+- Asked owner whether to move more budget to FB catalog; no change made.
+
+### 2026-12-03 09:36 UTC check
+- Today: FB catalog 69 (3 ATC), IG catalog 36 (0), Retargeting 20 (3 ATC, 1 pur). All ACTIVE. Product set 190. Limit used 1,585 of 5,000. No new orders since #1460. Waiting for owner's answer on +100 to FB catalog.
+2026-12-03 daily report: Dec 2 Meta 841 EGP (FB catalog 496 / 4 pur; IG Stories+Reels 238 / 3 pur; Retarget 108 / 1 pur). Meta counted 8 (10,925) vs Shopify 6 Meta-paid (7,060); store 10 orders 13,925 (record). Last 7 days Meta 6,732 EGP, Shopify Meta-paid 26 kept (33,605, ROAS 4.99) + 2 cancelled; prior 7 days 6. Spending limit 1,653 of 5,000 used (~4 days left). Nothing paused.
