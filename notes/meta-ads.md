@@ -727,3 +727,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-02 23:25 UTC
 - Owner replaced photos on the 7 low-res products (now 1800x2400 or 1600x2400) and added 5 photos (1365x2048) to Navy Boho Print Padded Jacket. Checked full size: sharp. Alts kept. New products show in Meta catalog in stock with the new images.
+
+### 2026-12-03: new products vs SHEIN links (custom.shein_id)
+- Compared main photos with SHEIN pages (m.shein.com/us/x-p-{id}.html) for 8: Striped Rose Cardigan, Plaid Frog Shirt, Coffee Pilot Jacket, Celestial Cardigan, Olive Napoleon Jacket, Navy Heart Vest, Cat Knit Tank, Lace Sleeve Baseball Jacket. All match the SHEIN items. Fixed Celestial Cardigan text (EN+AR body and meta description): "hearts, sun faces and stars" (was "moons"). Note: productUpdate with seo.description alone cleared seo.title; restored it. Always pass both.
+- 11 others hit SHEIN's captcha (could not check): Beige Stand Collar Vest, Blue Tie-Dye Dress, Dark Brown Fringe Jacket, Silver Studded Fringe Vest, Navy Floral Jacket, Black Gold Napoleon Jacket, Faux Leather Frog Jacket, Burgundy Reversible Vest, Black Floral Cropped Jacket, Black Cream Western Jacket, Forest Green Vest. 4 have no shein_id: Navy Boho Padded Jacket, Embroidered Denim Puff Jacket, Blue & White Patchwork Top, Cream Asymmetric Frog Vest.
