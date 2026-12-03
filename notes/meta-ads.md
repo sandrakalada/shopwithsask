@@ -735,3 +735,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-03 00:36 UTC check
 - Day (Dec 2 acct): FB catalog 488 (11 ATC, 4 pur), IG catalog 235 (8 ATC, 3 pur), Retargeting 106 (3 ATC, 1 pur). All ACTIVE. Product set 164. Limit used 1,450 of 5,000.
 - New: #1459 Asymmetric Black Ruffle Skirt 1,065 Giza (FB catalog). Dec 2 (Cairo) total 10 orders 13,925; catalog ads 6 orders 7,060 on ~830 spend.
+
+### 2026-12-03 03:36 UTC check
+- New day just started (spend 10). All ads ACTIVE. Product set now 192 (new products synced). Limit used 1,471 of 5,000.
+- Overnight order #1460 Blue Layered Lace Maxi Skirt + Boho Maxi Skirt 2,005 (Retargeting campaign, its first attributed order).
