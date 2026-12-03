@@ -748,3 +748,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG catalog (Stories + Reels): 2 orders 2,690 on 521 (~5.2x). Winner, smaller.
 - Retargeting: 1 order 2,005 on 116 (since Dec 2).
 - Asked owner whether to move more budget to FB catalog; no change made.
+
+### 2026-12-03 09:36 UTC check
+- Today: FB catalog 69 (3 ATC), IG catalog 36 (0), Retargeting 20 (3 ATC, 1 pur). All ACTIVE. Product set 190. Limit used 1,585 of 5,000. No new orders since #1460. Waiting for owner's answer on +100 to FB catalog.
