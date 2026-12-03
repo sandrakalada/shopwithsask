@@ -760,3 +760,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-03 18:36 UTC check
 - Today: FB catalog 291 (19 ATC, 0 pur), IG catalog 133 (3 ATC), Retargeting 76 (3 ATC, 1 pur). All ACTIVE. Product set 190. Limit used 1,965 of 5,000. Still only 2 orders today (#1459, #1460). Many ATC, no checkouts this afternoon.
+
+### 2026-12-03 21:35 UTC check
+- Today: FB catalog 402 (22 ATC, 1 pur), IG catalog 175 (3 ATC), Retargeting 107 (3 ATC, 1 pur). All ACTIVE. Product set 189 (green crossbody bag sold out, dropped). Limit used 2,146 of 5,000.
+- New order #1461 Dark Green Crossbody Bag 885, 6th of October (FB catalog). Today 3 orders 3,955, all from ads.
