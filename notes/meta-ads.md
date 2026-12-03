@@ -731,3 +731,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-03: new products vs SHEIN links (custom.shein_id)
 - Compared main photos with SHEIN pages (m.shein.com/us/x-p-{id}.html) for 8: Striped Rose Cardigan, Plaid Frog Shirt, Coffee Pilot Jacket, Celestial Cardigan, Olive Napoleon Jacket, Navy Heart Vest, Cat Knit Tank, Lace Sleeve Baseball Jacket. All match the SHEIN items. Fixed Celestial Cardigan text (EN+AR body and meta description): "hearts, sun faces and stars" (was "moons"). Note: productUpdate with seo.description alone cleared seo.title; restored it. Always pass both.
 - 11 others hit SHEIN's captcha (could not check): Beige Stand Collar Vest, Blue Tie-Dye Dress, Dark Brown Fringe Jacket, Silver Studded Fringe Vest, Navy Floral Jacket, Black Gold Napoleon Jacket, Faux Leather Frog Jacket, Burgundy Reversible Vest, Black Floral Cropped Jacket, Black Cream Western Jacket, Forest Green Vest. 4 have no shein_id: Navy Boho Padded Jacket, Embroidered Denim Puff Jacket, Blue & White Patchwork Top, Cream Asymmetric Frog Vest.
+
+### 2026-12-03 00:36 UTC check
+- Day (Dec 2 acct): FB catalog 488 (11 ATC, 4 pur), IG catalog 235 (8 ATC, 3 pur), Retargeting 106 (3 ATC, 1 pur). All ACTIVE. Product set 164. Limit used 1,450 of 5,000.
+- New: #1459 Asymmetric Black Ruffle Skirt 1,065 Giza (FB catalog). Dec 2 (Cairo) total 10 orders 13,925; catalog ads 6 orders 7,060 on ~830 spend.
