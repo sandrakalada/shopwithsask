@@ -780,3 +780,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-04 12:35 UTC check
 - Today: FB catalog 200 (0 ATC so far, unusual; watching), IG catalog 146 (3 ATC, 1 pur), Retargeting 48 (0). All ACTIVE. Product set 187. Limit used 2,748 of 5,000. Only order today #1462 (IG catalog, 2,149).
+
+### 2026-12-04 15:35 UTC check
+- Today: FB catalog 311 (128 clicks, 5 ATC, 1 pur), IG catalog 172 (3 ATC, 1 pur), Retargeting 72. All ACTIVE. Product set 187. Limit used 2,909 of 5,000 (2,091 left).
+- New order #1463 Bicycle Earrings 245, Dar Misr (FB catalog). Today 2 orders 2,394, both ads.
