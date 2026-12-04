@@ -77,18 +77,25 @@ export function RepeatPill({ n }: { n?: number }) {
   return <span className="ml-1.5 inline-block rounded-full bg-violet-100 px-1.5 py-0.5 align-middle text-[11px] font-bold text-violet-800" title={`Order number ${n} from this customer`}>x{n}</span>;
 }
 
-/** Working days (Friday off) between two dates. */
-function workingDaysSince(fromIso: string, to = new Date()) {
+/** Working day number of today, counting the order day as day 1 (Friday off; an order placed on a Friday starts on Saturday). */
+function workingDayNumber(fromIso: string, to = new Date()) {
   const d = new Date(fromIso);
   d.setHours(0, 0, 0, 0);
   const end = new Date(to);
   end.setHours(0, 0, 0, 0);
   let n = 0;
-  while (d < end) { d.setDate(d.getDate() + 1); if (d.getDay() !== 5) n++; }
-  return n;
+  for (; d <= end; d.setDate(d.getDate() + 1)) if (d.getDay() !== 5) n++;
+  return Math.max(1, n);
 }
-/** Promised delivery time: Express 2 working days, Standard 5. */
-export const maxDeliveryDays = (o: Order) => (deliverySpeed(o) === "Express" ? 2 : 5);
+/** Promised delivery time, same as the WhatsApp confirmation: Express 2 working days; Standard by destination,
+ * Cairo & Giza 5, Alexandria / Delta / Canal / North Coast 7, Upper Egypt / Red Sea / Sinai / New Valley 9. */
+const FAR = /red sea|luxor|aswan|asyut|assiut|sohag|qena|minya|beni suef|faiyum|fayoum|new valley|sinai|البحر الأحمر|الأقصر|أسوان|اسوان|أسيوط|اسيوط|سوهاج|قنا|المنيا|بني سويف|الفيوم|الوادي الجديد|سيناء/i;
+const MID = /alexandria|alex|north coast|matrouh|port said|ismailia|suez|damietta|dakahlia|sharq|sharkia|qalyubia|kafr|gharbia|monufia|menofia|beheira|behira|الإسكندرية|الاسكندرية|مطروح|الساحل|بورسعيد|الإسماعيلية|الاسماعيلية|السويس|دمياط|الدقهلية|الشرقية|القليوبية|كفر الشيخ|الغربية|المنوفية|البحيرة/i;
+export const maxDeliveryDays = (o: Order) => {
+  if (deliverySpeed(o) === "Express") return 2;
+  const where = `${o.shipping_address?.province ?? ""} ${o.shipping_address?.city ?? ""}`;
+  return FAR.test(where) ? 9 : MID.test(where) ? 7 : 5;
+};
 /** Bar that fills from the order date to the promised delivery time: green, then amber, red on the last day, dark red when late.
  * Hidden once delivered, returned, cancelled or delivered in person. */
 export function DeliveryBar({ o, ship }: { o: Order; ship?: Shipment | null }) {
@@ -96,7 +103,7 @@ export function DeliveryBar({ o, ship }: { o: Order; ship?: Shipment | null }) {
   if (ship && ["delivered", "returned", "cancelled"].includes(ship.status)) return null;
   if (!ship && o.fulfillment_status === "FULFILLED") return null;
   const max = maxDeliveryDays(o);
-  const days = workingDaysSince(o.created_at);
+  const days = workingDayNumber(o.created_at);
   const pct = Math.min(100, Math.max(4, (days / max) * 100));
   const late = days > max;
   const color = late ? "bg-red-800" : days >= max ? "bg-red-500" : days >= max - 1 ? "bg-orange-500" : days / max >= 0.5 ? "bg-amber-400" : "bg-emerald-500";
