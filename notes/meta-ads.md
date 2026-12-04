@@ -777,3 +777,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-04 09:35 UTC check
 - Today: FB catalog 61, IG catalog 88 (1 pur), Retargeting 28. All ACTIVE. Product set 187 (2 sold). Limit used 2,527 of 5,000.
 - New order #1462 Floral Long-Sleeve Mini Dress + Colorful Patchwork Jacket 2,149, Sheikh Zayed (IG catalog). Both now sold out, dropped from ads. Earlier health check (08:10): delivery, CTR 7-10%, pixel and checkout all working.
+
+### 2026-12-04 12:35 UTC check
+- Today: FB catalog 200 (0 ATC so far, unusual; watching), IG catalog 146 (3 ATC, 1 pur), Retargeting 48 (0). All ACTIVE. Product set 187. Limit used 2,748 of 5,000. Only order today #1462 (IG catalog, 2,149).
