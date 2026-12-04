@@ -788,3 +788,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-04 18:35 UTC check
 - Today: FB catalog 428 (7 ATC, 3 pur), IG catalog 208 (4 ATC, 1 pur), Retargeting 101 (2 ATC). All ACTIVE. Product set 187. Limit used 3,094 of 5,000 (1,906 left).
 - New: #1464 Olive Floral Embroidered Knit Cardigan 2,250 Degla Maadi, #1465 Pop Art Bomber 1,015 Mokattam (both FB catalog). Today 4 orders 5,659, all ads.
+
+### 2026-12-04 21:35 UTC check
+- Today: FB catalog 569 (13 ATC, 5 pur), IG catalog 248 (5 ATC, 1 pur), Retargeting 119 (2 ATC). All ACTIVE. Product set 179 (many items sold out, dropped automatically). Limit used 3,291 of 5,000 (1,709 left; reminded owner).
+- New: #1466 4 items 1,335 Cairo (FB catalog), #1467 3 items 2,650 Cairo (no utm), #1468 2 earrings 405 Cairo (FB catalog). Dec 4 total 7 orders 10,049; ads 6 orders 7,399 on ~1,000 spend.
