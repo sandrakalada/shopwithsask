@@ -751,4 +751,30 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-03 09:36 UTC check
 - Today: FB catalog 69 (3 ATC), IG catalog 36 (0), Retargeting 20 (3 ATC, 1 pur). All ACTIVE. Product set 190. Limit used 1,585 of 5,000. No new orders since #1460. Waiting for owner's answer on +100 to FB catalog.
-2026-12-03 daily report: Dec 2 Meta 841 EGP (FB catalog 496 / 4 pur; IG Stories+Reels 238 / 3 pur; Retarget 108 / 1 pur). Meta counted 8 (10,925) vs Shopify 6 Meta-paid (7,060); store 10 orders 13,925 (record). Last 7 days Meta 6,732 EGP, Shopify Meta-paid 26 kept (33,605, ROAS 4.99) + 2 cancelled; prior 7 days 6. Spending limit 1,653 of 5,000 used (~4 days left). Nothing paused.
+
+### 2026-12-03 12:36 UTC check
+- Today: FB catalog 153 (5 ATC), IG catalog 78 (1 ATC), Retargeting 43 (3 ATC, 1 pur). All ACTIVE. Product set 190. Limit used 1,736 of 5,000. No new orders since #1460 (quiet midday).
+
+### 2026-12-03 15:36 UTC check
+- Today: FB catalog 216 (8 ATC), IG catalog 98 (3 ATC), Retargeting 63 (3 ATC, 1 pur). All ACTIVE. Product set 190, all 23 new products confirmed in it. Limit used 1,841 of 5,000. No new orders since #1460.
+
+### 2026-12-03 18:36 UTC check
+- Today: FB catalog 291 (19 ATC, 0 pur), IG catalog 133 (3 ATC), Retargeting 76 (3 ATC, 1 pur). All ACTIVE. Product set 190. Limit used 1,965 of 5,000. Still only 2 orders today (#1459, #1460). Many ATC, no checkouts this afternoon.
+
+### 2026-12-03 21:35 UTC check
+- Today: FB catalog 402 (22 ATC, 1 pur), IG catalog 175 (3 ATC), Retargeting 107 (3 ATC, 1 pur). All ACTIVE. Product set 189 (green crossbody bag sold out, dropped). Limit used 2,146 of 5,000.
+- New order #1461 Dark Green Crossbody Bag 885, 6th of October (FB catalog). Today 3 orders 3,955, all from ads.
+
+### 2026-12-04 00:35 UTC check
+- Day (Dec 3 acct): FB catalog 500 (24 ATC, 1 pur), IG catalog 215 (4 ATC), Retargeting 131 (3 ATC, 1 pur). All ACTIVE. Product set 189. Limit used 2,310 of 5,000. No new orders since #1461. Dec 3 (Cairo) 3 orders 3,955, all ads: slower day, high ATC without checkout.
+
+### 2026-12-04 03:35 UTC check
+- New day started, spend 12. No orders overnight. All ACTIVE. Product set 189. Limit used 2,363 of 5,000.
+
+### 2026-12-04 06:35 UTC check
+- Early day: spend 52, no ATC yet, no orders. All ACTIVE. Product set 189. Limit used 2,403 of 5,000.
+
+### 2026-12-04 09:35 UTC check
+- Today: FB catalog 61, IG catalog 88 (1 pur), Retargeting 28. All ACTIVE. Product set 187 (2 sold). Limit used 2,527 of 5,000.
+- New order #1462 Floral Long-Sleeve Mini Dress + Colorful Patchwork Jacket 2,149, Sheikh Zayed (IG catalog). Both now sold out, dropped from ads. Earlier health check (08:10): delivery, CTR 7-10%, pixel and checkout all working.
+2026-12-04 daily report: Dec 3 Meta 890 EGP (FB catalog 523 / 24 ATC / 1 pur; IG Stories+Reels 227 / 0; Retarget 141 / 1). Meta counted 2, Shopify 3 Meta-paid (3,955). Last 7 days Meta 6,681 EGP, Shopify Meta-paid 25 kept (31,255, ROAS 4.68) + 1 cancelled; prior 7 days 9. Spending limit 2,613 of 5,000 used (~2.5 days left, stops ~Dec 6). Nothing paused.
