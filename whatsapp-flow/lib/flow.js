@@ -108,6 +108,8 @@ export async function onButton(from, payload, d) {
         { id: id(BTN.CANCEL_YES, order.id), title: LABEL.CANCEL_YES },
         { id: id(BTN.CANCEL_NO, order.id), title: LABEL.CANCEL_NO }
       ]);
+      // heads-up only: nothing changes on the order until the customer taps "Yes, cancel it"
+      await alert(d, order, 'Wants to cancel', 'Tapped Cancel Order. Waiting for the customer to confirm. Do not cancel yet.');
       return 'cancel-ask';
 
     case BTN.CANCEL_YES:
@@ -119,6 +121,7 @@ export async function onButton(from, payload, d) {
 
     case BTN.CANCEL_NO:
       await d.wa.sendButtons(from, msg.kept(order), payButtons(order.id));
+      await alert(d, order, 'Kept order', 'Tapped Keep my order. The order stays active.');
       return 'kept';
 
     default:
