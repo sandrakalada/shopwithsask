@@ -18,7 +18,7 @@ import { FLAG, shipmentProblem } from "@/lib/problems";
 import { orderStage } from "@/lib/orderSteps";
 import type { Order, Shipment } from "@/lib/db";
 
-type F = "all" | "open" | "unpaid" | "fulfilled" | "changed" | "cancelled";
+type F = "all" | "open" | "shipped" | "unpaid" | "fulfilled" | "changed" | "cancelled";
 
 /** customer edited, asked for a change, or cancelled (WhatsApp replies and Shopify tags) */
 const isChanged = (o: { cancelled_at: string | null; tags?: string[] }) => !!o.cancelled_at || (o.tags ?? []).some((t) => /change|edit|amend|cancel|reject/i.test(t));
@@ -64,7 +64,9 @@ function Orders() {
     const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString();
     return orders.filter((o) => {
       if (month && o.created_at < monthStart) return false;
-      if (f === "open" && (o.cancelled_at || o.fulfillment_status !== "UNFULFILLED")) return false;
+      if (f === "open" && (o.cancelled_at || o.fulfillment_status !== "UNFULFILLED" || ships.has(o.id))) return false;
+      // shipped: has a courier shipment that is on its way (created or picked up, not delivered or returned yet)
+      if (f === "shipped" && (o.cancelled_at || !["ready", "picked_up"].includes(ships.get(o.id)?.status ?? ""))) return false;
       if (f === "unpaid" && (o.cancelled_at || o.financial_status !== "PENDING")) return false;
       if (f === "fulfilled" && o.fulfillment_status !== "FULFILLED") return false;
       if (f === "cancelled" && !o.cancelled_at) return false;
@@ -77,7 +79,7 @@ function Orders() {
         (o.email ?? "").toLowerCase().includes(t)
       );
     });
-  }, [orders, q, f, month]);
+  }, [orders, ships, q, f, month]);
 
   // same orders the tab lists (follows "This month only")
   const ranks = useMemo(() => orderRanks(orders), [orders]);
@@ -105,7 +107,7 @@ function Orders() {
           <input className="field pl-10" placeholder="Order number, name or phone" value={q} onChange={(e) => setQ(e.target.value)} type="search" />
         </label>
         <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4">
-          {(role === "shipping" ? ([["open", "To ship"], ["all", "All"]] as [F, string][]) : ([["all", "All"], ["open", "To ship"], ["unpaid", "Unpaid"], ["fulfilled", "Fulfilled"], ["changed", "Changed or cancelled"], ["cancelled", "Cancelled"]] as [F, string][])).map(([k, l]) => (
+          {(role === "shipping" ? ([["open", "To ship"], ["shipped", "Shipped"], ["all", "All"]] as [F, string][]) : ([["all", "All"], ["open", "To ship"], ["shipped", "Shipped"], ["unpaid", "Unpaid"], ["fulfilled", "Fulfilled"], ["changed", "Changed or cancelled"], ["cancelled", "Cancelled"]] as [F, string][])).map(([k, l]) => (
             <button key={k} onClick={() => setF(k)} className={`chip ${f === k ? "chip-on" : ""}`}>
               {l}
               {k === "changed" && changedCount > 0 && <span className="ml-1.5 rounded-full bg-amber-100 px-1.5 text-[12px] text-amber-800">{changedCount}</span>}
