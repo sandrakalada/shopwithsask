@@ -770,3 +770,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-04 03:35 UTC check
 - New day started, spend 12. No orders overnight. All ACTIVE. Product set 189. Limit used 2,363 of 5,000.
+
+### 2026-12-04 06:35 UTC check
+- Early day: spend 52, no ATC yet, no orders. All ACTIVE. Product set 189. Limit used 2,403 of 5,000.
