@@ -777,4 +777,33 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-04 09:35 UTC check
 - Today: FB catalog 61, IG catalog 88 (1 pur), Retargeting 28. All ACTIVE. Product set 187 (2 sold). Limit used 2,527 of 5,000.
 - New order #1462 Floral Long-Sleeve Mini Dress + Colorful Patchwork Jacket 2,149, Sheikh Zayed (IG catalog). Both now sold out, dropped from ads. Earlier health check (08:10): delivery, CTR 7-10%, pixel and checkout all working.
-2026-12-04 daily report: Dec 3 Meta 890 EGP (FB catalog 523 / 24 ATC / 1 pur; IG Stories+Reels 227 / 0; Retarget 141 / 1). Meta counted 2, Shopify 3 Meta-paid (3,955). Last 7 days Meta 6,681 EGP, Shopify Meta-paid 25 kept (31,255, ROAS 4.68) + 1 cancelled; prior 7 days 9. Spending limit 2,613 of 5,000 used (~2.5 days left, stops ~Dec 6). Nothing paused.
+
+### 2026-12-04 12:35 UTC check
+- Today: FB catalog 200 (0 ATC so far, unusual; watching), IG catalog 146 (3 ATC, 1 pur), Retargeting 48 (0). All ACTIVE. Product set 187. Limit used 2,748 of 5,000. Only order today #1462 (IG catalog, 2,149).
+
+### 2026-12-04 15:35 UTC check
+- Today: FB catalog 311 (128 clicks, 5 ATC, 1 pur), IG catalog 172 (3 ATC, 1 pur), Retargeting 72. All ACTIVE. Product set 187. Limit used 2,909 of 5,000 (2,091 left).
+- New order #1463 Bicycle Earrings 245, Dar Misr (FB catalog). Today 2 orders 2,394, both ads.
+
+### 2026-12-04 18:35 UTC check
+- Today: FB catalog 428 (7 ATC, 3 pur), IG catalog 208 (4 ATC, 1 pur), Retargeting 101 (2 ATC). All ACTIVE. Product set 187. Limit used 3,094 of 5,000 (1,906 left).
+- New: #1464 Olive Floral Embroidered Knit Cardigan 2,250 Degla Maadi, #1465 Pop Art Bomber 1,015 Mokattam (both FB catalog). Today 4 orders 5,659, all ads.
+
+### 2026-12-04 21:35 UTC check
+- Today: FB catalog 569 (13 ATC, 5 pur), IG catalog 248 (5 ATC, 1 pur), Retargeting 119 (2 ATC). All ACTIVE. Product set 179 (many items sold out, dropped automatically). Limit used 3,291 of 5,000 (1,709 left; reminded owner).
+- New: #1466 4 items 1,335 Cairo (FB catalog), #1467 3 items 2,650 Cairo (no utm), #1468 2 earrings 405 Cairo (FB catalog). Dec 4 total 7 orders 10,049; ads 6 orders 7,399 on ~1,000 spend.
+
+### 2026-12-05 00:35 UTC check
+- Day (Dec 4 acct): FB catalog 629 (15 ATC, 5 pur), IG catalog 272 (12 ATC, 3 pur), Retargeting 131 (2 ATC). All ACTIVE. Product set 178. Limit used 3,386 of 5,000 (1,614 left).
+- Late orders: #1469 Light Blue Polka Dot Sheer Mini Dress 1,025 Nasr City, #1470 Black Velvet Floral Cropped Jacket 2,050 Cairo (both IG catalog). Dec 4 (Cairo) total 9 orders 13,124; ads 8 orders 10,474 on ~1,030.
+
+### 2026-12-05 03:35 UTC check
+- Owner reset the spending limit (amount_spent back to ~4 of 5,000). New day started, spend 15. No new orders since #1470. All ACTIVE. Product set 178.
+
+### 2026-12-05 06:35 UTC check
+- Early Saturday: spend 52 (FB catalog 31, 2 ATC; IG 18; RT 2). No orders yet today. All ACTIVE. Product set 178. Limit used 40 of 5,000.
+
+### 2026-12-05 09:35 UTC check
+- Today: FB catalog 133 (4 ATC, 1 pur), IG catalog 43 (1 ATC), Retargeting 18. All ACTIVE. Product set 177. Limit used 184 of 5,000.
+- Orders: #1471 Boho Maxi Skirt 1,055 Cairo (IG catalog), #1472 Purple Polka Dot Sheer Maxi Skirt 915, 6th of October (FB catalog). Today 2 orders 1,970, both ads.
+2026-12-05 daily report: Dec 4 Meta 1,062 EGP (FB catalog 648 / 5 pur; IG Stories+Reels 280 / 3 pur; Retarget 134 / 2 ATC / 0). Meta counted 8 (11,789) vs Shopify 6 Meta-paid (7,399); store 7 orders 10,049. Last 7 days Meta 6,659 EGP, Shopify Meta-paid 23 kept (30,424, ROAS 4.57) + 2 cancelled; prior 7 days 14. Spending limit reset by owner (231 of 5,000 used). Nothing paused.
