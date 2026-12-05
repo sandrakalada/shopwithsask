@@ -28,6 +28,9 @@ export type Product = {
   purchased?: Record<string, number> | null;
 };
 
+/** One courier step: "Picked up from business", when, where; done=false for steps still to come. */
+export type CourierStep = { label: string; time: string | null; place: string | null; done: boolean };
+
 /** Photo fingerprint for Find my product (computed on this device for photos newer than the built-in index). */
 export type Embedding = { url: string; product_id: string; e: string };
 
@@ -186,6 +189,8 @@ export type Shipment = {
   nok_status?: string | null;
   nok_location?: string | null;
   nok_checked_at?: string | null;
+  /** every courier step so far, then the ones still to come (Bosta) */
+  nok_steps?: CourierStep[] | null;
   /** problem the owner already saw (cleared from the red flags until the status changes) */
   problem_ack?: string | null;
   created_by?: string | null;

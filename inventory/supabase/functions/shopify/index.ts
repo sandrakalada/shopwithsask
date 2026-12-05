@@ -715,6 +715,43 @@ async function bostaCreate(i: BostaInput) {
 async function courierIssue(courier: string, detail: string, r: { order_name?: string | null; order_id?: string | null; customer?: string | null } = {}) {
   await admin.from("wa_alerts").insert({ order_name: r.order_name ?? courier, order_id: r.order_id ?? null, customer: r.customer ?? null, kind: `${courier} problem`, detail });
 }
+/** Every Bosta step so far (from the delivery's log), then the steps still to come, oldest first. */
+type BostaStep = { label: string; time: string | null; place: string | null; done: boolean };
+const BOSTA_NEXT: Record<string, string> = { new: "Pickup requested", picked_up: "Picked up from business", in_transit: "In transit", out_for_delivery: "Out for delivery", delivered: "Delivered", returned: "Returned to business", returned_to_business: "Returned to business" };
+function bostaSteps(d: any): BostaStep[] {
+  const steps: BostaStep[] = [];
+  for (const l of d?.log ?? []) {
+    const a = l?.actionsList ?? {};
+    const label = a.state_value?.after;
+    if (!label || typeof label !== "string") continue;
+    const hub = a.state_receivedAtWarehouse_warehouse?.after?.name ?? a.lastScannedHub?.after?.name ?? null;
+    const star = a.star?.after?.name ? `Courier: ${String(a.star.after.name).replace(/^[A-Z]+-\([A-Z]\)[A-Z]+-/, "").replace(/\s*-[A-Z]$/, "").trim()}` : null;
+    const reason = a.state_exception_reason?.after ?? a.exceptionReason?.after ?? null;
+    if (steps.at(-1)?.label === label) continue;
+    steps.push({ label, time: l.time ?? null, place: [hub, star, reason].filter(Boolean).join(" · ") || null, done: true });
+  }
+  if (!steps.length && d?.state?.value) steps.push({ label: d.state.value, time: d.updatedAt ?? null, place: null, done: true });
+  // what is still ahead, from Bosta's own timeline
+  const ahead = (d?.timeline ?? []).filter((t: any) => !t.done);
+  for (const t of ahead) steps.push({ label: BOSTA_NEXT[t.value] ?? String(t.value).replace(/_/g, " "), time: null, place: null, done: false });
+  return steps;
+}
+/** Owner opened a Bosta shipment: read it now, save its status and steps. */
+async function bostaTrack(shipmentId: string) {
+  const { data: r, error } = await admin.from("shipments").select("id, tracking, status").eq("id", shipmentId).maybeSingle();
+  if (error) throw error;
+  if (!r?.tracking) throw new Error("No tracking number");
+  const res = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
+  if (res.status !== 200) throw new Error(bostaMsg(res));
+  const d = res.body?.data;
+  const st = d?.state?.value ?? null;
+  const now = new Date().toISOString();
+  const steps = bostaSteps(d);
+  const patch: Record<string, unknown> = { nok_steps: steps, nok_checked_at: now, updated_at: now };
+  if (st) Object.assign(patch, { nok_status: st, status: appStatus(st, r.status) });
+  await admin.from("shipments").update(patch).eq("id", r.id);
+  return { status: st, steps, checked_at: now };
+}
 /** Hourly: reads each open Bosta shipment's status; a change updates the shipment and pops an alert. */
 async function bostaStatus() {
   const since = new Date(Date.now() - 60 * 86400_000).toISOString();
@@ -729,7 +766,7 @@ async function bostaStatus() {
       const st = res.body?.data?.state?.value ?? res.body?.data?.state;
       if (res.status !== 200 || !st) { await courierIssue("Bosta", `Status check for ${r.tracking} failed: ${bostaMsg(res)}`, r); continue; }
       const now = new Date().toISOString();
-      const patch: Record<string, unknown> = { nok_checked_at: now };
+      const patch: Record<string, unknown> = { nok_checked_at: now, nok_steps: bostaSteps(res.body?.data) };
       if (st !== r.nok_status) {
         Object.assign(patch, { nok_status: st, status: appStatus(st, r.status), updated_at: now });
         changed++;
@@ -1380,6 +1417,7 @@ Deno.serve(async (req) => {
     if (action === "mark-paid") return json(await markOrderPaid(String(body.orderId)));
     if (action === "courier-status") return json({ bosta: await bostaStatus() });
     if (action === "bosta-locations") return json(await bostaLocations());
+    if (action === "bosta-track") return json(await bostaTrack(String(body.shipmentId)));
     if (action === "bosta-create") return json(await bostaCreate(body.shipment));
     if (action === "bosta-area") return json(await bostaArea(String(body.text ?? ""), String(body.province ?? "")));
     if (action === "bosta-cities") return json((await bostaCities()).map((c: any) => ({ id: c._id, name: c.name })));

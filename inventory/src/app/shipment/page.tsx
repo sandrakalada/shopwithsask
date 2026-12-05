@@ -7,7 +7,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db, type Shipment, type ShipmentStatus } from "@/lib/db";
+import { db, type CourierStep, type Shipment, type ShipmentStatus } from "@/lib/db";
+import { shopify } from "@/lib/sync";
 import { egp, printNow, shareFile, waLink } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { PrintIcon, TruckIcon, WhatsAppIcon } from "@/components/Icons";
@@ -178,6 +179,8 @@ function ShipmentForm({ orderId, editing, onDone }: { orderId?: string | null; e
 
 /* ---------- view ---------- */
 
+const when = (t: string) => new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
 const FLOW: ShipmentStatus[] = ["ready", "picked_up", "delivered", "returned", "cancelled"];
 
 function ShipmentView({ id }: { id: string }) {
@@ -190,6 +193,17 @@ function ShipmentView({ id }: { id: string }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [notify, setNotify] = useState(false);
+  // fresh Bosta steps each time the shipment is opened (the hourly check keeps the saved ones for offline)
+  const [steps, setSteps] = useState<CourierStep[] | null>(null);
+  const isBosta = /bosta/i.test(s?.courier ?? "") && !!s?.tracking;
+  useEffect(() => {
+    if (!isBosta || !navigator.onLine) return;
+    let live = true;
+    shopify("bosta-track", { shipmentId: id })
+      .then((r) => { if (live && Array.isArray(r.steps)) setSteps(r.steps as CourierStep[]); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [id, isBosta]);
   useEffect(() => {
     const k = `ship-note-${id}`;
     const n = sessionStorage.getItem(k);
@@ -214,6 +228,7 @@ function ShipmentView({ id }: { id: string }) {
   const r = s.recipient;
   const waText = trackingMessage(s, order);
   const trackLink = trackingUrl(s.courier, s.tracking);
+  const shown = steps ?? s.nok_steps ?? [];
 
   return (
     <>
@@ -246,15 +261,33 @@ function ShipmentView({ id }: { id: string }) {
                     <p className="font-semibold">{s.pieces}</p>
                   </div>
                 </div>
-                {(s.nok_status || trackLink) && (
-                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-sand px-3 py-2.5 text-sm">
-                    <div className="min-w-0">
-                      <p className="font-semibold">{s.nok_status ? `${s.nok_status} (${s.courier || "courier"})` : `Status not checked yet (${s.courier || "courier"})`}</p>
-                      {(s.nok_location || s.nok_checked_at) && (
-                        <p className="text-xs text-taupe">{[s.nok_location, s.nok_checked_at && `checked ${new Date(s.nok_checked_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`].filter(Boolean).join(" · ")}</p>
-                      )}
+                {(s.nok_status || trackLink || shown.length > 0) && (
+                  <div className="mt-3 rounded-xl bg-sand px-3 py-3 text-sm">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-xs text-taupe">
+                        {s.courier || "Courier"} steps{s.nok_checked_at ? ` · checked ${when(s.nok_checked_at)}` : ""}
+                      </p>
+                      {trackLink && <a href={trackLink} target="_blank" rel="noreferrer" className="btn-light min-h-10 shrink-0 px-3 text-[14px]">Track</a>}
                     </div>
-                    {trackLink && <a href={trackLink} target="_blank" rel="noreferrer" className="btn-light min-h-10 shrink-0 px-3 text-[14px]">Track</a>}
+                    {shown.length > 0 ? (
+                      <ol className="mt-2">
+                        {shown.map((st, i) => {
+                          const current = st.done && !shown[i + 1]?.done;
+                          return (
+                            <li key={i} className="relative flex gap-3 pb-3 last:pb-0">
+                              {i < shown.length - 1 && <span className={`absolute left-[7px] top-4 h-full w-0.5 ${shown[i + 1].done ? "bg-ink" : "bg-taupe/30"}`} aria-hidden />}
+                              <span className={`relative mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 ${st.done ? "border-ink bg-ink" : "border-taupe/40 bg-white"} ${current ? "ring-4 ring-ink/15" : ""}`} aria-hidden />
+                              <div className="min-w-0">
+                                <p className={st.done ? "font-semibold" : "text-taupe"}>{st.label}</p>
+                                {(st.time || st.place) && <p className="text-xs text-taupe">{[st.time && when(st.time), st.place].filter(Boolean).join(" · ")}</p>}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    ) : (
+                      <p className="mt-1 font-semibold">{s.nok_status ?? "Status not checked yet"}</p>
+                    )}
                   </div>
                 )}
                 {s.order_id && (
