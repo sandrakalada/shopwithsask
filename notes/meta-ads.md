@@ -799,3 +799,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-05 03:35 UTC check
 - Owner reset the spending limit (amount_spent back to ~4 of 5,000). New day started, spend 15. No new orders since #1470. All ACTIVE. Product set 178.
+
+### 2026-12-05 06:35 UTC check
+- Early Saturday: spend 52 (FB catalog 31, 2 ATC; IG 18; RT 2). No orders yet today. All ACTIVE. Product set 178. Limit used 40 of 5,000.
