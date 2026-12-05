@@ -806,3 +806,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-05 09:35 UTC check
 - Today: FB catalog 133 (4 ATC, 1 pur), IG catalog 43 (1 ATC), Retargeting 18. All ACTIVE. Product set 177. Limit used 184 of 5,000.
 - Orders: #1471 Boho Maxi Skirt 1,055 Cairo (IG catalog), #1472 Purple Polka Dot Sheer Maxi Skirt 915, 6th of October (FB catalog). Today 2 orders 1,970, both ads.
+
+### 2026-12-05 12:35 UTC check
+- Today: FB catalog 244 (5 ATC, 1 pur), IG catalog 91 (3 ATC, 1 pur), Retargeting 37. All ACTIVE. Product set 177. Limit used 360 of 5,000. No new orders since #1472 (today 2 orders 1,970, both ads).
