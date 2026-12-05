@@ -813,3 +813,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-05 15:35 UTC check
 - Today: FB catalog 344 (10 ATC, 3 pur), IG catalog 122 (3 ATC, 1 pur), Retargeting 58. All ACTIVE. Product set 172. Limit used 509 of 5,000.
 - New: #1473 OTTO Crossbody Bag 985, 6th of October (FB catalog); #1474 Black Velvet Floral Cropped Jacket 2,050 New Cairo (FB catalog); #1475 3 items 3,260 (Google organic). Today 5 orders 8,265; ads 4 orders 5,005.
+
+### 2026-12-05 18:35 UTC check
+- Today: FB catalog 461 (14 ATC, 4 pur), IG catalog 151 (6 ATC, 2 pur), Retargeting 79. All ACTIVE. Product set 173. Limit used 681 of 5,000.
+- New: #1476 Embroidered Denim Puff Sleeve Jacket 1,705 Sheikh Zayed (FB catalog), #1477 Black Polka Dot Lace Panel Maxi Skirt 885 Cairo (IG catalog). Today 7 orders 10,855; ads 6 orders 7,595.
