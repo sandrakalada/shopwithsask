@@ -1,5 +1,6 @@
 "use client";
 
+import { ask, tell } from "@/components/Dialog";
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -154,12 +155,12 @@ function Inventory() {
 
   async function link(v: Variant) {
     if (!assign) return;
-    if (!confirm(`Use barcode ${assign} for this size? Its old label (${v.barcode}) will stop working.`)) return;
+    if (!(await ask(`Use barcode ${assign} for this size? Its old label (${v.barcode}) will stop working.`))) return;
     try {
       await saveVariant({ ...v, barcode: assign });
       router.replace(`/item?id=${v.product_id}`);
     } catch (e) {
-      alert((e as Error).message);
+      void tell((e as Error).message);
     }
   }
 

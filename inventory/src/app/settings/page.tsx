@@ -1,5 +1,6 @@
 "use client";
 
+import { ask, askText } from "@/components/Dialog";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
@@ -83,7 +84,7 @@ export default function Settings() {
   }
 
   async function signOut() {
-    if (pending && !confirm(`${pending} changes have not synced yet and will be lost. Sign out anyway?`)) return;
+    if (pending && !(await ask(`${pending} changes have not synced yet and will be lost. Sign out anyway?`, { ok: "Sign out", danger: true }))) return;
     await resetLocal();
     await supabase?.auth.signOut();
     location.href = "/";
@@ -254,8 +255,8 @@ function Team() {
                 <button
                   className="text-xs underline"
                   disabled={busy}
-                  onClick={() => {
-                    const pw = prompt(`New password for ${u.login} (at least 8 characters)`);
+                  onClick={async () => {
+                    const pw = await askText(`New password for ${u.login} (at least 8 characters)`);
                     if (pw) void run(() => shopify("team-password", { id: u.id, password: pw }), "Password changed");
                   }}
                 >
@@ -264,7 +265,7 @@ function Team() {
                 <button
                   className="text-xs text-red-700 underline"
                   disabled={busy}
-                  onClick={() => confirm(`Remove ${u.login}? They will no longer be able to sign in.`) && run(() => shopify("team-delete", { id: u.id }), "Removed")}
+                  onClick={async () => (await ask(`Remove ${u.login}? They will no longer be able to sign in.`, { ok: "Remove", danger: true })) && run(() => shopify("team-delete", { id: u.id }), "Removed")}
                 >
                   Remove
                 </button>

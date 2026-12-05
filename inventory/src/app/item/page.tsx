@@ -1,5 +1,6 @@
 "use client";
 
+import { ask, askText } from "@/components/Dialog";
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -32,26 +33,26 @@ function Storage({ product }: { product: Product }) {
   async function setBag(next: string) {
     if (next === bag) return;
     if (next === "more") {
-      const extra = Number(prompt(`How many bags to add? (now Bag 1-${bags.length})`, "1"));
+      const extra = Number(await askText(`How many bags to add? (now Bag 1-${bags.length})`, "1"));
       if (Number.isFinite(extra) && extra >= 1) await setSetting("bag_count", bags.length + Math.floor(extra));
       return;
     }
-    if (next && product.plastic_bag && !confirm(`Move ${product.title} to ${next}? It will be unlinked from plastic bag ${product.plastic_bag} in ${bag}.`)) return;
-    if (!next && !confirm(`Unlink ${product.title} from ${bag}${product.plastic_bag ? ` (plastic bag ${product.plastic_bag})` : ""}?`)) return;
+    if (next && product.plastic_bag && !(await ask(`Move ${product.title} to ${next}? It will be unlinked from plastic bag ${product.plastic_bag} in ${bag}.`))) return;
+    if (!next && !(await ask(`Unlink ${product.title} from ${bag}${product.plastic_bag ? ` (plastic bag ${product.plastic_bag})` : ""}?`))) return;
     // a plastic bag number belongs to its bag, so it is cleared when the bag changes
     void saveProduct({ ...product, location: next || null, plastic_bag: null });
   }
 
   async function setPlastic(value: string) {
     if (value === "more") {
-      const extra = Number(prompt(`How many plastic bags to add to ${bag}? (now 1-${count})`, "5"));
+      const extra = Number(await askText(`How many plastic bags to add to ${bag}? (now 1-${count})`, "5"));
       if (!Number.isFinite(extra) || extra < 1) return;
       const n = count + Math.floor(extra);
       await setSetting("plastic_bags", { ...max, [bag]: n });
       return;
     }
     if (!value) {
-      if (!product.plastic_bag || !confirm(`Unlink ${product.title} from plastic bag ${product.plastic_bag} in ${bag}?`)) return;
+      if (!product.plastic_bag || !(await ask(`Unlink ${product.title} from plastic bag ${product.plastic_bag} in ${bag}?`))) return;
       return void saveProduct({ ...product, plastic_bag: null });
     }
     void saveProduct({ ...product, plastic_bag: Number(value) });
@@ -123,7 +124,7 @@ function Item() {
   const [publishing, setPublishing] = useState(false);
 
   async function publish() {
-    if (!product || !confirm(`Push "${product.title}" live on the website now?`)) return;
+    if (!product || !(await ask(`Push "${product.title}" live on the website now?`, { ok: "Push live" }))) return;
     setPublishing(true);
     try {
       const r = await shopify("publish-product", { productId: product.id });
@@ -140,7 +141,7 @@ function Item() {
     if (!product) return;
     const stock = variants.filter((v) => !v.archived).reduce((s, v) => s + Math.max(0, v.quantity), 0);
     const msg = `Delete "${product.title}" from Shopify and the app?${stock ? ` It still has ${stock} ${stock === 1 ? "piece" : "pieces"} in stock.` : ""}\n\nThis cannot be undone. Past orders and sales stay.`;
-    if (!confirm(msg)) return;
+    if (!(await ask(msg, { ok: "Delete", danger: true }))) return;
     setDeleting(true);
     try {
       await shopify("delete-product", { productId: product.id });
@@ -320,7 +321,7 @@ function SellPrice({ variants }: { variants: Variant[] }) {
   const changed = valid && variants.some((v) => v.price !== n);
   async function save() {
     if (!changed) return;
-    if (!confirm(`Change the selling price to ${n.toLocaleString("en-US")} EGP for all sizes? It updates the website straight away.`)) return;
+    if (!(await ask(`Change the selling price to ${n.toLocaleString("en-US")} EGP for all sizes? It updates the website straight away.`))) return;
     setState("saving");
     for (const v of variants) if (v.price !== n) await saveVariant({ ...v, price: n });
     setTouched(false);
@@ -425,7 +426,7 @@ function ProductForm({ product, onClose }: { product: Product; onClose: () => vo
           <input className="field mt-1" dir="ltr" value={shein} onChange={(e) => setShein(e.target.value)} placeholder="https://ar.shein.com/... or sz2403056386576003" />
         </label>
         <div className="grid grid-cols-2 gap-2 pt-2">
-          <button className="btn-light text-red-700" onClick={() => confirm("Hide this item from the app? You can ask to restore it later.") && save(true)}>Hide item</button>
+          <button className="btn-light text-red-700" onClick={async () => (await ask("Hide this item from the app? You can ask to restore it later.", { ok: "Hide", danger: true })) && save(true)}>Hide item</button>
           <button className="btn-dark" onClick={() => save()}>Save</button>
         </div>
       </div>
@@ -489,7 +490,7 @@ function VariantForm({ productId, variant, onClose }: { productId: string; varia
         {err && <p className="text-sm text-red-600">{err}</p>}
         <div className="grid grid-cols-2 gap-2 pt-2">
           {variant ? (
-            <button className="btn-light text-red-700" onClick={() => confirm("Hide this size?") && save(true)}>Hide size</button>
+            <button className="btn-light text-red-700" onClick={async () => (await ask("Hide this size?", { ok: "Hide", danger: true })) && save(true)}>Hide size</button>
           ) : (
             <button className="btn-light" onClick={onClose}>Cancel</button>
           )}

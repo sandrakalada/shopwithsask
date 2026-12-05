@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "./Dialog";
 import { useState } from "react";
 import { pending, usePending } from "@/lib/pending";
 
@@ -17,7 +18,7 @@ export default function SaveBar() {
           {n} unsaved {n === 1 ? "change" : "changes"}
           {units ? ` · ${units} ${units === 1 ? "piece" : "pieces"}` : ""}
         </p>
-        <button className="rounded-xl px-3 py-2 text-sm text-cream/80" disabled={busy} onClick={() => confirm("Discard unsaved changes?") && pending.discard()}>
+        <button className="rounded-xl px-3 py-2 text-sm text-cream/80" disabled={busy} onClick={async () => (await ask("Discard unsaved changes?", { ok: "Discard", danger: true })) && pending.discard()}>
           Discard
         </button>
         <button

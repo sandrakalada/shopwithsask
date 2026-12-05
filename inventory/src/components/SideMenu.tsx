@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "./Dialog";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -68,7 +69,7 @@ const SECTIONS: { title: string; items: { href: string; label: string; Icon: (p:
 
 export async function signOut() {
   const pending = await db.outbox.count();
-  if (pending && !confirm(`${pending} changes have not synced yet and will be lost. Sign out anyway?`)) return;
+  if (pending && !(await ask(`${pending} changes have not synced yet and will be lost. Sign out anyway?`, { ok: "Sign out", danger: true }))) return;
   await resetLocal();
   await supabase?.auth.signOut();
   location.href = "/";

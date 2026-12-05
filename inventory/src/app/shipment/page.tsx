@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/components/Dialog";
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -315,8 +316,8 @@ function ShipmentView({ id }: { id: string }) {
                   <button
                     className="btn w-full bg-red-50 text-danger hover:bg-red-100"
                     disabled={!!busy}
-                    onClick={() => {
-                      if (!confirm(`Delete shipment ${s.tracking}${s.order_name ? ` (${s.order_name})` : ""}? This cannot be undone.`)) return;
+                    onClick={async () => {
+                      if (!(await ask(`Delete shipment ${s.tracking}${s.order_name ? ` (${s.order_name})` : ""}? This cannot be undone.`, { ok: "Delete", danger: true }))) return;
                       void run("delete", async () => { await deleteShipment(s); router.replace("/shipments"); }, "Deleted.");
                     }}
                   >

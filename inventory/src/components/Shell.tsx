@@ -15,6 +15,7 @@ import { DesktopSidebar } from "./SideMenu";
 import { Suspense } from "react";
 import PullToRefresh from "./PullToRefresh";
 import AlertWatcher from "./AlertWatcher";
+import DialogHost from "./Dialog";
 import { checkForUpdate } from "@/lib/version";
 
 const tabs = [
@@ -170,6 +171,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       {!shippingOnly && <SaveBar />}
       {!shippingOnly && <AlertWatcher />}
       <PullToRefresh />
+      <DialogHost />
       <nav className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/85 backdrop-blur-xl backdrop-saturate-150 pb-safe lg:hidden" aria-label="Tabs">
         <ul className={`mx-auto grid max-w-xl ${shippingOnly ? "grid-cols-1" : "grid-cols-5"}`}>
           {visibleTabs.map(({ href, label, Icon, match }) => {
