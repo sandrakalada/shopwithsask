@@ -796,3 +796,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-05 00:35 UTC check
 - Day (Dec 4 acct): FB catalog 629 (15 ATC, 5 pur), IG catalog 272 (12 ATC, 3 pur), Retargeting 131 (2 ATC). All ACTIVE. Product set 178. Limit used 3,386 of 5,000 (1,614 left).
 - Late orders: #1469 Light Blue Polka Dot Sheer Mini Dress 1,025 Nasr City, #1470 Black Velvet Floral Cropped Jacket 2,050 Cairo (both IG catalog). Dec 4 (Cairo) total 9 orders 13,124; ads 8 orders 10,474 on ~1,030.
+
+### 2026-12-05 03:35 UTC check
+- Owner reset the spending limit (amount_spent back to ~4 of 5,000). New day started, spend 15. No new orders since #1470. All ACTIVE. Product set 178.
