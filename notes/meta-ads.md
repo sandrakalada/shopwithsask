@@ -792,3 +792,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-04 21:35 UTC check
 - Today: FB catalog 569 (13 ATC, 5 pur), IG catalog 248 (5 ATC, 1 pur), Retargeting 119 (2 ATC). All ACTIVE. Product set 179 (many items sold out, dropped automatically). Limit used 3,291 of 5,000 (1,709 left; reminded owner).
 - New: #1466 4 items 1,335 Cairo (FB catalog), #1467 3 items 2,650 Cairo (no utm), #1468 2 earrings 405 Cairo (FB catalog). Dec 4 total 7 orders 10,049; ads 6 orders 7,399 on ~1,000 spend.
+
+### 2026-12-05 00:35 UTC check
+- Day (Dec 4 acct): FB catalog 629 (15 ATC, 5 pur), IG catalog 272 (12 ATC, 3 pur), Retargeting 131 (2 ATC). All ACTIVE. Product set 178. Limit used 3,386 of 5,000 (1,614 left).
+- Late orders: #1469 Light Blue Polka Dot Sheer Mini Dress 1,025 Nasr City, #1470 Black Velvet Floral Cropped Jacket 2,050 Cairo (both IG catalog). Dec 4 (Cairo) total 9 orders 13,124; ads 8 orders 10,474 on ~1,030.
