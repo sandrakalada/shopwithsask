@@ -294,6 +294,17 @@ async function pull() {
   const pByShopify = new Map(products!.filter((p) => p.shopify_product_id).map((p) => [p.shopify_product_id, p]));
   const pByHandle = new Map(products!.filter((p) => p.handle).map((p) => [p.handle, p]));
   const vByShopify = new Map(variants!.filter((v) => v.shopify_variant_id).map((v) => [v.shopify_variant_id, v]));
+  // new barcodes come from the last digits of the Shopify variant id; two ids can share those digits, so a taken one gets more digits
+  const usedBarcodes = new Set(variants!.map((v) => v.barcode).filter(Boolean));
+  const newBarcode = (svId: string) => {
+    for (let n = 7; n <= svId.length; n++) {
+      const b = `SWS${svId.slice(-n)}`;
+      if (!usedBarcodes.has(b)) return usedBarcodes.add(b), b;
+    }
+    let k = 2;
+    while (usedBarcodes.has(`SWS${svId}-${k}`)) k++;
+    return usedBarcodes.add(`SWS${svId}-${k}`), `SWS${svId}-${k}`;
+  };
 
   // everything is collected first and written in a few batch calls (free-tier compute limits)
   const productRows = new Map<string, Record<string, unknown>>();
@@ -336,7 +347,7 @@ async function pull() {
       title: sv.title,
       // edits made in the app that are not in Shopify yet win over Shopify's values
       sku: v?.shopify_dirty ? v.sku : sv.sku || null,
-      barcode: v?.barcode ?? `SWS${svId.slice(-7)}`,
+      barcode: v?.barcode ?? newBarcode(svId),
       price: v?.shopify_dirty ? Number(v.price) : Number(sv.price),
       shopify_variant_id: svId,
       shopify_inventory_item_id: num(sv.inventoryItem.id),
