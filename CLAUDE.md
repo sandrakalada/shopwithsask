@@ -34,6 +34,10 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 9. Model size: set product metafield custom.model_size (single_line_text_field) to the size shown in the photos: Small whenever Small is in stock, otherwise the nearest in-stock size (X-Small, Medium, Large...). The size chart then shows "Model is wearing ...".
 10. Fabric: set the Shopify Fabric field to the real composition from the Shein product page, never the default list.
 11. Status DRAFT (always; never set a product ACTIVE without the owner's explicit confirmation, she turns products active herself); publish to Online Store and Google & YouTube; add to its type collection and New Collection; move it to the top of New Collection and Shop All (both MANUAL).
+12. Thumbnail framing: set custom.thumb_focus (see Thumbnails).
+
+## Thumbnails
+- Collection and grid thumbnails (product cards) are always zoomed in on the product: the card crops the first photo tight on the garment or item, while the product page shows the full photo. This applies to every product, existing and new. Per-product framing lives in product metafield custom.thumb_focus ("x% y% zoom", e.g. "50% 30% 1.6"); without it the card shows the full photo. Work it out from the main photo with tools/thumb-focus (face detector), check it with its preview, and set it for every new product (step 12 below). Theme: snippet sask-thumb-focus + CSS in sask-polish.
 
 ## Orders the owner sends manually (WhatsApp, Instagram, in person)
 - Always create them through the inventory app's Shopify link: POST to the Supabase edge function "shopify" with the x-cron-secret from vault ("sask_cron_secret") and body {"action":"create-order","sale":{items:[{title,quantity,price,shopifyVariantId}],customer:{name,phone,address,city,customerId},payment:"Cash on delivery"|"Instapay",paid,shipping:{title,price},discount,note}} (via net.http_post). The Shopify MCP cannot create orders.
