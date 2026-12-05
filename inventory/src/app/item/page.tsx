@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { shopify } from "@/lib/sync";
 import { Suspense, useEffect, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { bagList, db, PLASTIC_BAGS, supplierLink, websiteLink, type Product, type Reason, type Variant } from "@/lib/db";
+import { bagList, db, isHidden, PLASTIC_BAGS, supplierLink, websiteLink, type Product, type Reason, type Variant } from "@/lib/db";
 import { newBarcode, reasonLabel, saveProduct, saveVariant, setSetting, variantLabel } from "@/lib/stock";
 import { pending, pendingDelta, usePending } from "@/lib/pending";
 import CostRow from "@/components/CostRow";
@@ -128,7 +128,7 @@ function Item() {
     setPublishing(true);
     try {
       const r = await shopify("publish-product", { productId: product.id });
-      await db.products.update(product.id, { status: "ACTIVE", handle: (r.handle as string) ?? product.handle });
+      await db.products.update(product.id, { status: "ACTIVE", online: true, handle: (r.handle as string) ?? product.handle });
       setToast("It is live on the website");
     } catch (e) {
       setToast(`Could not push it live: ${(e as Error).message}`);
@@ -202,8 +202,12 @@ function Item() {
               ) : (
                 <button className="btn-light px-3 py-2 text-taupe" onClick={() => setEdit("product")}>+ Shein link</button>
               )}
-              {product.status === "DRAFT" && <span className="inline-flex min-h-11 items-center rounded-xl bg-sand px-3 text-sm font-semibold text-taupe">Draft, not on the website yet</span>}
-              {product.status === "DRAFT" && (
+              {isHidden(product) && (
+                <span className="inline-flex min-h-11 items-center rounded-xl bg-sand px-3 text-sm font-semibold text-taupe">
+                  {product.status === "DRAFT" ? "Draft, not on the website yet" : "Hidden, not on the website"}
+                </span>
+              )}
+              {isHidden(product) && (
                 <button className="btn-dark px-3 py-2" disabled={publishing} onClick={() => void publish()}>
                   {publishing ? "Publishing..." : "Push to live"}
                 </button>

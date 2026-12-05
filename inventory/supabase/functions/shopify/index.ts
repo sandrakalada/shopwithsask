@@ -71,6 +71,9 @@ async function location() {
   return locationId;
 }
 
+// sales channels a product must be on to be seen: Online Store (the website) and Google & YouTube
+const ONLINE_STORE_PUB = "gid://shopify/Publication/340976042168";
+const GOOGLE_PUB = "gid://shopify/Publication/341631729848";
 const gid = (type: string, id: string | number) => (String(id).startsWith("gid://") ? String(id) : `gid://shopify/${type}/${id}`);
 const num = (g: string) => g.split("/").pop()!;
 const uuidFromId = (prefix: string, id: string) => {
@@ -259,25 +262,25 @@ async function pull() {
   let after: string | null = null;
   do {
     const d: any = await gql(
-      `query($after: String, $loc: ID!) {
+      `query($after: String, $loc: ID!, $pub: ID!) {
         productVariants(first: 50, after: $after) {
           pageInfo { hasNextPage endCursor }
           nodes {
             id title sku price
             media(first: 1) { nodes { preview { image { url } } } }
-            product { id handle title productType status featuredMedia { preview { image { url } } } translations(locale: "ar") { key value } shein: metafield(namespace: "custom", key: "shein_id") { value } media(first: 6) { nodes { preview { image { url } } } } }
+            product { id handle title productType status onStore: publishedOnPublication(publicationId: $pub) featuredMedia { preview { image { url } } } translations(locale: "ar") { key value } shein: metafield(namespace: "custom", key: "shein_id") { value } media(first: 6) { nodes { preview { image { url } } } } }
             inventoryItem { id tracked unitCost { amount } inventoryLevel(locationId: $loc) { quantities(names: ["available"]) { quantity } } }
           }
         }
       }`,
-      { after, loc },
+      { after, loc, pub: ONLINE_STORE_PUB },
     );
     shopify.push(...d.productVariants.nodes);
     after = d.productVariants.pageInfo.hasNextPage ? d.productVariants.pageInfo.endCursor : null;
   } while (after);
 
   const [{ data: products, error: pe }, { data: variants, error: ve }] = await Promise.all([
-    admin.from("products").select("id, handle, title, title_ar, product_type, image_url, archived, shopify_product_id, supplier_url, images, status"),
+    admin.from("products").select("id, handle, title, title_ar, product_type, image_url, archived, shopify_product_id, supplier_url, images, status, online"),
     admin.from("variants").select("id, product_id, title, sku, barcode, price, quantity, archived, cost, shopify_dirty, shopify_variant_id, shopify_inventory_item_id, image_url"),
   ]);
   if (pe || ve) throw pe ?? ve;
@@ -316,6 +319,8 @@ async function pull() {
         image_url: sp.featuredMedia?.preview?.image?.url?.split("?")[0] ?? null,
         archived: sp.status === "ARCHIVED",
         status: sp.status ?? null,
+        // ACTIVE but not on the Online Store channel = hidden from the website (the app lists it with the drafts)
+        online: !!sp.onStore,
         shopify_product_id: spId,
         title_ar: (sp.translations ?? []).find((t: any) => t.key === "title")?.value ?? null,
         images: (sp.media?.nodes ?? []).map((m: any) => m.preview?.image?.url?.split("?")[0]).filter(Boolean),
@@ -747,15 +752,21 @@ async function bostaCheck() {
   return out;
 }
 
-/** Turn a draft product ACTIVE on the website (only from the owner's "Push to live" button). */
+/** Turn a draft (or hidden) product ACTIVE and put it on the website (only from the owner's "Push to live" button). */
 async function publishProduct(productId: string) {
   const { data: p, error } = await admin.from("products").select("id, shopify_product_id, title").eq("id", productId).maybeSingle();
   if (error) throw error;
   if (!p?.shopify_product_id) throw new Error("This product is not on Shopify");
-  const d = await gql(`mutation($id: ID!) { productUpdate(product: { id: $id, status: ACTIVE }) { product { status handle } userErrors { message } } }`, { id: gid("Product", p.shopify_product_id) });
-  const err = d.productUpdate.userErrors?.[0]?.message;
+  const d = await gql(
+    `mutation($id: ID!, $pubs: [PublicationInput!]!) {
+      productUpdate(product: { id: $id, status: ACTIVE }) { product { status handle } userErrors { message } }
+      publishablePublish(id: $id, input: $pubs) { userErrors { message } }
+    }`,
+    { id: gid("Product", p.shopify_product_id), pubs: [{ publicationId: ONLINE_STORE_PUB }, { publicationId: GOOGLE_PUB }] },
+  );
+  const err = d.productUpdate.userErrors?.[0]?.message ?? d.publishablePublish.userErrors?.[0]?.message;
   if (err) throw new Error(err);
-  await admin.from("products").update({ status: "ACTIVE", handle: d.productUpdate.product.handle, updated_at: new Date().toISOString() }).eq("id", p.id);
+  await admin.from("products").update({ status: "ACTIVE", online: true, handle: d.productUpdate.product.handle, updated_at: new Date().toISOString() }).eq("id", p.id);
   return { status: "ACTIVE", handle: d.productUpdate.product.handle };
 }
 

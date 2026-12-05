@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { bagList, db, newestFirst, storedIn, WRITE_OFF, supplierLink, websiteLink, type Variant } from "@/lib/db";
+import { bagList, db, isHidden, newestFirst, storedIn, WRITE_OFF, supplierLink, websiteLink, type Variant } from "@/lib/db";
 import { costInEgp, saveVariant, setSetting, variantLabel } from "@/lib/stock";
 import { shopify } from "@/lib/sync";
 void saveVariant;
@@ -86,8 +86,8 @@ function Inventory() {
       if (filter === "low" && !vs.some((v) => v.quantity <= v.low_stock_at)) return false;
       if (filter === "nosku" && !vs.some((v) => !v.sku)) return false;
       if (filter === "nocost" && !vs.some((v) => v.cost == null)) return false;
-      if (filter === "draft" && p.status !== "DRAFT") return false;
-      if (filter === "live" && (p.status ?? "ACTIVE") !== "ACTIVE") return false;
+      if (filter === "draft" && !isHidden(p)) return false;
+      if (filter === "live" && !websiteLink(p)) return false;
       if (!term) return true;
       return (
         p.title.toLowerCase().includes(term) ||
@@ -261,7 +261,7 @@ function Inventory() {
                     <p className="truncate text-[13px] text-taupe">{[p.product_type, storedIn(p)].filter(Boolean).join(" · ")}</p>
                   </div>
                 </Link>
-                {p.status === "DRAFT" && <span className="chip min-h-10 bg-sand px-3 text-[13px] text-taupe ring-0">Draft</span>}
+                {isHidden(p) && <span className="chip min-h-10 bg-sand px-3 text-[13px] text-taupe ring-0">{p.status === "DRAFT" ? "Draft" : "Hidden"}</span>}
                 {websiteLink(p) && (
                   <a href={websiteLink(p)!} target="_blank" rel="noreferrer noopener" className="chip min-h-10 px-3 text-[13px]" aria-label={`${p.title} on the website`}>
                     Site

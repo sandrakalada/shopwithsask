@@ -22,6 +22,8 @@ export type Product = {
   images?: string[] | null;
   /** Shopify status: ACTIVE, DRAFT or ARCHIVED */
   status?: string | null;
+  /** on the website (Online Store channel); false = ACTIVE in Shopify but hidden */
+  online?: boolean | null;
   /** pieces bought on Shein so far: {"all": n} or per colour {"White": n, ...} */
   purchased?: Record<string, number> | null;
 };
@@ -37,9 +39,12 @@ export const PLASTIC_BAGS = 20;
 /** "Bag 3 · Plastic bag 7" */
 export const storedIn = (p: Pick<Product, "location" | "plastic_bag">) => [p.location, p.location && p.plastic_bag ? `Plastic bag ${p.plastic_bag}` : null].filter(Boolean).join(" · ");
 
-/** The product on the store website. */
-/** Link to the product on the website; drafts have no page yet. */
-export const websiteLink = (p: Pick<Product, "handle" | "status">) => (p.handle && (p.status ?? "ACTIVE") === "ACTIVE" ? `https://shopwithsask.com/products/${encodeURIComponent(p.handle)}` : null);
+/** Not seen by customers: a Shopify draft, or ACTIVE but not on the website channel. Listed under Drafts. */
+export const isHidden = (p: Pick<Product, "status" | "online">) => p.status === "DRAFT" || (p.status === "ACTIVE" && p.online === false);
+
+/** Link to the product on the website; drafts and hidden products have no page yet. */
+export const websiteLink = (p: Pick<Product, "handle" | "status" | "online">) =>
+  p.handle && (p.status ?? "ACTIVE") === "ACTIVE" && p.online !== false ? `https://shopwithsask.com/products/${encodeURIComponent(p.handle)}` : null;
 
 /** Link to the product on Shein: the saved link, or a Shein search for its SKU. */
 export function supplierLink(p: Pick<Product, "supplier_sku" | "supplier_url">) {
