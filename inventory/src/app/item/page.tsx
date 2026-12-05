@@ -17,7 +17,7 @@ import { colourOf } from "@/lib/lines";
 import { AdjustSheet, Header, Labeled, Stepper, Thumb, timeAgo, Toast } from "@/components/ui";
 import { PrintIcon } from "@/components/Icons";
 
-const TYPES = ["Dresses", "Tops", "Bottoms", "Vests", "Jackets", "Matching Set", "Beach Set", "Accessories", "Bags"];
+const TYPES = ["Dresses", "Tops", "Bottoms", "Vests", "Jackets", "Matching Set", "Beach Set", "Accessories", "Bags", "Shoes"];
 
 const SELECT = "min-h-11 rounded-xl bg-surface px-3 text-[16px] font-semibold ring-1 ring-line ring-inset";
 
