@@ -98,20 +98,10 @@ async function unpushedByVariant(variantIds: string[]) {
 
 /** Make the app quantity match Shopify's, keeping app changes that are still on their way. */
 async function matchShopify(v: { id: string; quantity: number }, shopifyQty: number, pending: number, note: string) {
-  const diff = shopifyQty - (v.quantity - pending);
-  if (!diff) return 0;
-  const { error } = await admin.from("stock_movements").insert({
-    id: crypto.randomUUID(),
-    variant_id: v.id,
-    delta: diff,
-    reason: "shopify",
-    note,
-    source: "shopify",
-    user_email: "Shopify",
-    shopify_pushed_at: new Date().toISOString(),
-  });
+  if (shopifyQty - (v.quantity - pending) === 0) return 0; // quick check on what was read; the database decides under a row lock
+  const { data, error } = await admin.rpc("match_shopify_stock", { items: [{ id: v.id, qty: shopifyQty }], note });
   if (error) throw error;
-  return diff;
+  return Number(data) || 0;
 }
 
 const SHOPIFY_REASON: Record<string, string> = {
@@ -380,26 +370,17 @@ async function pull() {
     if (error) throw error;
   }
 
-  // one batch of stock movements so app quantities equal Shopify (keeping unsent app changes)
+  // app quantities = Shopify's. The difference is worked out again in the database with each row locked, so a
+  // webhook and a pull running at the same moment cannot both add it (that once gave a new product 2 pieces instead of 1)
   const pending = await unpushedByVariant(appState.map((a) => a.id));
-  const now = new Date().toISOString();
-  const moves = appState
-    .filter((a) => a.tracked)
-    .map((a) => ({ a, diff: a.qty - (a.quantity - (pending.get(a.id) ?? 0)) }))
-    .filter((x) => x.diff !== 0)
-    .map(({ a, diff }) => ({
-      id: crypto.randomUUID(),
-      variant_id: a.id,
-      delta: diff,
-      reason: "shopify",
-      note: "Matched to Shopify",
-      source: "shopify",
-      user_email: "Shopify",
-      shopify_pushed_at: now,
-    }));
-  for (let i = 0; i < moves.length; i += 500) {
-    const { error } = await admin.from("stock_movements").insert(moves.slice(i, i + 500));
+  const items = appState
+    .filter((a) => a.tracked && a.qty - (a.quantity - (pending.get(a.id) ?? 0)) !== 0)
+    .map((a) => ({ id: a.id, qty: a.qty }));
+  let stockChanged = 0;
+  for (let i = 0; i < items.length; i += 500) {
+    const { data, error } = await admin.rpc("match_shopify_stock", { items: items.slice(i, i + 500), note: "Matched to Shopify" });
     if (error) throw error;
+    stockChanged += Number(data) || 0;
   }
 
   // sizes deleted in Shopify
@@ -409,7 +390,7 @@ async function pull() {
 
   // (no blanket "synced at" stamp here: touching every row made all phones re-download the catalogue)
   await setSetting("last_pull", new Date().toISOString());
-  return { shopifyVariants: shopify.length, newProducts, newVariants, stockChanged: moves.length, hidden: gone.length, skusAssigned: skuResult };
+  return { shopifyVariants: shopify.length, newProducts, newVariants, stockChanged, hidden: gone.length, skusAssigned: skuResult };
 }
 
 // ---------- automatic SKUs for new products ----------
