@@ -836,3 +836,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Orders: #1478 Navy Pinstripe set 1,935 (IG catalog); #1479 Cat Reading Earrings 265 (Manial, no utm). Both now sold out.
 - Product set 171 (sold-out items dropping out). Limit used about 1,099 of 5,000.
 - Google videos: Abstract Print Shirt 1 left, Polka Dot Denim Jacket 1 left, still in stock.
+
+## 2026-12-06 12:35 UTC check
+- Today so far: FB catalog 144 (534 impr), IG catalog 117 (2 ATC, 1 purchase), retargeting 59. All ACTIVE, no issues.
+- No new orders since 09:30. #1479 earrings now shows utm google organic.
+- Product set 171. Sold-out items show out of stock in catalog. Updated today: Black Velvet jacket image 1536x1920 synced; Floral tote synced. Limit used about 1,243 of 5,000.
