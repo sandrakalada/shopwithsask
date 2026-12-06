@@ -23,7 +23,7 @@ async function bosta(path: string, init: RequestInit = {}) {
   return { status: res.status, body };
 }
 const msg = (r: { status: number; body: any }) => (typeof r.body === "object" ? r.body?.message || JSON.stringify(r.body).slice(0, 300) : String(r.body).slice(0, 300)) || `Bosta answered ${r.status}`;
-const summary = (d: any) => ({ state: d?.state?.value ?? null, cod: d?.cod ?? null, itemsCount: d?.specs?.packageDetails?.itemsCount ?? null, description: d?.specs?.packageDetails?.description ?? null });
+const summary = (d: any) => ({ state: d?.state?.value ?? null, city: d?.dropOffAddress?.city?.name ?? null, area: d?.dropOffAddress?.district?.name ?? d?.dropOffAddress?.zone?.name ?? null, firstLine: d?.dropOffAddress?.firstLine ?? null, cod: d?.cod ?? null, itemsCount: d?.specs?.packageDetails?.itemsCount ?? null, description: d?.specs?.packageDetails?.description ?? null });
 
 async function label(shipmentId: string, deliveryId: string, tracking: string) {
   for (const t of [`/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A6`, `/deliveries/mass-awb?trackingNumbers=${tracking}&requestedAwbType=A6`]) {
@@ -55,8 +55,12 @@ Deno.serve(async (req) => {
     if (b.action === "get") return json(summary(d));
     if (b.action === "label" && b.shipmentId) return json({ label: await label(String(b.shipmentId), d._id, tracking), now: summary(d) });
     if (b.action !== "update") return json({ error: "unknown action" }, 400);
-    const specs = { ...(d.specs ?? {}), packageDetails: { ...(d.specs?.packageDetails ?? {}), itemsCount: Math.max(1, Number(b.itemsCount) || 1), description: String(b.description ?? "").slice(0, 200) } };
-    const body = JSON.stringify({ cod: Math.max(0, Math.round(Number(b.cod) || 0)), specs });
+    // only the fields sent are changed
+    const patch: Record<string, unknown> = {};
+    if (b.cod != null) patch.cod = Math.max(0, Math.round(Number(b.cod) || 0));
+    if (b.itemsCount != null || b.description != null) patch.specs = { ...(d.specs ?? {}), packageDetails: { ...(d.specs?.packageDetails ?? {}), ...(b.itemsCount != null ? { itemsCount: Math.max(1, Number(b.itemsCount) || 1) } : {}), ...(b.description != null ? { description: String(b.description).slice(0, 200) } : {}) } };
+    if (b.districtId) patch.dropOffAddress = { city: String(b.cityName ?? d.dropOffAddress?.city?.name ?? ""), districtId: String(b.districtId), firstLine: String(b.firstLine ?? d.dropOffAddress?.firstLine ?? "").slice(0, 250) };
+    const body = JSON.stringify(patch);
     const tries: string[] = [];
     let ok = false;
     for (const p of [`/deliveries/business/${d._id}`]) {
