@@ -820,3 +820,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### 2026-12-05 21:35 UTC check
 - Today: FB catalog 578 (14 ATC, 4 pur), IG catalog 207 (9 ATC, 2 pur), Retargeting 100. All ACTIVE. Product set 173. Limit used 868 of 5,000. No new orders since #1477; today 7 orders 10,855 (ads 6, 7,595).
+
+### 2026-12-06 00:35 UTC check
+- Day (Dec 5 acct): FB catalog 611, IG catalog 216, Retargeting 108 (total 935). All ACTIVE. Product set 173. Limit used 924 of 5,000. No new orders since #1477. Dec 5 (Cairo) 7 orders 10,855; ads 6 orders 7,595.
