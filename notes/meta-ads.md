@@ -806,4 +806,34 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-05 09:35 UTC check
 - Today: FB catalog 133 (4 ATC, 1 pur), IG catalog 43 (1 ATC), Retargeting 18. All ACTIVE. Product set 177. Limit used 184 of 5,000.
 - Orders: #1471 Boho Maxi Skirt 1,055 Cairo (IG catalog), #1472 Purple Polka Dot Sheer Maxi Skirt 915, 6th of October (FB catalog). Today 2 orders 1,970, both ads.
-2026-12-05 daily report: Dec 4 Meta 1,062 EGP (FB catalog 648 / 5 pur; IG Stories+Reels 280 / 3 pur; Retarget 134 / 2 ATC / 0). Meta counted 8 (11,789) vs Shopify 6 Meta-paid (7,399); store 7 orders 10,049. Last 7 days Meta 6,659 EGP, Shopify Meta-paid 23 kept (30,424, ROAS 4.57) + 2 cancelled; prior 7 days 14. Spending limit reset by owner (231 of 5,000 used). Nothing paused.
+
+### 2026-12-05 12:35 UTC check
+- Today: FB catalog 244 (5 ATC, 1 pur), IG catalog 91 (3 ATC, 1 pur), Retargeting 37. All ACTIVE. Product set 177. Limit used 360 of 5,000. No new orders since #1472 (today 2 orders 1,970, both ads).
+
+### 2026-12-05 15:35 UTC check
+- Today: FB catalog 344 (10 ATC, 3 pur), IG catalog 122 (3 ATC, 1 pur), Retargeting 58. All ACTIVE. Product set 172. Limit used 509 of 5,000.
+- New: #1473 OTTO Crossbody Bag 985, 6th of October (FB catalog); #1474 Black Velvet Floral Cropped Jacket 2,050 New Cairo (FB catalog); #1475 3 items 3,260 (Google organic). Today 5 orders 8,265; ads 4 orders 5,005.
+
+### 2026-12-05 18:35 UTC check
+- Today: FB catalog 461 (14 ATC, 4 pur), IG catalog 151 (6 ATC, 2 pur), Retargeting 79. All ACTIVE. Product set 173. Limit used 681 of 5,000.
+- New: #1476 Embroidered Denim Puff Sleeve Jacket 1,705 Sheikh Zayed (FB catalog), #1477 Black Polka Dot Lace Panel Maxi Skirt 885 Cairo (IG catalog). Today 7 orders 10,855; ads 6 orders 7,595.
+
+### 2026-12-05 21:35 UTC check
+- Today: FB catalog 578 (14 ATC, 4 pur), IG catalog 207 (9 ATC, 2 pur), Retargeting 100. All ACTIVE. Product set 173. Limit used 868 of 5,000. No new orders since #1477; today 7 orders 10,855 (ads 6, 7,595).
+
+### 2026-12-06 00:35 UTC check
+- Day (Dec 5 acct): FB catalog 611, IG catalog 216, Retargeting 108 (total 935). All ACTIVE. Product set 173. Limit used 924 of 5,000. No new orders since #1477. Dec 5 (Cairo) 7 orders 10,855; ads 6 orders 7,595.
+
+### 2026-12-06 03:35 UTC check
+- New day just started (spend 16). No orders overnight. All ACTIVE. Product set 173. Limit used 941 of 5,000.
+
+### 2026-12-06 06:35 UTC check
+- Today: FB catalog 24, IG catalog 24 (1 ATC, 1 pur), Retargeting 22. All ACTIVE. Product set 172. Limit used 993 of 5,000.
+- Order #1478 Navy Pinstripe Shirt & Bubble Skirt Set 1,935 (IG catalog). Set now sold out; dropped from Meta catalog. Note: Google PMax still has the navy set video asset (Google is read-only; told owner).
+
+## 2026-12-06 09:35 UTC check
+- Today so far: FB catalog 76, IG catalog 59 (1 ATC, 1 purchase), retargeting 38. All ads ACTIVE, no errors.
+- Orders: #1478 Navy Pinstripe set 1,935 (IG catalog); #1479 Cat Reading Earrings 265 (Manial, no utm). Both now sold out.
+- Product set 171 (sold-out items dropping out). Limit used about 1,099 of 5,000.
+- Google videos: Abstract Print Shirt 1 left, Polka Dot Denim Jacket 1 left, still in stock.
+2026-12-06 daily report: Dec 5 Meta 938 EGP (FB catalog 613 / 4 pur; IG Stories+Reels 216 / 2 pur; Retarget 108 / 0 ATC / 0). Meta counted 6, Shopify 8 Meta-paid (10,670); store 9 orders 13,930. Last 7 days Meta 6,510 EGP, Shopify Meta-paid 29 kept (39,354, ROAS 6.05) + 4 cancelled (12%); prior 7 days 12. Spending limit 1,163 of 5,000 used (~4 days). Nothing paused.
