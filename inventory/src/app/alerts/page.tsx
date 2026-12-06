@@ -35,11 +35,11 @@ const CATS: { id: Cat; label: string }[] = [
   { id: "problems", label: "Problems" },
 ];
 const catOf = (k: string): Cat =>
-  /^Bosta problem$/.test(k) || k.startsWith("Cancelled") || /^Bosta: .*(undeliver|return|cancel|lost|damage|refus|unsuccess|fail|attempt)/i.test(k) ? "problems"
+  /^Bosta problem$/.test(k) || k.startsWith("Cancelled") || /^Bosta: .*(undeliver|return|cancel|lost|damage|refus|unsuccess|fail|attempt|exception)/i.test(k) ? "problems"
   : /^Bosta/.test(k) ? "shipping" : k.startsWith("Payment") ? "payments" : k.endsWith(" request") ? "returns" : "whatsapp";
 
 const tone = (kind: string) =>
-  /^Bosta problem$/.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: .*(undeliver|return|cancel|lost|damage|pending|refus|unsuccess|fail|attempt)/i.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: Delivered/i.test(kind) ? "bg-emerald-100 text-emerald-800" : /^Bosta/.test(kind) ? "bg-sky-50 text-sky-800" : kind.startsWith("Payment") ? "bg-amber-50 text-amber-800" :
+  /^Bosta problem$/.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: .*(undeliver|return|cancel|lost|damage|pending|refus|unsuccess|fail|attempt|exception)/i.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: Delivered/i.test(kind) ? "bg-emerald-100 text-emerald-800" : /^Bosta/.test(kind) ? "bg-sky-50 text-sky-800" : kind.startsWith("Payment") ? "bg-amber-50 text-amber-800" :
   kind.startsWith("Cancelled") ? "bg-red-50 text-red-700" : kind.endsWith(" request") ? "bg-amber-50 text-amber-800" : kind.startsWith("Change") ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-700";
 
 export default function AlertsPage() {
@@ -172,7 +172,7 @@ export default function AlertsPage() {
                       >
                         <div className="flex items-center gap-2">
                           {!a.seen && <span className="h-2 w-2 shrink-0 rounded-full bg-danger" aria-label="New" />}
-                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tone(a.kind)}`}>{a.kind}</span>
+                          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tone(a.kind)}`}>{a.kind.replace(/^Bosta: Exception$/i, "Bosta: Rescheduled")}</span>
                           {a.hidden && <span className="text-xs text-taupe">Closed</span>}
                           <span className="ml-auto shrink-0 text-xs text-taupe">{timeAgo(a.created_at)}</span>
                           {!a.hidden && (

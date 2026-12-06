@@ -1,5 +1,6 @@
 "use client";
 
+import { courierLabel } from "@/lib/courierStatus";
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -127,7 +128,7 @@ export default function SettlementPage() {
                       <div className="min-w-0 flex-1">
                         <p className="flex items-center gap-1.5 text-sm font-semibold">{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
                         <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-taupe">
-                          <span className={`rounded-full px-2 py-0.5 font-semibold ${STATUS_TONE[r.status]}`}>{r.nok_status ?? "Status not read yet"}</span>
+                          <span className={`rounded-full px-2 py-0.5 font-semibold ${STATUS_TONE[r.status]}`}>{courierLabel(r.nok_status) ?? "Status not read yet"}</span>
                           <span>{r.zoneLabel} · COD {egp(r.cod)} · fee {egp(r.fee)}</span>
                         </p>
                         {r.nok_checked_at && <p className="text-[11px] text-faint">checked {new Date(r.nok_checked_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>}
@@ -187,7 +188,7 @@ export default function SettlementPage() {
                         <p className="flex items-center gap-1.5 text-sm font-semibold">{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
                         {settlementProblem(r) && <p className="text-xs font-semibold text-danger">{settlementProblem(r)}</p>}
                         <p className="text-xs text-taupe">
-                          {[r.nok_status ?? "Not checked yet", r.zoneLabel, r.stage === "returned" ? `return fee ${egp(r.fee)}` : `COD ${egp(r.cod)} · fee ${egp(r.fee)}`, r.overdue ? "overdue" : ""].filter(Boolean).join(" · ")}
+                          {[courierLabel(r.nok_status) ?? "Not checked yet", r.zoneLabel, r.stage === "returned" ? `return fee ${egp(r.fee)}` : `COD ${egp(r.cod)} · fee ${egp(r.fee)}`, r.overdue ? "overdue" : ""].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       <span className={`shrink-0 text-sm font-semibold ${r.net < 0 ? "text-danger" : "text-success"}`}>{money(r.net)}</span>

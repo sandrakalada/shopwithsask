@@ -6,3 +6,6 @@ export const isReturned = (s?: string | null) => !!s && /undeliver|return|refus|
 export const isDelivered = (s?: string | null) =>
   !!s && !isFailedAttempt(s) && !/undeliver|out for|ready for/i.test(s) && (/\bdelivered\b/i.test(s) || /settled|cashier|operation/i.test(s));
 export const isOutForDelivery = (s?: string | null) => !!s && /out for/i.test(s);
+/** Bosta calls a failed delivery run "Exception"; show what it means. */
+export const courierLabel = (s?: string | null) =>
+  !s ? s ?? null : /^exception$/i.test(s.trim()) ? "Rescheduled (courier could not deliver)" : s;

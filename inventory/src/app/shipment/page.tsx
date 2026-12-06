@@ -1,5 +1,6 @@
 "use client";
 
+import { courierLabel } from "@/lib/courierStatus";
 import { Attempts, CustomerScoreCard } from "@/components/CustomerScore";
 import { ask } from "@/components/Dialog";
 import { useSaved } from "@/lib/useSaved";
@@ -280,7 +281,7 @@ function ShipmentView({ id }: { id: string }) {
                               {i < shown.length - 1 && <span className={`absolute left-[7px] top-4 h-full w-0.5 ${shown[i + 1].done ? "bg-ink" : "bg-taupe/30"}`} aria-hidden />}
                               <span className={`relative mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 ${st.done ? "border-ink bg-ink" : "border-taupe/40 bg-white"} ${current ? "ring-4 ring-ink/15" : ""}`} aria-hidden />
                               <div className="min-w-0">
-                                <p className={st.done ? "font-semibold" : "text-taupe"}>{st.label}</p>
+                                <p className={st.done ? "font-semibold" : "text-taupe"}>{courierLabel(st.label)}</p>
                                 {(st.time || st.place) && <p className="text-xs text-taupe">{[st.time && when(st.time), st.place].filter(Boolean).join(" · ")}</p>}
                               </div>
                             </li>
@@ -288,7 +289,7 @@ function ShipmentView({ id }: { id: string }) {
                         })}
                       </ol>
                     ) : (
-                      <p className="mt-1 font-semibold">{s.nok_status ?? "Status not checked yet"}</p>
+                      <p className="mt-1 font-semibold">{courierLabel(s.nok_status) ?? "Status not checked yet"}</p>
                     )}
                   </div>
                 )}
