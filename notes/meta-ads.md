@@ -830,3 +830,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### 2026-12-06 06:35 UTC check
 - Today: FB catalog 24, IG catalog 24 (1 ATC, 1 pur), Retargeting 22. All ACTIVE. Product set 172. Limit used 993 of 5,000.
 - Order #1478 Navy Pinstripe Shirt & Bubble Skirt Set 1,935 (IG catalog). Set now sold out; dropped from Meta catalog. Note: Google PMax still has the navy set video asset (Google is read-only; told owner).
+
+## 2026-12-06 09:35 UTC check
+- Today so far: FB catalog 76, IG catalog 59 (1 ATC, 1 purchase), retargeting 38. All ads ACTIVE, no errors.
+- Orders: #1478 Navy Pinstripe set 1,935 (IG catalog); #1479 Cat Reading Earrings 265 (Manial, no utm). Both now sold out.
+- Product set 171 (sold-out items dropping out). Limit used about 1,099 of 5,000.
+- Google videos: Abstract Print Shirt 1 left, Polka Dot Denim Jacket 1 left, still in stock.
