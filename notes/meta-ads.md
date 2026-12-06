@@ -841,3 +841,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Today so far: FB catalog 144 (534 impr), IG catalog 117 (2 ATC, 1 purchase), retargeting 59. All ACTIVE, no issues.
 - No new orders since 09:30. #1479 earrings now shows utm google organic.
 - Product set 171. Sold-out items show out of stock in catalog. Updated today: Black Velvet jacket image 1536x1920 synced; Floral tote synced. Limit used about 1,243 of 5,000.
+
+## 2026-12-06 15:35 UTC check
+- Today so far: FB catalog 229 (835 impr), IG catalog 154 (2 ATC, 1 purchase), retargeting 75. All ACTIVE, no issues.
+- No new orders since 09:30 (still #1478 IG catalog, #1479 Google organic). No product updates since last check.
+- Product set 171. Limit used about 1,383 of 5,000.
