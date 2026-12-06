@@ -11,11 +11,14 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { SearchIcon } from "@/components/Icons";
 import { useIncremental } from "@/components/useIncremental";
+import { ScorePill } from "@/components/CustomerScore";
+import { phoneKey, useScoresByPhone } from "@/lib/customerScore";
 
 type Sort = "recent" | "spent" | "orders";
 
 export default function Customers() {
   const router = useRouter();
+  const scores = useScoresByPhone();
   const [q, setQ] = useSaved<string>("customers-q", "", null, "session");
   const [sort, setSort] = useSaved<Sort>("customers-sort", "recent");
   const customers = useLiveQuery(() => db.customers.toArray(), [], []);
@@ -64,6 +67,7 @@ export default function Customers() {
                 <th className="px-3 py-3 font-medium">Phone</th>
                 <th className="px-3 py-3 font-medium">Email</th>
                 <th className="px-3 py-3 font-medium">City</th>
+                <th className="px-3 py-3 font-medium">Delivery</th>
                 <th className="px-3 py-3 text-right font-medium">Orders</th>
                 <th className="px-5 py-3 text-right font-medium">Spent</th>
               </tr>
@@ -77,6 +81,7 @@ export default function Customers() {
                   <td className="px-3 py-3 whitespace-nowrap text-taupe" dir="ltr">{c.phone ?? ""}</td>
                   <td className="max-w-[220px] truncate px-3 py-3 text-taupe">{c.email ?? ""}</td>
                   <td className="px-3 py-3 text-taupe">{c.city ?? ""}</td>
+                  <td className="px-3 py-3"><ScorePill sc={scores?.get(phoneKey(c.phone))} /></td>
                   <td className="px-3 py-3 text-right">{c.orders_count}</td>
                   <td className="px-5 py-3 text-right font-semibold whitespace-nowrap">{egp(c.amount_spent)}</td>
                 </tr>
@@ -93,7 +98,7 @@ export default function Customers() {
                   {(c.name ?? "?").trim().charAt(0).toUpperCase()}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{c.name ?? c.email ?? "Customer"}</p>
+                  <p className="flex items-center gap-1.5 truncate text-sm font-medium"><span className="truncate">{c.name ?? c.email ?? "Customer"}</span><ScorePill sc={scores?.get(phoneKey(c.phone))} /></p>
                   <p className="truncate text-xs text-taupe" dir="auto">
                     {[c.phone, c.city].filter(Boolean).join(" · ") || c.email}
                   </p>

@@ -12,6 +12,7 @@ import { Header } from "@/components/ui";
 import { STATUS_TONE, statusText } from "@/lib/shipments";
 import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
+import { Attempts } from "@/components/CustomerScore";
 
 type Filter = "active" | ShipmentStatus | "all";
 const FILTERS: [Filter, string][] = [["active", "Open"], ["ready", "Created"], ["picked_up", "In transit"], ["delivered", "Delivered"], ["returned", "Returned"], ["all", "All"]];
@@ -66,6 +67,7 @@ export default function ShipmentsPage() {
                 <th className="px-4 py-3 font-medium">Customer</th>
                 <th className="px-4 py-3 font-medium">City</th>
                 <th className="px-4 py-3 font-medium">Status</th>
+                <th className="px-4 py-3 font-medium">Attempts</th>
                 <th className="px-4 py-3 text-right font-medium">Collect</th>
               </tr>
             </thead>
@@ -77,6 +79,7 @@ export default function ShipmentsPage() {
                   <td className="px-4 py-3">{s.recipient.name}</td>
                   <td className="px-4 py-3">{s.recipient.city}</td>
                   <td className="px-4 py-3"><span className="inline-flex items-center gap-1.5"><span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${STATUS_TONE[s.status]}`}>{statusText(s)}</span>{shipmentProblem(s) && <span className={FLAG} title={shipmentProblem(s)!}>!</span>}</span></td>
+                  <td className="px-4 py-3"><Attempts s={s} /></td>
                   <td className="px-4 py-3 text-right">{s.cod_amount > 0 ? egp(s.cod_amount) : "-"}</td>
                 </tr>
               ))}
@@ -92,7 +95,7 @@ export default function ShipmentsPage() {
               <Link href={`/shipment?id=${s.id}`} className="row">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-semibold">{s.recipient.name ?? "Customer"}{s.order_name ? ` · ${s.order_name}` : ""}</p>
-                  <p className="truncate text-xs text-taupe"><span dir="ltr">{s.tracking}</span>{s.recipient.city ? ` · ${s.recipient.city}` : ""}</p>
+                  <p className="truncate text-xs text-taupe"><span dir="ltr">{s.tracking}</span>{s.recipient.city ? ` · ${s.recipient.city}` : ""}{/bosta/i.test(s.courier) ? <> · Attempts <Attempts s={s} /></> : null}</p>
                   {shipmentProblem(s) && <p className="truncate text-xs font-semibold text-danger">{shipmentProblem(s)}</p>}
                 </div>
                 <div className="text-right">

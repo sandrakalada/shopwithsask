@@ -1,5 +1,6 @@
 "use client";
 
+import { CustomerScoreCard } from "@/components/CustomerScore";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -176,6 +177,7 @@ function OrderView() {
           {order.email && <p className="text-sm text-taupe">{order.email}</p>}
           <p className="mt-2 text-sm">{addressLines(order.shipping_address)}</p>
           {order.shipping_title && <p className="text-xs text-taupe">{order.shipping_title}</p>}
+          <CustomerScoreCard phones={[phone, customer?.phone]} compact />
           {phone && (
             <div className="mt-3 grid grid-cols-2 gap-2">
               <a className="btn-light" href={waLink(phone, msg)} target="_blank" rel="noreferrer">

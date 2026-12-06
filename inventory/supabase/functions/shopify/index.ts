@@ -736,6 +736,15 @@ function bostaSteps(d: any): BostaStep[] {
   for (const t of ahead) steps.push({ label: BOSTA_NEXT[t.value] ?? String(t.value).replace(/_/g, " "), time: null, place: null, done: false });
   return steps;
 }
+/** Delivery attempts so far: Bosta's own counter when it sends one, else the courier runs in the log (a hub "Picked up" by a courier or "Out for delivery"). */
+function bostaAttempts(d: any, steps: BostaStep[]): number {
+  for (const k of ["attemptsCount", "numberOfAttempts", "attempts", "noOfAttempts"]) {
+    const v = d?.[k];
+    if (typeof v === "number" && v >= 0) return v;
+    if (Array.isArray(v)) return v.length;
+  }
+  return steps.filter((st) => st.done && (/^out for delivery$/i.test(st.label) || /^picked up$/i.test(st.label))).length;
+}
 /** Owner opened a Bosta shipment: read it now, save its status and steps. */
 async function bostaTrack(shipmentId: string) {
   const { data: r, error } = await admin.from("shipments").select("id, tracking, status").eq("id", shipmentId).maybeSingle();
@@ -747,15 +756,15 @@ async function bostaTrack(shipmentId: string) {
   const st = d?.state?.value ?? null;
   const now = new Date().toISOString();
   const steps = bostaSteps(d);
-  const patch: Record<string, unknown> = { nok_steps: steps, nok_checked_at: now, updated_at: now };
+  const patch: Record<string, unknown> = { nok_steps: steps, nok_checked_at: now, updated_at: now, attempts: bostaAttempts(d, steps) };
   if (st) Object.assign(patch, { nok_status: st, status: appStatus(st, r.status) });
   await admin.from("shipments").update(patch).eq("id", r.id);
-  return { status: st, steps, checked_at: now };
+  return { status: st, steps, checked_at: now, attempts: patch.attempts, attemptFields: Object.fromEntries(Object.entries(d ?? {}).filter(([k]) => /attempt/i.test(k))) };
 }
 /** Hourly: reads each open Bosta shipment's status; a change updates the shipment and pops an alert. */
 async function bostaStatus() {
   const since = new Date(Date.now() - 60 * 86400_000).toISOString();
-  const { data: rows, error } = await admin.from("shipments").select("id, order_id, order_name, tracking, status, cod_amount, recipient, nok_status").ilike("courier", "bosta%").gte("created_at", since).not("status", "eq", "cancelled");
+  const { data: rows, error } = await admin.from("shipments").select("id, order_id, order_name, tracking, status, cod_amount, recipient, nok_status, attempts").ilike("courier", "bosta%").gte("created_at", since).not("status", "eq", "cancelled");
   if (error) throw error;
   let checked = 0, changed = 0;
   for (const r of rows ?? []) {
@@ -766,7 +775,10 @@ async function bostaStatus() {
       const st = res.body?.data?.state?.value ?? res.body?.data?.state;
       if (res.status !== 200 || !st) { await courierIssue("Bosta", `Status check for ${r.tracking} failed: ${bostaMsg(res)}`, r); continue; }
       const now = new Date().toISOString();
-      const patch: Record<string, unknown> = { nok_checked_at: now, nok_steps: bostaSteps(res.body?.data) };
+      const steps = bostaSteps(res.body?.data);
+      const attempts = bostaAttempts(res.body?.data, steps);
+      const patch: Record<string, unknown> = { nok_checked_at: now, nok_steps: steps, attempts };
+      if (attempts !== (r.attempts ?? 0)) patch.updated_at = now;
       if (st !== r.nok_status) {
         Object.assign(patch, { nok_status: st, status: appStatus(st, r.status), updated_at: now });
         changed++;

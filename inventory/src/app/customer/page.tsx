@@ -9,6 +9,7 @@ import { addressLines, egp, waLink } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { PhoneIcon, ReceiptIcon, WhatsAppIcon } from "@/components/Icons";
 import { fmtDate, orderPhone, StatusPills } from "@/components/orderUi";
+import { CustomerScoreCard } from "@/components/CustomerScore";
 
 function CustomerView() {
   const id = useSearchParams().get("id") ?? "";
@@ -51,6 +52,8 @@ function CustomerView() {
           </Link>
           {c.note && <p className="mt-3 text-sm text-taupe">Note: {c.note}</p>}
         </section>
+
+        <CustomerScoreCard phones={[c.phone, ...orders.map(orderPhone)]} />
 
         <section>
           <h2 className="mb-2 font-semibold">Orders</h2>

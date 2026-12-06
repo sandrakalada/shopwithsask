@@ -191,6 +191,8 @@ export type Shipment = {
   nok_checked_at?: string | null;
   /** every courier step so far, then the ones still to come (Bosta) */
   nok_steps?: CourierStep[] | null;
+  /** delivery attempts so far (Bosta allows 3) */
+  attempts?: number | null;
   /** problem the owner already saw (cleared from the red flags until the status changes) */
   problem_ack?: string | null;
   created_by?: string | null;

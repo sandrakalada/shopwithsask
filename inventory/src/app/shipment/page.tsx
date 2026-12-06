@@ -1,5 +1,6 @@
 "use client";
 
+import { Attempts, CustomerScoreCard } from "@/components/CustomerScore";
 import { ask } from "@/components/Dialog";
 import { useSaved } from "@/lib/useSaved";
 
@@ -257,10 +258,11 @@ function ShipmentView({ id }: { id: string }) {
                     <p className="font-semibold">{s.cod_amount > 0 ? egp(s.cod_amount) : "Nothing"}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-taupe">Parcels</p>
-                    <p className="font-semibold">{s.pieces}</p>
+                    <p className="text-xs text-taupe">{/bosta/i.test(s.courier) ? "Delivery attempts" : "Parcels"}</p>
+                    <p className="font-semibold">{/bosta/i.test(s.courier) ? <Attempts s={s} /> : s.pieces}</p>
                   </div>
                 </div>
+                <CustomerScoreCard phones={[r.phone]} compact />
                 {(s.nok_status || trackLink || shown.length > 0) && (
                   <div className="mt-3 rounded-xl bg-sand px-3 py-3 text-sm">
                     <div className="flex items-center justify-between gap-3">
