@@ -54,6 +54,19 @@ Deno.serve(async (req) => {
     if (g.status !== 200 || !d?._id) return json({ error: `not found: ${msg(g)}` }, 404);
     if (b.action === "get") return json(summary(d));
     if (b.action === "label" && b.shipmentId) return json({ label: await label(String(b.shipmentId), d._id, tracking), now: summary(d) });
+    if (b.action === "cancel") {
+      // owner asked to cancel this delivery (only before pickup)
+      const tries: string[] = [];
+      let ok = false;
+      for (const [m, p] of [["DELETE", `/deliveries/business/${d._id}/terminate`], ["DELETE", `/deliveries/business/${d._id}`], ["DELETE", `/deliveries/${d._id}`], ["PUT", `/deliveries/business/${d._id}/terminate`]] as const) {
+        const r = await bosta(p, { method: m });
+        tries.push(`${m} ${p}: ${r.status} ${r.status < 300 ? "" : msg(r)}`);
+        if (r.status < 300) { ok = true; break; }
+      }
+      const after = (await bosta(`/deliveries/business/${encodeURIComponent(tracking)}`)).body?.data;
+      if (ok && b.shipmentId) await admin.from("shipments").update({ status: "cancelled", nok_status: after?.state?.value ?? "Cancelled", updated_at: new Date().toISOString() }).eq("id", String(b.shipmentId));
+      return json({ ok, tries, after: summary(after) });
+    }
     if (b.action !== "update") return json({ error: "unknown action" }, 400);
     // only the fields sent are changed
     const patch: Record<string, unknown> = {};
