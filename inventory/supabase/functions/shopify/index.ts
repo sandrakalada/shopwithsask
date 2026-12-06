@@ -745,6 +745,19 @@ function bostaAttempts(d: any, steps: BostaStep[]): number {
   }
   return steps.filter((st) => st.done && (/^out for delivery$/i.test(st.label) || /^picked up$/i.test(st.label))).length;
 }
+/** Owner changed an order before pickup (fewer items / new COD): update the Bosta delivery and the app shipment. */
+async function bostaUpdate(tracking: string, cod: number, itemsCount: number, description: string) {
+  const g = await bosta(`/deliveries/business/${encodeURIComponent(tracking)}`);
+  const d = g.body?.data;
+  if (g.status !== 200 || !d?._id) throw new Error(`Bosta delivery not found: ${bostaMsg(g)}`);
+  const specs = { ...(d.specs ?? {}), packageDetails: { ...(d.specs?.packageDetails ?? {}), itemsCount: Math.max(1, itemsCount), description: description.slice(0, 200) } };
+  const body = { cod: Math.max(0, Math.round(cod)), specs };
+  let r = await bosta(`/deliveries/${encodeURIComponent(d._id)}`, { method: "PUT", body: JSON.stringify(body) });
+  if (r.status >= 300) r = await bosta(`/deliveries/${encodeURIComponent(tracking)}`, { method: "PUT", body: JSON.stringify(body) });
+  if (r.status >= 300) throw new Error(`Bosta did not update it: ${bostaMsg(r)}`);
+  const after = (await bosta(`/deliveries/business/${encodeURIComponent(tracking)}`)).body?.data;
+  return { cod: after?.cod ?? null, itemsCount: after?.specs?.packageDetails?.itemsCount ?? null, description: after?.specs?.packageDetails?.description ?? null };
+}
 /** Owner opened a Bosta shipment: read it now, save its status and steps. */
 async function bostaTrack(shipmentId: string) {
   const { data: r, error } = await admin.from("shipments").select("id, tracking, status").eq("id", shipmentId).maybeSingle();
@@ -1388,6 +1401,7 @@ Deno.serve(async (req) => {
       }
       if (cb.action === "courier-status" || cb.action === "nok-status") return json({ bosta: await bostaStatus().catch((e) => ({ error: String(e.message) })) }); // hourly
       if (cb.action === "bosta-check") return json(await bostaCheck());
+      if (cb.action === "bosta-update" && cb.tracking) return json(await bostaUpdate(String(cb.tracking), Number(cb.cod), Number(cb.itemsCount ?? 1), String(cb.description ?? ""))); // order changed before pickup, on the owner's request
       // scheduled go-live (owner confirmed): Shopify product ids -> ACTIVE
       if (cb.action === "publish-products") {
         const out: Record<string, string> = {};
