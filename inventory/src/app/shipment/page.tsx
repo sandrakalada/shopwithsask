@@ -19,7 +19,7 @@ import BostaPanel from "@/components/BostaPanel";
 import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, settlementProblem, shipmentProblem } from "@/lib/problems";
 import {
-  STATUS_LABEL, STATUS_TONE, statusText, markPaidInShopify, deleteShipment, trackingMessage, trackingUrl, newManualShipment, newShipmentForOrder, saveShipment, sendToShopify, shipmentAsOrder,
+  STATUS_LABEL, STATUS_TONE, statusText, statusTone, markPaidInShopify, deleteShipment, trackingMessage, trackingUrl, newManualShipment, newShipmentForOrder, saveShipment, sendToShopify, shipmentAsOrder,
 } from "@/lib/shipments";
 
 const CITIES = ["Cairo", "Giza", "Alexandria", "Qalyubia", "Sharqia", "Dakahlia", "Gharbia", "Monufia", "Beheira", "Kafr El Sheikh", "Damietta", "Port Said", "Ismailia", "Suez", "Fayoum", "Beni Suef", "Minya", "Asyut", "Sohag", "Qena", "Luxor", "Aswan", "Red Sea", "Matrouh", "North Sinai", "South Sinai", "New Valley"];
@@ -251,7 +251,7 @@ function ShipmentView({ id }: { id: string }) {
                     <p className="text-xs text-taupe">Tracking number</p>
                     <p className="text-xl font-semibold" dir="ltr">{s.tracking}</p>
                   </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold ${STATUS_TONE[s.status]}`}>{statusText(s)}</span>
+                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold ${statusTone(s)}`}>{statusText(s)}</span>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
                   <div>

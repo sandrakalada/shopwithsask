@@ -22,7 +22,11 @@ export const STATUS_TONE: Record<ShipmentStatus, string> = {
 };
 
 /** Status in the courier's own words when we have it (e.g. "In Transit", "Out For Delivery"), else ours. */
-export const statusText = (s: Pick<Shipment, "status" | "nok_status">) => s.nok_status || STATUS_LABEL[s.status];
+export const statusText = (s: Pick<Shipment, "status" | "nok_status">) =>
+  (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? "Rescheduled" : s.nok_status) || STATUS_LABEL[s.status];
+/** Pill colour: red when the courier could not deliver. */
+export const statusTone = (s: Pick<Shipment, "status" | "nok_status">) =>
+  s.status === "picked_up" && /exception|reschedul|unsuccess|fail/i.test(s.nok_status ?? "") ? "bg-red-100 text-red-700" : STATUS_TONE[s.status];
 
 /** Courier tracking pages, so the tracking number can be sent to Shopify as a link. */
 export function trackingUrl(courier: string, tracking: string) {

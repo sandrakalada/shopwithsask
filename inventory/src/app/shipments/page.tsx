@@ -9,7 +9,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db, type ShipmentStatus } from "@/lib/db";
 import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
-import { STATUS_TONE, statusText } from "@/lib/shipments";
+import { STATUS_TONE, statusText, statusTone } from "@/lib/shipments";
 import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
 import { Attempts } from "@/components/CustomerScore";
@@ -78,7 +78,7 @@ export default function ShipmentsPage() {
                   <td className="px-4 py-3">{s.order_name ?? "Manual"}</td>
                   <td className="px-4 py-3">{s.recipient.name}</td>
                   <td className="px-4 py-3">{s.recipient.city}</td>
-                  <td className="px-4 py-3"><span className="inline-flex items-center gap-1.5"><span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${STATUS_TONE[s.status]}`}>{statusText(s)}</span>{shipmentProblem(s) && <span className={FLAG} title={shipmentProblem(s)!}>!</span>}</span></td>
+                  <td className="px-4 py-3"><span className="inline-flex items-center gap-1.5"><span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${statusTone(s)}`}>{statusText(s)}</span>{shipmentProblem(s) && <span className={FLAG} title={shipmentProblem(s)!}>!</span>}</span></td>
                   <td className="px-4 py-3"><Attempts s={s} /></td>
                   <td className="px-4 py-3 text-right">{s.cod_amount > 0 ? egp(s.cod_amount) : "-"}</td>
                 </tr>
@@ -99,7 +99,7 @@ export default function ShipmentsPage() {
                   {shipmentProblem(s) && <p className="truncate text-xs font-semibold text-danger">{shipmentProblem(s)}</p>}
                 </div>
                 <div className="text-right">
-                  <span className="inline-flex items-center gap-1.5">{shipmentProblem(s) && <span className={FLAG} title={shipmentProblem(s)!}>!</span>}<span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_TONE[s.status]}`}>{statusText(s)}</span></span>
+                  <span className="inline-flex items-center gap-1.5">{shipmentProblem(s) && <span className={FLAG} title={shipmentProblem(s)!}>!</span>}<span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusTone(s)}`}>{statusText(s)}</span></span>
                   {s.cod_amount > 0 && <p className="mt-1 text-xs font-semibold">{egp(s.cod_amount)}</p>}
                 </div>
               </Link>
