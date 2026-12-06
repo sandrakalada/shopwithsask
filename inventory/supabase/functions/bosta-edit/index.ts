@@ -25,6 +25,25 @@ async function bosta(path: string, init: RequestInit = {}) {
 const msg = (r: { status: number; body: any }) => (typeof r.body === "object" ? r.body?.message || JSON.stringify(r.body).slice(0, 300) : String(r.body).slice(0, 300)) || `Bosta answered ${r.status}`;
 const summary = (d: any) => ({ state: d?.state?.value ?? null, city: d?.dropOffAddress?.city?.name ?? null, area: d?.dropOffAddress?.district?.name ?? d?.dropOffAddress?.zone?.name ?? null, firstLine: d?.dropOffAddress?.firstLine ?? null, cod: d?.cod ?? null, itemsCount: d?.specs?.packageDetails?.itemsCount ?? null, description: d?.specs?.packageDetails?.description ?? null, flexFee: d?.flexShippingInfo?.amountToBeCollected ?? null });
 
+/** Refusal fee (customer opens and refuses) = that region's delivery fee on the website. Unknown city: null (left as Bosta set it). */
+function regionFee(city: string | null | undefined): number | null {
+  const c = String(city ?? "").toLowerCase();
+  if (!c) return null;
+  if (/cairo|giza|helwan|october/.test(c)) return 85;
+  if (/alex/.test(c)) return 120;
+  if (/matrouh|marsa|north coast|sahel|sinai|sharm|dahab|arish/.test(c)) return 165;
+  if (/beheira|behira|dakahl|gharb|monuf|menof|qalyub|kalyub|kalioub|sharq|sharkia|kafr|damiet|port ?said|ismail|suez/.test(c)) return 100;
+  if (/fayo|faiyum|beni|bani|minya|menia|menya|assiut|assuit|asyut|sohag|qena|luxor|aswan|red sea|hurghada|new valley|wadi/.test(c)) return 199;
+  return null;
+}
+async function setRegionFee(d: any) {
+  const fee = regionFee(d?.dropOffAddress?.city?.name);
+  const now = d?.flexShippingInfo?.amountToBeCollected ?? null;
+  if (fee == null || fee === now) return { changed: false, fee, now };
+  const r = await bosta(`/deliveries/business/${d._id}`, { method: "PUT", body: JSON.stringify({ flexShippingInfo: { ...(d.flexShippingInfo ?? {}), amountToBeCollected: fee } }) });
+  return { changed: r.status < 300, fee, now, error: r.status < 300 ? null : msg(r) };
+}
+
 async function label(shipmentId: string, deliveryId: string, tracking: string) {
   for (const t of [`/deliveries/mass-awb?ids=${deliveryId}&requestedAwbType=A6`, `/deliveries/mass-awb?trackingNumbers=${tracking}&requestedAwbType=A6`]) {
     const r = await bosta(t);
@@ -54,6 +73,14 @@ Deno.serve(async (req) => {
     if (g.status !== 200 || !d?._id) return json({ error: `not found: ${msg(g)}` }, 404);
     if (b.action === "get") return json(summary(d));
     if (b.action === "label" && b.shipmentId) return json({ label: await label(String(b.shipmentId), d._id, tracking), now: summary(d) });
+    if (b.action === "flex-auto") {
+      // new shipment: wait for the app to finish saving its label, then set the region's refusal fee
+      await new Promise((res) => setTimeout(res, 15000));
+      const fresh = (await bosta(`/deliveries/business/${encodeURIComponent(tracking)}`)).body?.data ?? d;
+      const f = await setRegionFee(fresh);
+      const lbl = f.changed && b.shipmentId ? await label(String(b.shipmentId), d._id, tracking) : null;
+      return json({ ...f, label: lbl });
+    }
     if (b.action === "cancel") {
       // owner asked to cancel this delivery (only before pickup)
       const tries: string[] = [];
@@ -82,7 +109,9 @@ Deno.serve(async (req) => {
       tries.push(`${p}: ${r.status} ${r.status < 300 ? "" : msg(r)}`);
       if (r.status < 300) { ok = true; break; }
     }
-    const after = (await bosta(`/deliveries/business/${encodeURIComponent(tracking)}`)).body?.data;
+    let after = (await bosta(`/deliveries/business/${encodeURIComponent(tracking)}`)).body?.data;
+    // area changed: the refusal fee follows the new region
+    if (ok && b.districtId && b.flexFee == null && (await setRegionFee(after)).changed) after = (await bosta(`/deliveries/business/${encodeURIComponent(tracking)}`)).body?.data;
     const lbl = ok && b.shipmentId ? await label(String(b.shipmentId), d._id, tracking) : null;
     return json({ ok, tries, after: summary(after), label: lbl });
   } catch (e) {
