@@ -41,14 +41,16 @@ export async function createBostaShipment(base: Shipment, order: Order | null | 
   // product photos: Bosta asks for them because customers may open the parcel
   const match = productMatcher(await db.products.toArray());
   const images = (order?.line_items ?? []).map((l) => l.image || match(l.title).product?.image_url || null).filter((u): u is string => !!u);
-  const c = (await shopify("bosta-create", {
+  // Bosta refuses areas it does not deliver to ("Uncovered drop off"): let her choose the area on the shipment page
+  const call = shopify("bosta-create", {
     shipment: {
       images,
       locationId: o.locationId,
       orderName: base.order_name, name: r.name, phone: r.phone, address, province: r.province ?? "", cod: base.cod_amount,
       description: o.description ?? parcelDescription(order, base.contents), quantity: qty || 1, comment: base.note ?? "", cityId: o.cityId, districtId: o.districtId,
     },
-  })) as unknown as BostaCreated;
+  }).catch((e: Error) => { if (/uncovered/i.test(e.message) && !o.districtId) return { needArea: true }; throw e; });
+  const c = (await call) as unknown as BostaCreated;
   if (c.needArea) return null;
   let row: Shipment = { ...base, courier: BOSTA, tracking: c.tracking };
   if (c.pdf) {
