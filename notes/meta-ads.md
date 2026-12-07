@@ -876,3 +876,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Today so far: FB catalog 100 (3 ATC), IG catalog 31, retargeting 15. No orders yet (11:35 Cairo). All ACTIVE, no issues. Product set 171, no product changes. Limit used about 1,985 of 5,000.
 - 2+ sizes proposal still awaiting owner's yes; nothing changed.
 - Owner (Dec 7): no to 2+ sizes filter; "keep showing winter products". Product set stays as is (in stock, summer excluded).
+
+## 2026-12-07 12:35 UTC check
+- Today: FB catalog 183 (4 ATC), IG catalog 48, retargeting 29. Order #1481 Lace-Up Corset Top 960, Alexandria, direct (no utm). All ACTIVE. Product set 170. Limit used about 2,100 of 5,000.
+- 7-day Shopify attribution (Dec 1-7): FB catalog 18 orders ~20,460 on 3,814; IG catalog 8 orders ~11,874 on 1,619; retargeting 1 order 3,015 on 623. FB catalog has no orders since Dec 5 16:04 (~680 spent). Owner said no to 2+ sizes filter.
