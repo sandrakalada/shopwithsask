@@ -119,6 +119,8 @@ export type Order = {
   customer_id: string | null;
   shipping_address: Address;
   shipping_title: string | null;
+  /** owner's comments on the Shopify order timeline (count in the customer score) */
+  comments?: { message: string; at: string }[] | null;
   locale?: string | null;
   line_items: LineItem[];
 };

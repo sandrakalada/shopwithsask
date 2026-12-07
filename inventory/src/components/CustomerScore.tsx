@@ -43,8 +43,21 @@ export function CustomerScoreCard({ phones, compact = false }: { phones: (string
         <Box k="Returned" v={sc.returned} bad={sc.returned > 0} />
         <Box k="Read, no reply" v={sc.ignored} bad={sc.ignored > 0} />
       </div>
+      {sc.comments.length > 0 && (
+        <div className="mt-3">
+          <p className="text-xs font-semibold uppercase tracking-wide text-taupe">Your comments</p>
+          <ul className="mt-1 space-y-1">
+            {sc.comments.map((c, i) => (
+              <li key={i} className="flex items-start gap-2 text-sm">
+                <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${c.tone === "bad" ? "bg-red-600 text-white" : c.tone === "good" ? "bg-green-600 text-white" : "bg-gray-200 text-gray-700"}`}>{c.tone === "bad" ? "-20" : c.tone === "good" ? "+5" : "0"}</span>
+                <span className="min-w-0"><span dir="auto">{c.message}</span> <span className="text-xs text-taupe">· {c.order} · {new Date(c.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p className="mt-3 text-sm text-taupe">{sc.advice}</p>
-      <p className="mt-1 text-xs text-taupe">From their orders, WhatsApp replies and Bosta shipments (paid and fulfilled orders count as delivered). 100 to start, minus 20 for each missed delivery attempt, 40 for each refused or returned parcel, and 10 for each WhatsApp confirmation she read but did not answer within a day.</p>
+      <p className="mt-1 text-xs text-taupe">From their orders, WhatsApp replies, Bosta shipments and your comments on their orders in Shopify (paid and fulfilled orders count as delivered). 100 to start, minus 20 for each missed delivery attempt, 40 for each refused or returned parcel, 10 for each WhatsApp confirmation she read but did not answer within a day, and 20 for each bad comment you wrote; plus 5 for each good comment.</p>
     </section>
   );
 }
