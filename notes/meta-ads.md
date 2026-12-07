@@ -857,3 +857,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Orders: #1478 Navy set 1,935 (IG catalog), #1479 earrings 265 (Google organic), #1480 Red Long Top + Retro Swirl Skirt 2,260 New Cairo (no utm).
 - Product set 169; sold-out items show out of stock. Limit used about 1,676 of 5,000.
 - Diagnosis sent to owner: top ad spend going to products with only one size left (Burgundy Velvet Skirt M, Leopard Skirt M, Denim Lace Skirt S, Black Velvet Jacket M); ATC rate from social fell to under 2% today vs about 7% Dec 4-5. Offered to favour products with 2+ sizes; awaiting answer.
+
+## 2026-12-07 00:35 UTC check (account day Dec 6, 22:35)
+- Dec 6: FB catalog 483 (5 ATC), IG catalog 277 (4 ATC, 1 purchase), retargeting 132. All ACTIVE, no issues.
+- Orders Dec 6: 3, total 4,460 (#1478 IG catalog, #1479 Google organic, #1480 direct). No new orders since 19:35.
+- Stock edits 21:55-22:15 (Black Polka Dot Lace Skirt now 3, synced in stock; images unchanged). Product set 171. Limit used about 1,819 of 5,000.
+- Owner question (favour 2+ size products) still unanswered; nothing changed.
