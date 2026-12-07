@@ -93,13 +93,17 @@ export default function AlertsPage() {
     else router.push(`/orders?q=${encodeURIComponent(name)}`);
   };
 
+  // Mark all read: only the alerts in the chosen tab
+  const inTab = (r: Alert) => cat === "all" || catOf(r.kind) === cat;
+  const tabUnseen = rows?.filter((r) => !r.seen && inTab(r)).length ?? 0;
   const markAllSeen = async () => {
-    if (!supabase || !unseen) return;
-    const ids = rows!.filter((r) => !r.seen).map((r) => r.id);
-    void ackShipmentProblems(rows!.filter((r) => !r.seen).map((r) => r.order_id));
-    setRows((rs) => rs!.map((r) => ({ ...r, seen: true })));
-    clearUnseen();
-    await supabase.from("wa_alerts").update({ seen: true }).in("id", ids);
+    if (!supabase || !tabUnseen) return;
+    const list = rows!.filter((r) => !r.seen && inTab(r));
+    const ids = new Set(list.map((r) => r.id));
+    void ackShipmentProblems(list.map((r) => r.order_id));
+    setRows((rs) => rs!.map((r) => (ids.has(r.id) ? { ...r, seen: true } : r)));
+    if (cat === "all") clearUnseen();
+    await supabase.from("wa_alerts").update({ seen: true }).in("id", [...ids]);
     void checkAlerts();
   };
 
@@ -146,7 +150,7 @@ export default function AlertsPage() {
       <Header
         title="Alerts"
         right={
-          unseen > 0 ? (
+          tabUnseen > 0 ? (
             <button onClick={markAllSeen} className="h-11 rounded-full px-3 text-sm font-semibold text-taupe hover:bg-sand/70 active:bg-sand">
               Mark all read
             </button>
