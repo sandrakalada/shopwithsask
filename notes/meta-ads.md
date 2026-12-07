@@ -885,3 +885,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Today: FB catalog 277 (5 ATC, 2 purchases), IG catalog 72, retargeting 39. All ACTIVE, no issues.
 - Orders: #1481 Lace-Up Corset Top 960 Alexandria (now attributed FB catalog, ig source); #1482 Asymmetric Black Ruffle Skirt 1,065 Obour (FB catalog). Both from ads.
 - Product set 168; sold-out Ruffle Skirt and Patchwork Jacket show out of stock. Denim Cherry Crossbody image (3024x4032) synced. Limit used about 2,227 of 5,000.
+
+## 2026-12-07 18:35 UTC check
+- Today: FB catalog 388 (6 ATC, 2 purchases), IG catalog 126 (2 ATC), retargeting 54. All ACTIVE, no issues.
+- Orders: 2, both FB catalog (#1481 960 Alexandria, #1482 1,065 Obour). No new since 13:36.
+- Product set 169. Heart Playing Card Handbag sold out; Purple Polka Dot skirt stock edit, image unchanged. Limit used about 2,407 of 5,000.
