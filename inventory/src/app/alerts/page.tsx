@@ -103,6 +103,23 @@ export default function AlertsPage() {
     void checkAlerts();
   };
 
+  // Clear all: closes every alert in the chosen tab (they stay in History)
+  const clearTab = async () => {
+    if (!supabase || !rows) return;
+    const list = rows.filter((r) => (cat === "all" || catOf(r.kind) === cat) && (!r.hidden || !r.seen));
+    if (!list.length) return;
+    const ids = new Set(list.map((r) => r.id));
+    void ackShipmentProblems(list.map((r) => r.order_id));
+    setRows((rs) => view === "history" ? rs!.map((r) => (ids.has(r.id) ? { ...r, seen: true, hidden: true } : r)) : rs!.filter((r) => !ids.has(r.id)));
+    const all = [...ids];
+    for (let i = 0; i < all.length; i += 200) {
+      const { error: e } = await supabase.from("wa_alerts").update({ seen: true, hidden: true }).in("id", all.slice(i, i + 200));
+      if (e) { setError("Could not clear the alerts. Try again."); void load(); break; }
+    }
+    void checkAlerts();
+  };
+  const clearable = (rows ?? []).some((r) => (cat === "all" || catOf(r.kind) === cat) && (!r.hidden || !r.seen));
+
   // related alerts (same order, same kind of alert) are clubbed into one card; the newest shows, the rest open with a button
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -149,7 +166,14 @@ export default function AlertsPage() {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-sm text-taupe">{view === "history" ? "Every alert, including closed ones." : "WhatsApp replies, shipping updates, returns, payment reminders and problems."}{unseen > 0 ? ` ${unseen} new.` : ""}</p>
+        <div className="mt-3 flex items-start justify-between gap-3">
+          <p className="text-sm text-taupe">{view === "history" ? "Every alert, including closed ones." : "WhatsApp replies, shipping updates, returns, payment reminders and problems."}{unseen > 0 ? ` ${unseen} new.` : ""}</p>
+          {clearable && (
+            <button onClick={clearTab} className="-mt-2 h-10 shrink-0 rounded-full px-3 text-sm font-semibold text-taupe hover:bg-sand/70 active:bg-sand">
+              Clear all
+            </button>
+          )}
+        </div>
         {error && <p className="mt-4 text-center text-sm text-danger">{error}</p>}
         {days.map(([day, groups]) => (
           <section key={day} className="mt-5">
