@@ -25,9 +25,10 @@ type Alert = {
 };
 
 /** Alerts are never deleted: "History" shows every alert, including closed ones. */
-type Cat = "all" | "whatsapp" | "shipping" | "payments" | "returns" | "problems";
+type Cat = "all" | "orders" | "whatsapp" | "shipping" | "payments" | "returns" | "problems";
 const CATS: { id: Cat; label: string }[] = [
   { id: "all", label: "All" },
+  { id: "orders", label: "New orders" },
   { id: "whatsapp", label: "WhatsApp" },
   { id: "shipping", label: "Shipping" },
   { id: "returns", label: "Returns" },
@@ -35,10 +36,12 @@ const CATS: { id: Cat; label: string }[] = [
   { id: "problems", label: "Problems" },
 ];
 const catOf = (k: string): Cat =>
+  k === "New order" ? "orders" :
   /^Bosta problem$/.test(k) || k.startsWith("Cancelled") || /^Bosta: .*(undeliver|return|cancel|lost|damage|refus|unsuccess|fail|attempt|exception)/i.test(k) ? "problems"
   : /^Bosta/.test(k) ? "shipping" : k.startsWith("Payment") ? "payments" : k.endsWith(" request") ? "returns" : "whatsapp";
 
 const tone = (kind: string) =>
+  kind === "New order" ? "bg-violet-100 text-violet-800" :
   /^Bosta problem$/.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: .*(undeliver|return|cancel|lost|damage|pending|refus|unsuccess|fail|attempt|exception)/i.test(kind) ? "bg-red-50 text-red-700" : /^Bosta: Delivered/i.test(kind) ? "bg-emerald-100 text-emerald-800" : /^Bosta/.test(kind) ? "bg-sky-50 text-sky-800" : kind.startsWith("Payment") ? "bg-amber-50 text-amber-800" :
   kind.startsWith("Cancelled") ? "bg-red-50 text-red-700" : kind.endsWith(" request") ? "bg-amber-50 text-amber-800" : kind.startsWith("Change") ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-700";
 
@@ -171,7 +174,7 @@ export default function AlertsPage() {
           ))}
         </div>
         <div className="mt-3 flex items-start justify-between gap-3">
-          <p className="text-sm text-taupe">{view === "history" ? "Every alert, including closed ones." : "WhatsApp replies, shipping updates, returns, payment reminders and problems."}{unseen > 0 ? ` ${unseen} new.` : ""}</p>
+          <p className="text-sm text-taupe">{view === "history" ? "Every alert, including closed ones." : "New orders, WhatsApp replies, shipping updates, returns, payment reminders and problems."}{unseen > 0 ? ` ${unseen} new.` : ""}</p>
           {clearable && (
             <button onClick={clearTab} className="-mt-2 h-10 shrink-0 rounded-full px-3 text-sm font-semibold text-taupe hover:bg-sand/70 active:bg-sand">
               Clear all
