@@ -880,3 +880,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-07 12:35 UTC check
 - Today: FB catalog 183 (4 ATC), IG catalog 48, retargeting 29. Order #1481 Lace-Up Corset Top 960, Alexandria, direct (no utm). All ACTIVE. Product set 170. Limit used about 2,100 of 5,000.
 - 7-day Shopify attribution (Dec 1-7): FB catalog 18 orders ~20,460 on 3,814; IG catalog 8 orders ~11,874 on 1,619; retargeting 1 order 3,015 on 623. FB catalog has no orders since Dec 5 16:04 (~680 spent). Owner said no to 2+ sizes filter.
+
+## 2026-12-07 15:35 UTC check
+- Today: FB catalog 277 (5 ATC, 2 purchases), IG catalog 72, retargeting 39. All ACTIVE, no issues.
+- Orders: #1481 Lace-Up Corset Top 960 Alexandria (now attributed FB catalog, ig source); #1482 Asymmetric Black Ruffle Skirt 1,065 Obour (FB catalog). Both from ads.
+- Product set 168; sold-out Ruffle Skirt and Patchwork Jacket show out of stock. Denim Cherry Crossbody image (3024x4032) synced. Limit used about 2,227 of 5,000.
