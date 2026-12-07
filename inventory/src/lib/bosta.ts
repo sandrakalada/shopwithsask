@@ -3,6 +3,7 @@
 import { db, type Order, type Shipment } from "./db";
 import { productMatcher } from "./lines";
 import { shopify } from "./sync";
+import { supabase } from "./supabase";
 import { uploadAwb } from "./awb";
 import { newShipmentForOrder, saveShipment, sendToShopify } from "./shipments";
 
@@ -26,9 +27,19 @@ type BostaCreated =
 export type BostaLocation = { id: string; name: string; area: string; isDefault: boolean };
 export const bostaLocations = () => shopify("bosta-locations") as unknown as Promise<BostaLocation[]>;
 export const bostaCities = () => shopify("bosta-cities") as unknown as Promise<{ id: string; name: string }[]>;
-export const bostaDistricts = (cityId: string) => shopify("bosta-districts", { cityId }) as unknown as Promise<{ id: string; name: string }[]>;
-export const bostaGuess = (s: Shipment) =>
-  shopify("bosta-area", { text: [s.recipient.address1, s.recipient.address2, s.recipient.city].filter(Boolean).join(", "), province: s.recipient.province ?? "" }) as unknown as Promise<{ cityId: string | null; districtId: string | null }>;
+
+/** Area reader (reads the whole delivery address; only areas Bosta delivers to). */
+async function areaCall<T>(body: Record<string, unknown>): Promise<T> {
+  const { data, error } = await supabase!.functions.invoke("bosta-edit", { body });
+  if (error) throw new Error(error.message);
+  if (data?.error) throw new Error(data.error);
+  return data as T;
+}
+export const bostaDistricts = (cityId: string) => areaCall<{ id: string; name: string }[]>({ action: "districts", cityId });
+export type BostaGuess = { cityId: string | null; cityName: string | null; districtId: string | null; districtName: string | null };
+export const guessAddress = (r: Shipment["recipient"]) =>
+  areaCall<BostaGuess>({ action: "area", text: [r.address1, r.address2, r.city].filter(Boolean).join(", "), province: r.province ?? "" });
+export const bostaGuess = (s: Shipment) => guessAddress(s.recipient);
 
 /** Creates the Bosta delivery (area from the address, or the one chosen), saves the label and puts the tracking on Shopify.
  * Returns null when the area could not be read from the address. */
@@ -42,6 +53,12 @@ export async function createBostaShipment(base: Shipment, order: Order | null | 
   const match = productMatcher(await db.products.toArray());
   const images = (order?.line_items ?? []).map((l) => l.image || match(l.title).product?.image_url || null).filter((u): u is string => !!u);
   // Bosta refuses areas it does not deliver to ("Uncovered drop off"): let her choose the area on the shipment page
+  // read the address ourselves (covered areas only); nothing sure enough -> she picks the area
+  if (!o.districtId) {
+    const g = await guessAddress(r).catch(() => null);
+    if (!g?.districtId || !g.cityId) return null;
+    o = { ...o, cityId: g.cityId, districtId: g.districtId };
+  }
   const call = shopify("bosta-create", {
     shipment: {
       images,
