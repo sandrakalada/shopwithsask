@@ -15,8 +15,8 @@ export function Attempts({ s, className = "" }: { s: Shipment; className?: strin
 }
 
 export function ScorePill({ sc }: { sc?: Score }) {
-  if (!sc) return null;
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${sc.tone}`}>{sc.score === null ? "New customer" : `${sc.label} · ${sc.score}`}</span>;
+  if (!sc) return <span className="shrink-0 rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-taupe">New</span>;
+  return <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${sc.tone}`}>{sc.score === null ? "New" : `${sc.label} · ${sc.score}`}</span>;
 }
 
 /** Delivery score card for a customer (all phones they used). */
@@ -43,7 +43,7 @@ export function CustomerScoreCard({ phones, compact = false }: { phones: (string
         <Box k="Returned" v={sc.returned} bad={sc.returned > 0} />
       </div>
       <p className="mt-3 text-sm text-taupe">{sc.advice}</p>
-      <p className="mt-1 text-xs text-taupe">From {sc.shipments} Bosta shipment{sc.shipments === 1 ? "" : "s"}. 100 to start, minus 20 for each missed delivery attempt and 40 for each refused or returned parcel.</p>
+      <p className="mt-1 text-xs text-taupe">From their orders and Bosta shipments (paid and fulfilled orders count as delivered). 100 to start, minus 20 for each missed delivery attempt and 40 for each refused or returned parcel.</p>
     </section>
   );
 }

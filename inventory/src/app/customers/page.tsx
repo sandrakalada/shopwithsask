@@ -81,7 +81,7 @@ export default function Customers() {
                   <td className="px-3 py-3 whitespace-nowrap text-taupe" dir="ltr">{c.phone ?? ""}</td>
                   <td className="max-w-[220px] truncate px-3 py-3 text-taupe">{c.email ?? ""}</td>
                   <td className="px-3 py-3 text-taupe">{c.city ?? ""}</td>
-                  <td className="px-3 py-3"><ScorePill sc={scores?.get(phoneKey(c.phone))} /></td>
+                  <td className="px-3 py-3"><ScorePill sc={scores?.get(phoneKey(c.phone || c.address?.phone))} /></td>
                   <td className="px-3 py-3 text-right">{c.orders_count}</td>
                   <td className="px-5 py-3 text-right font-semibold whitespace-nowrap">{egp(c.amount_spent)}</td>
                 </tr>
@@ -98,7 +98,7 @@ export default function Customers() {
                   {(c.name ?? "?").trim().charAt(0).toUpperCase()}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="flex items-center gap-1.5 truncate text-sm font-medium"><span className="truncate">{c.name ?? c.email ?? "Customer"}</span><ScorePill sc={scores?.get(phoneKey(c.phone))} /></p>
+                  <p className="flex items-center gap-1.5 truncate text-sm font-medium"><span className="truncate">{c.name ?? c.email ?? "Customer"}</span><ScorePill sc={scores?.get(phoneKey(c.phone || c.address?.phone))} /></p>
                   <p className="truncate text-xs text-taupe" dir="auto">
                     {[c.phone, c.city].filter(Boolean).join(" · ") || c.email}
                   </p>
