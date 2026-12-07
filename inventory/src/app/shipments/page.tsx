@@ -12,7 +12,8 @@ import { Header } from "@/components/ui";
 import { STATUS_TONE, statusText, statusTone } from "@/lib/shipments";
 import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
-import { Attempts } from "@/components/CustomerScore";
+import { Attempts, ScorePill } from "@/components/CustomerScore";
+import { phoneKey, useScoresByPhone } from "@/lib/customerScore";
 
 type Filter = "active" | ShipmentStatus | "all";
 const FILTERS: [Filter, string][] = [["active", "Open"], ["ready", "Created"], ["picked_up", "In transit"], ["delivered", "Delivered"], ["returned", "Returned"], ["all", "All"]];
@@ -22,6 +23,7 @@ export default function ShipmentsPage() {
   const [f, setF] = useSaved<Filter>("tracking-filter", "active");
   const [q, setQ] = useSaved<string>("shipments-q", "", null, "session");
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const scores = useScoresByPhone();
   const all = useLiveQuery(() => db.shipments.orderBy("created_at").reverse().toArray(), []);
 
   const rows = useMemo(() => {
@@ -76,7 +78,7 @@ export default function ShipmentsPage() {
                 <tr key={s.id} className="cursor-pointer hover:bg-sand/60" onClick={() => router.push(`/shipment?id=${s.id}`)}>
                   <td className="px-4 py-3 font-semibold" dir="ltr">{s.tracking}</td>
                   <td className="px-4 py-3">{s.order_name ?? "Manual"}</td>
-                  <td className="px-4 py-3">{s.recipient.name}</td>
+                  <td className="px-4 py-3"><span className="flex items-center gap-1.5"><span className="truncate">{s.recipient.name}</span><ScorePill sc={scores?.get(phoneKey(s.recipient.phone))} /></span></td>
                   <td className="px-4 py-3">{s.recipient.city}</td>
                   <td className="px-4 py-3"><span className="inline-flex items-center gap-1.5"><span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${statusTone(s)}`}>{statusText(s)}</span>{shipmentProblem(s) && <span className={FLAG} title={shipmentProblem(s)!}>!</span>}</span></td>
                   <td className="px-4 py-3"><Attempts s={s} /></td>
@@ -94,7 +96,7 @@ export default function ShipmentsPage() {
             <li key={s.id}>
               <Link href={`/shipment?id=${s.id}`} className="row">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[15px] font-semibold">{s.recipient.name ?? "Customer"}{s.order_name ? ` · ${s.order_name}` : ""}</p>
+                  <p className="flex items-center gap-2 text-[15px] font-semibold"><span className="truncate">{s.recipient.name ?? "Customer"}{s.order_name ? ` · ${s.order_name}` : ""}</span><ScorePill sc={scores?.get(phoneKey(s.recipient.phone))} /></p>
                   <p className="truncate text-xs text-taupe"><span dir="ltr">{s.tracking}</span>{s.recipient.city ? ` · ${s.recipient.city}` : ""}{/bosta/i.test(s.courier) ? <> · Attempts <Attempts s={s} /></> : null}</p>
                   {shipmentProblem(s) && <p className="truncate text-xs font-semibold text-danger">{shipmentProblem(s)}</p>}
                 </div>
