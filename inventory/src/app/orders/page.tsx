@@ -17,6 +17,8 @@ import CreateShipmentButton from "@/components/CreateShipmentButton";
 import { FLAG, shipmentProblem } from "@/lib/problems";
 import { orderStage } from "@/lib/orderSteps";
 import type { Order, Shipment } from "@/lib/db";
+import { ScorePill } from "@/components/CustomerScore";
+import { phoneKey, useScoresByPhone } from "@/lib/customerScore";
 
 type F = "all" | "open" | "shipped" | "unpaid" | "fulfilled" | "changed" | "cancelled";
 
@@ -34,6 +36,7 @@ export default function OrdersPage() {
 function Orders() {
   const role = useRole();
   const router = useRouter();
+  const scores = useScoresByPhone();
   const params = useSearchParams();
   const [q, setQ] = useSaved<string>("orders-q", "", params.get("q"), "session");
   const [f, setF] = useSaved<F>("orders-filter", role === "shipping" ? "open" : "all", params.get("f") as F | null);
@@ -143,7 +146,7 @@ function Orders() {
                   <td className="px-5 py-3 font-semibold">
                     <Link href={`/order?id=${o.id}`}>{o.name}</Link>
                   </td>
-                  <td className="max-w-[240px] truncate px-3 py-3">{orderCustomerName(o)}<RepeatPill n={ranks.get(o.id)} /></td>
+                  <td className="max-w-[260px] px-3 py-3"><span className="flex items-center gap-1.5"><span className="truncate">{orderCustomerName(o)}</span><RepeatPill n={ranks.get(o.id)} /><ScorePill sc={scores?.get(phoneKey(orderPhone(o)))} /></span></td>
                   <td className="px-3 py-3 whitespace-nowrap text-taupe">{fmtDate(o.created_at)}</td>
                   <td className="min-w-[150px] px-3 py-3"><div className="space-y-1.5"><DeliveryPill o={o} /><DeliveryBar o={o} ship={ships.get(o.id)} /></div></td>
                   <td className="px-3 py-3"><span className="flex flex-wrap items-center gap-1">{(() => { const st = orderStage(o, ships.get(o.id)); return st ? <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${st.tone}`}>{st.text}</span> : null; })()}<StatusPills o={o} compact /></span></td>
@@ -167,7 +170,7 @@ function Orders() {
                   {role !== "shipping" && <p className="shrink-0 text-sm font-semibold">{egp(o.total)}</p>}
                 </div>
                 <div className="mt-1 flex items-center justify-between gap-2">
-                  <p className="flex items-center gap-2 text-xs text-taupe">{fmtDate(o.created_at)}<DeliveryPill o={o} /></p>
+                  <p className="flex flex-wrap items-center gap-2 text-xs text-taupe">{fmtDate(o.created_at)}<DeliveryPill o={o} /><ScorePill sc={scores?.get(phoneKey(orderPhone(o)))} /></p>
                   {(() => { const st = orderStage(o, ships.get(o.id)); return st ? <span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${st.tone}`}>{st.text}</span> : null; })()}
                 </div>
                 <div className="mt-2"><DeliveryBar o={o} ship={ships.get(o.id)} /></div>
