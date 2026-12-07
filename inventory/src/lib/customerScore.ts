@@ -23,6 +23,7 @@ export type Score = {
   delivered: number;
   failed: number;
   returned: number;
+  ignored: number; // read the WhatsApp confirmation but never answered
   shipments: number;
   advice: string;
 };
@@ -30,22 +31,35 @@ export type Score = {
 /** Orders she received before Bosta (or without a Bosta shipment): paid and fulfilled, not cancelled. */
 export const receivedOrder = (o: Order) => !o.cancelled_at && /^paid$/i.test(o.financial_status ?? "") && /^fulfilled$/i.test(o.fulfillment_status ?? "");
 
-/** 100 to start, minus 20 for each failed delivery attempt and 40 for each parcel returned or refused.
- * Paid and fulfilled orders without a Bosta shipment count as delivered. */
+/** Read the WhatsApp confirmation (blue ticks) but never tapped a reply, 24 hours or more after the order.
+ * Not counted when the order went ahead anyway (shipped, fulfilled or paid). */
+const REPLY = /^(cod-confirmed|instapay-pending|change-requested|cancel-requested)$/i;
+export const ignoredWhatsApp = (o: Order, shipped: Set<string>) => {
+  const tags = o.tags ?? [];
+  if (!tags.some((t) => /^wa-read$/i.test(t)) || tags.some((t) => REPLY.test(t))) return false;
+  if (shipped.has(o.id) || /^fulfilled$/i.test(o.fulfillment_status ?? "") || /^paid$/i.test(o.financial_status ?? "")) return false;
+  return Date.now() - new Date(o.created_at).getTime() > 86400_000;
+};
+
+/** 100 to start, minus 20 for each failed delivery attempt, 40 for each parcel returned or refused,
+ * and 10 for each WhatsApp confirmation read without an answer. Paid and fulfilled orders without a Bosta shipment count as delivered. */
 export function scoreShipments(list: Shipment[], orders: Order[] = []): Score {
   const live = list.filter((s) => s.status !== "cancelled");
-  const shipped = new Set(live.map((s) => s.order_id).filter(Boolean));
+  const shipped = new Set(live.map((s) => s.order_id).filter(Boolean) as string[]);
   const extra = orders.filter((o) => receivedOrder(o) && !shipped.has(o.id)).length;
   const delivered = live.filter((s) => s.status === "delivered" || isDelivered(s.nok_status)).length + extra;
   const returned = live.filter((s) => s.status === "returned" || (isReturned(s.nok_status) && !isDelivered(s.nok_status))).length;
   const failed = live.reduce((t, s) => t + failedAttempts(s), 0);
-  const tried = delivered + returned + failed;
-  if (!tried) return { score: null, label: "New", tone: "bg-gray-200 text-gray-700", delivered, failed, returned, shipments: live.length, advice: "No delivery history yet." };
-  if (!failed && !returned) return { score: 100, label: "High", tone: "bg-green-600 text-white", delivered, failed, returned, shipments: live.length, advice: `Received ${delivered} order${delivered === 1 ? "" : "s"}. Ship as usual.` };
-  const score = Math.max(0, Math.min(100, 100 - 20 * failed - 40 * returned));
-  if (score >= 90) return { score, label: "High", tone: "bg-green-600 text-white", delivered, failed, returned, shipments: live.length, advice: "Receives orders. Ship as usual." };
-  if (score >= 60) return { score, label: "Mid", tone: "bg-orange-500 text-white", delivered, failed, returned, shipments: live.length, advice: "Missed a delivery before. Confirm on WhatsApp before shipping." };
-  return { score, label: "Low", tone: "bg-red-600 text-white", delivered, failed, returned, shipments: live.length, advice: "Refused or missed deliveries. Ask for Instapay before shipping." };
+  const ignored = orders.filter((o) => ignoredWhatsApp(o, shipped)).length;
+  const base = { delivered, failed, returned, ignored, shipments: live.length };
+  const tried = delivered + returned + failed + ignored;
+  if (!tried) return { score: null, label: "New", tone: "bg-gray-200 text-gray-700", ...base, advice: "No delivery history yet." };
+  if (!failed && !returned && !ignored) return { score: 100, label: "High", tone: "bg-green-600 text-white", ...base, advice: `Received ${delivered} order${delivered === 1 ? "" : "s"}. Ship as usual.` };
+  const score = Math.max(0, Math.min(100, 100 - 20 * failed - 40 * returned - 10 * ignored));
+  const why = !failed && !returned ? `Read the WhatsApp confirmation without answering${ignored > 1 ? ` (${ignored} times)` : ""}.` : "";
+  if (score >= 90) return { score, label: "High", tone: "bg-green-600 text-white", ...base, advice: why ? `${why} Call or message before shipping.` : "Receives orders. Ship as usual." };
+  if (score >= 60) return { score, label: "Mid", tone: "bg-orange-500 text-white", ...base, advice: why ? `${why} Call or message before shipping.` : "Missed a delivery before. Confirm on WhatsApp before shipping." };
+  return { score, label: "Low", tone: "bg-red-600 text-white", ...base, advice: why ? `${why} Ask for Instapay before shipping.` : "Refused or missed deliveries. Ask for Instapay before shipping." };
 }
 
 /** Score for everyone with one of these phone numbers (all their shipments). */
