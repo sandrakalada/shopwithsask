@@ -863,3 +863,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Orders Dec 6: 3, total 4,460 (#1478 IG catalog, #1479 Google organic, #1480 direct). No new orders since 19:35.
 - Stock edits 21:55-22:15 (Black Polka Dot Lace Skirt now 3, synced in stock; images unchanged). Product set 171. Limit used about 1,819 of 5,000.
 - Owner question (favour 2+ size products) still unanswered; nothing changed.
+
+## 2026-12-07 03:35 UTC check
+- Dec 6 final: FB catalog 499 (5 ATC), IG catalog 279 (4 ATC, 1 purchase), retargeting 132; total 911. Orders 3 / 4,460 (1 from ads).
+- Dec 7 so far (night): about 10 spent, no orders yet. All ACTIVE, no issues. Product set 171, no product changes. Limit used about 1,847 of 5,000.
