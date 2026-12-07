@@ -871,3 +871,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-07 06:35 UTC check
 - Today so far: FB catalog 38, IG catalog 12, retargeting 7. No ATC, no orders yet (8:35 Cairo). All ACTIVE. Product set 171, no product changes. Limit used about 1,897 of 5,000.
 - Owner frustrated ("not getting orders"). Proposed: limit product set to items with 2+ sizes in stock, budgets unchanged. Awaiting yes.
+
+## 2026-12-07 09:35 UTC check
+- Today so far: FB catalog 100 (3 ATC), IG catalog 31, retargeting 15. No orders yet (11:35 Cairo). All ACTIVE, no issues. Product set 171, no product changes. Limit used about 1,985 of 5,000.
+- 2+ sizes proposal still awaiting owner's yes; nothing changed.
