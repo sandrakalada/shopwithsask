@@ -4,7 +4,7 @@ import { courierLabel } from "@/lib/courierStatus";
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Shipment } from "@/lib/db";
 import { egp } from "@/lib/pdf";
@@ -18,6 +18,18 @@ type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: 
 /** "Bosta" -> "BOSTA" */
 const courierName = (c: string) => c.replace(/\s*courier\s*/i, "").trim().toUpperCase() || "SHIPPING";
 const day = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+/** when Bosta picked the parcel up from her, and when it reached the customer (from the courier steps) */
+const stepTime = (r: Shipment, re: RegExp) => r.nok_steps?.find((x) => x.done && x.time && re.test(x.label))?.time ?? null;
+const pickedAt = (r: Shipment) => stepTime(r, /picked up from business/i) ?? stepTime(r, /^picked up$/i);
+const deliveredAt = (r: Shipment) => stepTime(r, /^delivered/i);
+const returnedAt = (r: Shipment) => stepTime(r, /returned|return(ed)? to (origin|business)/i);
+const short = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : null);
+const isoDay = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-CA") : "");
+const STAGE: Record<string, string> = { transfer: "Delivered, in next transfer", on_way: "On the way", settled: "Paid to you", returned: "Returned", lost: "Lost or damaged" };
+function Dates({ r }: { r: Shipment }) {
+  const p = short(pickedAt(r)), d = short(deliveredAt(r)), b = short(returnedAt(r));
+  return <p className="text-[11px] text-taupe">Picked up {p ?? "not yet"} · {b ? `Returned ${b}` : `Delivered ${d ?? "not yet"}`}</p>;
+}
 const money = (n: number) => `${n < 0 ? "-" : ""}${egp(Math.abs(n))}`;
 
 const GROUPS: { key: string; title: string; note: string; test: (r: Row) => boolean }[] = [
@@ -30,6 +42,9 @@ const GROUPS: { key: string; title: string; note: string; test: (r: Row) => bool
 export default function SettlementPage() {
   const ships = useLiveQuery(() => db.shipments.toArray(), []);
   const [month, setMonth] = useSaved<number>("settlement-month", 0, null, "session");
+  const today = new Date().toLocaleDateString("en-CA");
+  const [from, setFrom] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1).toLocaleDateString("en-CA"));
+  const [to, setTo] = useState(today);
 
   const rows = useMemo<Row[]>(() => {
     const lm = lastPayday().getTime();
@@ -138,6 +153,7 @@ export default function SettlementPage() {
                           <span className={`rounded-full px-2 py-0.5 font-semibold ${STATUS_TONE[r.status]}`}>{courierLabel(r.nok_status) ?? "Status not read yet"}</span>
                           <span>{r.zoneLabel} · COD {egp(r.cod)} · fee {egp(r.fee)}{r.prepaid >= r.fee && r.fee > 0 ? " (paid from balance)" : r.prepaid > 0 ? ` (${egp(r.prepaid)} from balance)` : ""}</span>
                         </p>
+                        <Dates r={r} />
                         {r.nok_checked_at && <p className="text-[11px] text-faint">checked {new Date(r.nok_checked_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>}
                       </div>
                       <span className={`shrink-0 text-sm font-semibold ${r.net < 0 ? "text-danger" : "text-success"}`}>{money(r.net)}</span>
@@ -181,6 +197,40 @@ export default function SettlementPage() {
           </div>
         </section>
 
+        {(() => {
+          const sel = rows.filter((r) => { const d = isoDay(r.created_at); return d >= from && d <= to; });
+          function download() {
+            const head = ["Order", "Tracking", "Courier", "Customer", "Phone", "City", "Address", "Zone", "Created", "Picked up", "Delivered", "Returned", "Courier status", "Attempts", "Settlement", "Cash to collect (EGP)", "Bosta fee incl. VAT (EGP)", "Paid from balance (EGP)", "Net to you (EGP)"];
+            const lines = sel.slice().reverse().map((r) => [
+              r.order_name ?? "", r.tracking, r.courier, r.recipient.name ?? "", r.recipient.phone ?? "", r.recipient.province || r.recipient.city || "",
+              [r.recipient.address1, r.recipient.address2, r.recipient.city].filter(Boolean).join(", "), r.zoneLabel,
+              isoDay(r.created_at), isoDay(pickedAt(r)), isoDay(deliveredAt(r)), isoDay(returnedAt(r)), courierLabel(r.nok_status) ?? r.nok_status ?? "",
+              String(r.attempts ?? 0), STAGE[r.stage] ?? r.stage, String(r.cod), String(Math.round(r.fee * 100) / 100), String(Math.round(r.prepaid * 100) / 100), String(Math.round(r.net * 100) / 100),
+            ]);
+            const csv = [head, ...lines].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+            const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+            const a = document.createElement("a");
+            a.href = url; a.download = `settlement-${from}-to-${to}.csv`; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+          }
+          return (
+            <section className="card p-4">
+              <p className="text-xs uppercase tracking-wide text-taupe">Export to CSV</p>
+              <p className="mt-1 text-xs text-taupe">Shipments created in these dates, with pickup and delivery dates, cash, fees and status.</p>
+              <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <label className="block"><span className="text-xs text-taupe">From</span><input type="date" className="field mt-1 w-full" value={from} max={to} onChange={(e) => e.target.value && setFrom(e.target.value)} /></label>
+                <label className="block"><span className="text-xs text-taupe">To</span><input type="date" className="field mt-1 w-full" value={to} min={from} max={today} onChange={(e) => e.target.value && setTo(e.target.value)} /></label>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                {[["This month", new Date(new Date().getFullYear(), new Date().getMonth(), 1)], ["Last 7 days", new Date(Date.now() - 6 * 86400_000)], ["Last 30 days", new Date(Date.now() - 29 * 86400_000)], ["All", new Date(2020, 0, 1)]].map(([l, d]) => (
+                  <button key={l as string} className="chip" onClick={() => { setFrom((d as Date).toLocaleDateString("en-CA")); setTo(today); }}>{l as string}</button>
+                ))}
+              </div>
+              <button className="btn btn-dark mt-3 w-full disabled:opacity-40" disabled={!sel.length} onClick={download}>Download CSV ({sel.length} shipment{sel.length === 1 ? "" : "s"})</button>
+            </section>
+          );
+        })()}
+
         {GROUPS.filter((g) => g.key === "settled" || g.key === "lost").map((g) => {
           const list = rows.filter(g.test);
           if (!list.length) return null;
@@ -197,6 +247,7 @@ export default function SettlementPage() {
                         <p className="text-xs text-taupe">
                           {[courierLabel(r.nok_status) ?? "Not checked yet", r.zoneLabel, r.stage === "returned" ? `return fee ${egp(r.fee)}` : `COD ${egp(r.cod)} · fee ${egp(r.fee)}`, r.overdue ? "overdue" : ""].filter(Boolean).join(" · ")}
                         </p>
+                        <Dates r={r} />
                       </div>
                       <span className={`shrink-0 text-sm font-semibold ${r.net < 0 ? "text-danger" : "text-success"}`}>{money(r.net)}</span>
                     </Link>
