@@ -38,6 +38,7 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 - Never change a product's handle (URL): old links, ads and Google keep working.
 - Whenever a product title changes, keep the old name searchable: add the old English title and the old Arabic title as product tags (tags are searched by the website search and the Shopify admin, and are not shown on the storefront). Then update the SEO title, Arabic title and meta_title, and the image alts (English) to the new title.
 - Keep every product complete for Google: category, gender/age/condition metafields (step 7 above), in-stock status correct, description with fabric, fit and occasion words people search.
+- Blog posts must never link to sold-out or inactive products (owner, 2026-12-07). Checked daily with notes/tools/fix_blog_links.py: replace with a similar in-stock item of the same type, English and Arabic.
 - Suggest sale prices (compare-at) and product reviews to the owner; never change prices without the owner.
 
 ## Google Ads (from 2026-11-24)
