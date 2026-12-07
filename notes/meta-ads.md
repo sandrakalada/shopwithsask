@@ -890,3 +890,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Today: FB catalog 388 (6 ATC, 2 purchases), IG catalog 126 (2 ATC), retargeting 54. All ACTIVE, no issues.
 - Orders: 2, both FB catalog (#1481 960 Alexandria, #1482 1,065 Obour). No new since 13:36.
 - Product set 169. Heart Playing Card Handbag sold out; Purple Polka Dot skirt stock edit, image unchanged. Limit used about 2,407 of 5,000.
+
+## 2026-12-07 21:35 UTC check
+- Today: FB catalog 484 (6 ATC, 2 purchases), IG catalog 185 (4 ATC, 1 purchase), retargeting 72. All ACTIVE, no issues.
+- Orders: 3, all from ads: #1481 960 Alexandria (FB cat), #1482 1,065 Obour (FB cat), #1483 Navy Boho Padded Jacket 1,125 Obour (IG cat). Total 3,150.
+- Product set 168; Navy Boho jacket sold out. Limit used about 2,577 of 5,000.
