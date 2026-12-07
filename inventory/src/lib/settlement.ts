@@ -25,6 +25,9 @@ export const BOSTA_FLEX_FEE = 85;
 export const BOSTA_FLEX_CUT = 20;
 /** Paid to Bosta every month; fees are taken from this balance. */
 export const BOSTA_MONTHLY = 2000;
+/** Money already paid to Bosta (prepaid balance). Fees come out of it first, so cash is transferred in full until it runs out. Add a line for each new payment. */
+export const BOSTA_PAYMENTS: { date: string; amount: number }[] = [{ date: "2026-12-01", amount: 2000 }];
+export const bostaPaidTotal = () => BOSTA_PAYMENTS.reduce((t, p) => t + p.amount, 0);
 /** Old flat per-shipment cost; null = use the real fees above. */
 export const BOSTA_BUNDLE: number | null = null;
 /** Bosta fee for one delivered order, VAT included. */
