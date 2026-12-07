@@ -836,4 +836,43 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Orders: #1478 Navy Pinstripe set 1,935 (IG catalog); #1479 Cat Reading Earrings 265 (Manial, no utm). Both now sold out.
 - Product set 171 (sold-out items dropping out). Limit used about 1,099 of 5,000.
 - Google videos: Abstract Print Shirt 1 left, Polka Dot Denim Jacket 1 left, still in stock.
-2026-12-06 daily report: Dec 5 Meta 938 EGP (FB catalog 613 / 4 pur; IG Stories+Reels 216 / 2 pur; Retarget 108 / 0 ATC / 0). Meta counted 6, Shopify 8 Meta-paid (10,670); store 9 orders 13,930. Last 7 days Meta 6,510 EGP, Shopify Meta-paid 29 kept (39,354, ROAS 6.05) + 4 cancelled (12%); prior 7 days 12. Spending limit 1,163 of 5,000 used (~4 days). Nothing paused.
+
+## 2026-12-06 12:35 UTC check
+- Today so far: FB catalog 144 (534 impr), IG catalog 117 (2 ATC, 1 purchase), retargeting 59. All ACTIVE, no issues.
+- No new orders since 09:30. #1479 earrings now shows utm google organic.
+- Product set 171. Sold-out items show out of stock in catalog. Updated today: Black Velvet jacket image 1536x1920 synced; Floral tote synced. Limit used about 1,243 of 5,000.
+
+## 2026-12-06 15:35 UTC check
+- Today so far: FB catalog 229 (835 impr), IG catalog 154 (2 ATC, 1 purchase), retargeting 75. All ACTIVE, no issues.
+- No new orders since 09:30 (still #1478 IG catalog, #1479 Google organic). No product updates since last check.
+- Product set 171. Limit used about 1,383 of 5,000.
+
+## 2026-12-06 18:35 UTC check
+- Today so far: FB catalog 299 (1,234 impr), IG catalog 188 (3 ATC, 1 purchase), retargeting 100. All ACTIVE, no issues.
+- No new orders (still #1478 IG catalog 1,935, #1479 Google organic 265). No product updates since 11:23.
+- Product set 171. Limit used about 1,508 of 5,000.
+
+## 2026-12-06 21:35 UTC check
+- Today: FB catalog 392 (3 ATC), IG catalog 237 (4 ATC, 1 purchase), retargeting 120. All ACTIVE, no issues.
+- Orders: #1478 Navy set 1,935 (IG catalog), #1479 earrings 265 (Google organic), #1480 Red Long Top + Retro Swirl Skirt 2,260 New Cairo (no utm).
+- Product set 169; sold-out items show out of stock. Limit used about 1,676 of 5,000.
+- Diagnosis sent to owner: top ad spend going to products with only one size left (Burgundy Velvet Skirt M, Leopard Skirt M, Denim Lace Skirt S, Black Velvet Jacket M); ATC rate from social fell to under 2% today vs about 7% Dec 4-5. Offered to favour products with 2+ sizes; awaiting answer.
+
+## 2026-12-07 00:35 UTC check (account day Dec 6, 22:35)
+- Dec 6: FB catalog 483 (5 ATC), IG catalog 277 (4 ATC, 1 purchase), retargeting 132. All ACTIVE, no issues.
+- Orders Dec 6: 3, total 4,460 (#1478 IG catalog, #1479 Google organic, #1480 direct). No new orders since 19:35.
+- Stock edits 21:55-22:15 (Black Polka Dot Lace Skirt now 3, synced in stock; images unchanged). Product set 171. Limit used about 1,819 of 5,000.
+- Owner question (favour 2+ size products) still unanswered; nothing changed.
+
+## 2026-12-07 03:35 UTC check
+- Dec 6 final: FB catalog 499 (5 ATC), IG catalog 279 (4 ATC, 1 purchase), retargeting 132; total 911. Orders 3 / 4,460 (1 from ads).
+- Dec 7 so far (night): about 10 spent, no orders yet. All ACTIVE, no issues. Product set 171, no product changes. Limit used about 1,847 of 5,000.
+
+## 2026-12-07 06:35 UTC check
+- Today so far: FB catalog 38, IG catalog 12, retargeting 7. No ATC, no orders yet (8:35 Cairo). All ACTIVE. Product set 171, no product changes. Limit used about 1,897 of 5,000.
+- Owner frustrated ("not getting orders"). Proposed: limit product set to items with 2+ sizes in stock, budgets unchanged. Awaiting yes.
+
+## 2026-12-07 09:35 UTC check
+- Today so far: FB catalog 100 (3 ATC), IG catalog 31, retargeting 15. No orders yet (11:35 Cairo). All ACTIVE, no issues. Product set 171, no product changes. Limit used about 1,985 of 5,000.
+- 2+ sizes proposal still awaiting owner's yes; nothing changed.
+2026-12-07 daily report: Dec 6 Meta 915 EGP (FB catalog 500 / 5 ATC / 0 pur; IG Stories+Reels 282 / 1 pur; Retarget 132 / 0 ATC / 0, second empty day). Shopify 1 Meta-paid (1,935); store 3 orders 4,460. Last 7 days Meta 6,299 EGP, Shopify Meta-paid 26 kept (36,499, ROAS 5.79) + 4 cancelled; prior 7 days 15. Spending limit 2,035 of 5,000 used (~3 days). Nothing paused.

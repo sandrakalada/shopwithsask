@@ -173,4 +173,4 @@ Floral jacket and navy set excluded (sold out). Each item is 1 piece: remove its
 - 2026-12-02 daily product check: Beige Stand Collar Button Vest (beige-solid) and Striped Rose Hooded Knit Cardigan (beige-brown-striped) given color-pattern from photos.
 
 2026-12-06: owner asked to remove the navy set video (sold out). Removed from PMax asset group 6777305169: navy set 443715609650, and the 3 Embroidered Suede Jacket videos (442539613528, 442616122962, 443715618752; jacket sold out Nov 29). Remaining videos: Colorful Abstract Print Shirt 442616133129 (1 left), Polka Dot Denim Jacket edit 443815035439 (1 left). Auth: refresh token in env, header login-customer-id 7821083519 works for 3047908933. Remove video assets whenever their product sells out.
-2026-12-06: PMax-2 paused, 0 spend, no changes, rec subscriptions PAUSED.
+2026-12-07: PMax-2 paused, 0 spend, no changes, rec subscriptions PAUSED.
