@@ -18,7 +18,7 @@ export function failedAttempts(s: Shipment) {
 
 export type Score = {
   score: number | null; // null = no shipments yet
-  label: "New" | "Reliable" | "Okay" | "Risky";
+  label: "New" | "High" | "Mid" | "Low";
   tone: string;
   delivered: number;
   failed: number;
@@ -40,12 +40,12 @@ export function scoreShipments(list: Shipment[], orders: Order[] = []): Score {
   const returned = live.filter((s) => s.status === "returned" || (isReturned(s.nok_status) && !isDelivered(s.nok_status))).length;
   const failed = live.reduce((t, s) => t + failedAttempts(s), 0);
   const tried = delivered + returned + failed;
-  if (!tried) return { score: null, label: "New", tone: "bg-sand text-taupe", delivered, failed, returned, shipments: live.length, advice: "No delivery history yet." };
-  if (!failed && !returned) return { score: 100, label: "Reliable", tone: "bg-emerald-100 text-emerald-800", delivered, failed, returned, shipments: live.length, advice: `Received ${delivered} order${delivered === 1 ? "" : "s"}. Ship as usual.` };
+  if (!tried) return { score: null, label: "New", tone: "bg-gray-200 text-gray-700", delivered, failed, returned, shipments: live.length, advice: "No delivery history yet." };
+  if (!failed && !returned) return { score: 100, label: "High", tone: "bg-green-600 text-white", delivered, failed, returned, shipments: live.length, advice: `Received ${delivered} order${delivered === 1 ? "" : "s"}. Ship as usual.` };
   const score = Math.max(0, Math.min(100, 100 - 20 * failed - 40 * returned));
-  if (score >= 90) return { score, label: "Reliable", tone: "bg-emerald-100 text-emerald-800", delivered, failed, returned, shipments: live.length, advice: "Receives orders. Ship as usual." };
-  if (score >= 60) return { score, label: "Okay", tone: "bg-amber-50 text-amber-800", delivered, failed, returned, shipments: live.length, advice: "Missed a delivery before. Confirm on WhatsApp before shipping." };
-  return { score, label: "Risky", tone: "bg-red-50 text-red-700", delivered, failed, returned, shipments: live.length, advice: "Refused or missed deliveries. Ask for Instapay before shipping." };
+  if (score >= 90) return { score, label: "High", tone: "bg-green-600 text-white", delivered, failed, returned, shipments: live.length, advice: "Receives orders. Ship as usual." };
+  if (score >= 60) return { score, label: "Mid", tone: "bg-orange-500 text-white", delivered, failed, returned, shipments: live.length, advice: "Missed a delivery before. Confirm on WhatsApp before shipping." };
+  return { score, label: "Low", tone: "bg-red-600 text-white", delivered, failed, returned, shipments: live.length, advice: "Refused or missed deliveries. Ask for Instapay before shipping." };
 }
 
 /** Score for everyone with one of these phone numbers (all their shipments). */

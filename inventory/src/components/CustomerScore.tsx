@@ -15,8 +15,8 @@ export function Attempts({ s, className = "" }: { s: Shipment; className?: strin
 }
 
 export function ScorePill({ sc }: { sc?: Score }) {
-  if (!sc) return <span className="shrink-0 rounded-full bg-sand px-2 py-0.5 text-xs font-semibold text-taupe">New</span>;
-  return <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${sc.tone}`}>{sc.score === null ? "New" : `${sc.label} · ${sc.score}`}</span>;
+  if (!sc) return <span className="shrink-0 whitespace-nowrap rounded-full bg-gray-200 px-2 py-0.5 text-xs font-semibold text-gray-700">New</span>;
+  return <span className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${sc.tone}`}>{sc.score === null ? "New" : `${sc.label} · ${sc.score}`}</span>;
 }
 
 /** Delivery score card for a customer (all phones they used). */
