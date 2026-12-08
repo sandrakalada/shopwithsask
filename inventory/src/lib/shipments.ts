@@ -3,6 +3,7 @@
 
 import { db, type Order, type Shipment, type ShipmentStatus } from "./db";
 import { requestSync, shopify } from "./sync";
+import { exceptionShort } from "./courierStatus";
 import { signedInUser, supabase } from "./supabase";
 
 export const STATUS_LABEL: Record<ShipmentStatus, string> = {
@@ -22,8 +23,8 @@ export const STATUS_TONE: Record<ShipmentStatus, string> = {
 };
 
 /** Status in the courier's own words when we have it (e.g. "In Transit", "Out For Delivery"), else ours. */
-export const statusText = (s: Pick<Shipment, "status" | "nok_status">) =>
-  (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? "Rescheduled" : s.nok_status) || STATUS_LABEL[s.status];
+export const statusText = (s: Pick<Shipment, "status" | "nok_status" | "nok_location">) =>
+  (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? exceptionShort(s.nok_location) : s.nok_status) || STATUS_LABEL[s.status];
 /** Pill colour: red when the courier could not deliver. */
 export const statusTone = (s: Pick<Shipment, "status" | "nok_status">) =>
   s.status === "picked_up" && /exception|reschedul|unsuccess|fail/i.test(s.nok_status ?? "") ? "bg-red-100 text-red-700" : STATUS_TONE[s.status];

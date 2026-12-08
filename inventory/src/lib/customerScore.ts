@@ -1,6 +1,6 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Order, type Shipment } from "@/lib/db";
-import { isDelivered, isFailedAttempt, isReturned } from "@/lib/courierStatus";
+import { isDelivered, isFailedAttempt, isRefused, isReturned } from "@/lib/courierStatus";
 
 /** Bosta allows 3 delivery attempts per shipment. */
 export const MAX_ATTEMPTS = 3;
@@ -12,6 +12,7 @@ export function failedAttempts(s: Shipment) {
   const n = s.attempts ?? 0;
   if (!n) return 0;
   if (s.status === "delivered" || isDelivered(s.nok_status)) return n - 1;
+  if (isRefused(s)) return Math.max(n - 1, 0); // the refusal counts as a return, not a missed attempt
   if (s.status === "returned" || isReturned(s.nok_status) || isFailedAttempt(s.nok_status)) return n;
   return Math.max(n - 1, 0); // out with the courier right now
 }
@@ -58,7 +59,7 @@ export function scoreShipments(list: Shipment[], orders: Order[] = []): Score {
   const shipped = new Set(live.map((s) => s.order_id).filter(Boolean) as string[]);
   const extra = orders.filter((o) => receivedOrder(o) && !shipped.has(o.id)).length;
   const delivered = live.filter((s) => s.status === "delivered" || isDelivered(s.nok_status)).length + extra;
-  const returned = live.filter((s) => s.status === "returned" || (isReturned(s.nok_status) && !isDelivered(s.nok_status))).length;
+  const returned = live.filter((s) => s.status === "returned" || isRefused(s) || (isReturned(s.nok_status) && !isDelivered(s.nok_status))).length;
   const failed = live.reduce((t, s) => t + failedAttempts(s), 0);
   const ignored = orders.filter((o) => ignoredWhatsApp(o, shipped)).length;
   const comments = orders.flatMap((o) => (o.comments ?? []).map((c) => ({ ...c, order: o.name, tone: commentTone(c.message) })))

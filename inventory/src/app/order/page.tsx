@@ -120,7 +120,7 @@ function OrderView() {
               <span className="text-[13px] font-semibold text-caramel">Open</span>
             </Link>
           ) : null}
-          {shipment?.nok_status && <p className="mt-2 text-sm text-taupe">Status ({shipment.courier || "courier"}): <span className="font-semibold text-ink">{courierLabel(shipment.nok_status)}</span>{shipment.nok_location ? ` · ${shipment.nok_location}` : ""}</p>}
+          {shipment?.nok_status && <p className="mt-2 text-sm text-taupe">Status ({shipment.courier || "courier"}): <span className="font-semibold text-ink">{courierLabel(shipment.nok_status, shipment.nok_location)}</span>{shipment.nok_location && !/^exception$/i.test(shipment.nok_status) ? ` · ${shipment.nok_location}` : ""}</p>}
           {shipment && trackingUrl(shipment.courier, shipment.tracking) && (
             <div className="mt-3 rounded-xl bg-sand/60 p-3">
               <p className="text-xs uppercase tracking-wide text-taupe">Order tracker</p>

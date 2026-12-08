@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { db, type Shipment } from "./db";
 import { alertStore } from "./alerts";
 import { lastPayday, stage } from "./settlement";
-import { isFailedAttempt } from "./courierStatus";
+import { isFailedAttempt, isRefused } from "./courierStatus";
 
 const isCourier = (s: Shipment) => /bosta/i.test(s.courier) && !!s.tracking;
 
@@ -33,6 +33,7 @@ function rawProblem(s: Shipment): string | null {
   const n = (s.nok_status ?? "").toLowerCase();
   if (/lost|damage/.test(n)) return s.nok_status!;
   if (/undeliver|pending|refus/.test(n)) return `${s.nok_status}: needs your answer to Bosta`;
+  if (isRefused(s)) return "Refused by customer: tell Bosta to return it or try again";
   if (isFailedAttempt(n)) return `${s.nok_status}: contact the customer`;
   if (isCourier(s) && !s.awb_path) return "No shipping label yet";
   if (isCourier(s) && !s.nok_status && Date.now() - new Date(s.created_at).getTime() > 3 * 3600_000) return "Bosta status not read yet";

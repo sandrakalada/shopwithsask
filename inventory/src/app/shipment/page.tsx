@@ -285,7 +285,7 @@ function ShipmentView({ id }: { id: string }) {
                               {i < shown.length - 1 && <span className={`absolute left-[7px] top-4 h-full w-0.5 ${shown[i + 1].done ? "bg-ink" : "bg-taupe/30"}`} aria-hidden />}
                               <span className={`relative mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 ${st.done ? "border-ink bg-ink" : "border-taupe/40 bg-white"} ${current ? "ring-4 ring-ink/15" : ""}`} aria-hidden />
                               <div className="min-w-0">
-                                <p className={st.done ? "font-semibold" : "text-taupe"}>{courierLabel(st.label)}</p>
+                                <p className={st.done ? "font-semibold" : "text-taupe"}>{courierLabel(st.label, current ? s.nok_location : null)}</p>
                                 {(st.time || st.place) && <p className="text-xs text-taupe">{[st.time && when(st.time), st.place].filter(Boolean).join(" · ")}</p>}
                               </div>
                             </li>
@@ -293,14 +293,14 @@ function ShipmentView({ id }: { id: string }) {
                         })}
                       </ol>
                     ) : (
-                      <p className="mt-1 font-semibold">{courierLabel(s.nok_status) ?? "Status not checked yet"}</p>
+                      <p className="mt-1 font-semibold">{courierLabel(s.nok_status, s.nok_location) ?? "Status not checked yet"}</p>
                     )}
                   </div>
                 )}
                 {replacement && (
                   <Link href={`/shipment?id=${replacement.id}`} className="mt-3 block rounded-xl bg-sand px-3 py-2 text-sm">
                     Replaced by <span className="font-semibold underline">{replacement.tracking || "a new shipment"}</span>
-                    <span className="text-taupe"> · {courierLabel(replacement.nok_status) ?? replacement.status}</span>
+                    <span className="text-taupe"> · {courierLabel(replacement.nok_status, replacement.nok_location) ?? replacement.status}</span>
                   </Link>
                 )}
                 {s.order_id && (
