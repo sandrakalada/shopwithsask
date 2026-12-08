@@ -189,6 +189,10 @@ function ShipmentView({ id }: { id: string }) {
   const router = useRouter();
   const s = useLiveQuery(async () => (await db.shipments.get(id)) ?? null, [id]);
   const order = useLiveQuery(async () => (s?.order_id ? (await db.orders.get(s.order_id)) ?? null : null), [s?.order_id]);
+  // cancelled shipment: the newer one for the same order that replaced it
+  const replacement = useLiveQuery(async () => (s?.status === "cancelled" && s.order_id
+    ? (await db.shipments.where("order_id").equals(s.order_id).toArray()).filter((x) => x.id !== s.id && x.status !== "cancelled" && x.created_at > s.created_at).sort((a, b) => b.created_at.localeCompare(a.created_at))[0] ?? null
+    : null), [s?.id, s?.status, s?.order_id]);
   const labelOrder = s ? (s.order_id && order === undefined ? undefined : order ?? shipmentAsOrder(s)) : undefined;
   const { label, offscreen, labelWaiting } = useShippingLabel(labelOrder, s);
   const [edit, setEdit] = useState(false);
@@ -292,6 +296,12 @@ function ShipmentView({ id }: { id: string }) {
                       <p className="mt-1 font-semibold">{courierLabel(s.nok_status) ?? "Status not checked yet"}</p>
                     )}
                   </div>
+                )}
+                {replacement && (
+                  <Link href={`/shipment?id=${replacement.id}`} className="mt-3 block rounded-xl bg-sand px-3 py-2 text-sm">
+                    Replaced by <span className="font-semibold underline">{replacement.tracking || "a new shipment"}</span>
+                    <span className="text-taupe"> · {courierLabel(replacement.nok_status) ?? replacement.status}</span>
+                  </Link>
                 )}
                 {s.order_id && (
                   <p className="mt-3 text-sm">
