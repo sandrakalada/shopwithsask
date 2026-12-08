@@ -929,3 +929,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - 7-day ad level (asked by owner): FB catalog 3,899 / 90 ATC / 19 purchases; IG catalog 1,714 / 48 / 11; retargeting 709 / 8 / 2. No losers by the 2x rule.
 - No product changes. Indigo Denim Hoop Earrings still not in catalog. Product set 164.
 - amount_spent 321,018 cents (about 1,790 of 5,000 left).
+
+## 2026-12-08 21:35 UTC check
+- Spend today: FB catalog 471 (9 ATC, 2 purchases), IG catalog 175 (2 ATC), retargeting 32 (paused).
+- New order #1486 1,095 Navy & White Chevron Striped Maxi Skirt (FB catalog, fb source). Today 3 orders, 2,635, all ads.
+- Many products bulk updated 19:58 UTC (not this session). Chevron Colorblock Windbreaker now 0 and shows out of stock in catalog. Indigo Denim Hoop Earrings still not in catalog.
+- Product set 164. amount_spent 336,223 cents (about 1,640 of 5,000 left).
