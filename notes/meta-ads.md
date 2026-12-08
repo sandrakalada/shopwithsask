@@ -910,3 +910,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-08 09:35 UTC check
 - Today so far: FB catalog 70 (5 ATC), IG catalog 35 (1 ATC), retargeting 20. No orders yet (11:35 Cairo). All ACTIVE, product set 168, no product changes. Limit used about 2,807 of 5,000.
 2026-12-08 daily report: Dec 7 Meta 841 EGP (FB catalog 542 / 2 pur; IG Stories+Reels 213 / 1 pur; Retarget 86 / 0 ATC, 3rd empty day). Meta 3 = Shopify 3 Meta-paid (3,150). Last 7 days Meta 6,321 EGP, Shopify Meta-paid 26 kept (34,609, ROAS 5.48) + 5 cancelled (16%); prior 7 days 17. Spending limit 2,852 of 5,000 used (~2.5 days). Nothing paused.
+2026-12-08 13:00 Cairo (owner 'Yes'): Retargeting campaign 52567266178720 PAUSED (3 days, 0 ATC, ~306 EGP); its 100/day moved to FB catalog campaign 52565506125320: 540 -> 640/day. Total live unchanged.
