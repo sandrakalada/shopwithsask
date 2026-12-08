@@ -14,9 +14,13 @@ import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
 import { Attempts, ScorePill } from "@/components/CustomerScore";
 import { phoneKey, useScoresByPhone } from "@/lib/customerScore";
+import { isFailedAttempt, isRefused } from "@/lib/courierStatus";
 
-type Filter = "active" | ShipmentStatus | "all";
-const FILTERS: [Filter, string][] = [["active", "Open"], ["ready", "Created"], ["picked_up", "In transit"], ["delivered", "Delivered"], ["returned", "Returned"], ["all", "All"]];
+type Filter = "active" | ShipmentStatus | "rescheduled" | "refused" | "all";
+const FILTERS: [Filter, string][] = [["active", "Open"], ["ready", "Created"], ["picked_up", "In transit"], ["rescheduled", "Rescheduled"], ["refused", "Refused"], ["delivered", "Delivered"], ["returned", "Returned"], ["all", "All"]];
+const isOpen = (s: { status: string }) => s.status === "ready" || s.status === "picked_up";
+const isResched = (s: { status: string; nok_status?: string | null; nok_location?: string | null }) => isOpen(s) && isFailedAttempt(s.nok_status) && !isRefused(s);
+const isRefusedOpen = (s: { status: string; nok_status?: string | null; nok_location?: string | null }) => isOpen(s) && isRefused(s);
 
 export default function ShipmentsPage() {
   const router = useRouter();
@@ -29,12 +33,18 @@ export default function ShipmentsPage() {
   const rows = useMemo(() => {
     const t = q.trim().toLowerCase();
     return (all ?? []).filter((s) => {
-      if (f === "active" && !(s.status === "ready" || s.status === "picked_up")) return false;
-      if (f !== "active" && f !== "all" && s.status !== f) return false;
+      if (f === "active" && !isOpen(s)) return false;
+      if (f === "rescheduled" && !isResched(s)) return false;
+      if (f === "refused" && !isRefusedOpen(s)) return false;
+      if (f !== "active" && f !== "all" && f !== "rescheduled" && f !== "refused" && s.status !== f) return false;
       if (!t) return true;
       return [s.tracking, s.order_name, s.recipient.name, s.recipient.phone].some((x) => (x ?? "").toLowerCase().includes(t));
     });
   }, [all, f, q]);
+  const counts = useMemo(() => ({
+    rescheduled: (all ?? []).filter(isResched).length,
+    refused: (all ?? []).filter(isRefusedOpen).length,
+  }), [all]);
   const toCollect = rows.filter((s) => s.status === "ready" || s.status === "picked_up").reduce((t, s) => t + s.cod_amount, 0);
 
   return (
@@ -52,7 +62,7 @@ export default function ShipmentsPage() {
         <input className="field" type="search" placeholder="Tracking, order, name or phone" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
           {FILTERS.map(([k, l]) => (
-            <button key={k} onClick={() => setF(k)} className={`chip ${f === k ? "chip-on" : ""}`}>{l}</button>
+            <button key={k} onClick={() => setF(k)} className={`chip ${f === k ? "chip-on" : ""}`}>{l}{(k === "rescheduled" || k === "refused") && counts[k] > 0 ? ` (${counts[k]})` : ""}</button>
           ))}
         </div>
         <p className="px-1 text-[13px] text-taupe">
