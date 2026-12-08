@@ -895,3 +895,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Today: FB catalog 484 (6 ATC, 2 purchases), IG catalog 185 (4 ATC, 1 purchase), retargeting 72. All ACTIVE, no issues.
 - Orders: 3, all from ads: #1481 960 Alexandria (FB cat), #1482 1,065 Obour (FB cat), #1483 Navy Boho Padded Jacket 1,125 Obour (IG cat). Total 3,150.
 - Product set 168; Navy Boho jacket sold out. Limit used about 2,577 of 5,000.
+
+## 2026-12-08 00:35 UTC check (account day Dec 7, 22:35)
+- Dec 7: FB catalog 534 (6 ATC, 2 purchases), IG catalog 210 (4 ATC, 1 purchase), retargeting 85. Total ~829.
+- Orders Dec 7: 3, all ads, 3,150 (FB cat 2 = 2,025; IG cat 1 = 1,125). No new since 18:49.
+- All ACTIVE. Product set 168. Updates since last check are stock edits only (images unchanged). Limit used about 2,669 of 5,000.
