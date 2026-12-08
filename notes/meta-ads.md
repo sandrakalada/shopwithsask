@@ -875,4 +875,38 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-07 09:35 UTC check
 - Today so far: FB catalog 100 (3 ATC), IG catalog 31, retargeting 15. No orders yet (11:35 Cairo). All ACTIVE, no issues. Product set 171, no product changes. Limit used about 1,985 of 5,000.
 - 2+ sizes proposal still awaiting owner's yes; nothing changed.
-2026-12-07 daily report: Dec 6 Meta 915 EGP (FB catalog 500 / 5 ATC / 0 pur; IG Stories+Reels 282 / 1 pur; Retarget 132 / 0 ATC / 0, second empty day). Shopify 1 Meta-paid (1,935); store 3 orders 4,460. Last 7 days Meta 6,299 EGP, Shopify Meta-paid 26 kept (36,499, ROAS 5.79) + 4 cancelled; prior 7 days 15. Spending limit 2,035 of 5,000 used (~3 days). Nothing paused.
+- Owner (Dec 7): no to 2+ sizes filter; "keep showing winter products". Product set stays as is (in stock, summer excluded).
+
+## 2026-12-07 12:35 UTC check
+- Today: FB catalog 183 (4 ATC), IG catalog 48, retargeting 29. Order #1481 Lace-Up Corset Top 960, Alexandria, direct (no utm). All ACTIVE. Product set 170. Limit used about 2,100 of 5,000.
+- 7-day Shopify attribution (Dec 1-7): FB catalog 18 orders ~20,460 on 3,814; IG catalog 8 orders ~11,874 on 1,619; retargeting 1 order 3,015 on 623. FB catalog has no orders since Dec 5 16:04 (~680 spent). Owner said no to 2+ sizes filter.
+
+## 2026-12-07 15:35 UTC check
+- Today: FB catalog 277 (5 ATC, 2 purchases), IG catalog 72, retargeting 39. All ACTIVE, no issues.
+- Orders: #1481 Lace-Up Corset Top 960 Alexandria (now attributed FB catalog, ig source); #1482 Asymmetric Black Ruffle Skirt 1,065 Obour (FB catalog). Both from ads.
+- Product set 168; sold-out Ruffle Skirt and Patchwork Jacket show out of stock. Denim Cherry Crossbody image (3024x4032) synced. Limit used about 2,227 of 5,000.
+
+## 2026-12-07 18:35 UTC check
+- Today: FB catalog 388 (6 ATC, 2 purchases), IG catalog 126 (2 ATC), retargeting 54. All ACTIVE, no issues.
+- Orders: 2, both FB catalog (#1481 960 Alexandria, #1482 1,065 Obour). No new since 13:36.
+- Product set 169. Heart Playing Card Handbag sold out; Purple Polka Dot skirt stock edit, image unchanged. Limit used about 2,407 of 5,000.
+
+## 2026-12-07 21:35 UTC check
+- Today: FB catalog 484 (6 ATC, 2 purchases), IG catalog 185 (4 ATC, 1 purchase), retargeting 72. All ACTIVE, no issues.
+- Orders: 3, all from ads: #1481 960 Alexandria (FB cat), #1482 1,065 Obour (FB cat), #1483 Navy Boho Padded Jacket 1,125 Obour (IG cat). Total 3,150.
+- Product set 168; Navy Boho jacket sold out. Limit used about 2,577 of 5,000.
+
+## 2026-12-08 00:35 UTC check (account day Dec 7, 22:35)
+- Dec 7: FB catalog 534 (6 ATC, 2 purchases), IG catalog 210 (4 ATC, 1 purchase), retargeting 85. Total ~829.
+- Orders Dec 7: 3, all ads, 3,150 (FB cat 2 = 2,025; IG cat 1 = 1,125). No new since 18:49.
+- All ACTIVE. Product set 168. Updates since last check are stock edits only (images unchanged). Limit used about 2,669 of 5,000.
+
+## 2026-12-08 03:35 UTC check
+- Dec 7 final ~829 spend, 3 orders / 3,150 all from ads. Dec 8 so far (night): ~4 spent, no orders. All ACTIVE, product set 168, no product changes. Limit used about 2,684 of 5,000.
+
+## 2026-12-08 06:35 UTC check
+- Today so far: FB catalog 21, IG catalog 10 (1 ATC), retargeting 3. No orders yet (8:35 Cairo). All ACTIVE, product set 168, no product changes. Limit used about 2,714 of 5,000.
+
+## 2026-12-08 09:35 UTC check
+- Today so far: FB catalog 70 (5 ATC), IG catalog 35 (1 ATC), retargeting 20. No orders yet (11:35 Cairo). All ACTIVE, product set 168, no product changes. Limit used about 2,807 of 5,000.
+2026-12-08 daily report: Dec 7 Meta 841 EGP (FB catalog 542 / 2 pur; IG Stories+Reels 213 / 1 pur; Retarget 86 / 0 ATC, 3rd empty day). Meta 3 = Shopify 3 Meta-paid (3,150). Last 7 days Meta 6,321 EGP, Shopify Meta-paid 26 kept (34,609, ROAS 5.48) + 5 cancelled (16%); prior 7 days 17. Spending limit 2,852 of 5,000 used (~2.5 days). Nothing paused.
