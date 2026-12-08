@@ -916,3 +916,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Orders today: #1484 1,135 Denim Mini Skirt with Lace Hem (retargeting, Cairo); #1485 405 Red Pomegranate Stud Earrings (FB catalog). Both now sold out, catalog shows out of stock.
 - New product Indigo Denim Hoop Earrings (updated 10:32) not yet in catalog; image 900x1200.
 - Product set 164. amount_spent 294,798 cents (about 2,052 of 5,000 left).
+
+## 2026-12-08 15:35 UTC check
+- Spend today: FB catalog 258 (7 ATC, 1 purchase), IG catalog 99 (1 ATC), retargeting 31 (campaign still paused since 10:55 UTC, not by this session).
+- No new orders since #1485. Today 2 orders, 1,540, both ads.
+- No product changes since 10:32. Indigo Denim Hoop Earrings still not in catalog (900x1200 image, 1 in stock).
+- Product set 164. amount_spent 307,036 cents (about 1,930 of 5,000 left).
