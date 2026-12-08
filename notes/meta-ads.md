@@ -922,3 +922,10 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - No new orders since #1485. Today 2 orders, 1,540, both ads.
 - No product changes since 10:32. Indigo Denim Hoop Earrings still not in catalog (900x1200 image, 1 in stock).
 - Product set 164. amount_spent 307,036 cents (about 1,930 of 5,000 left).
+
+## 2026-12-08 18:35 UTC check
+- Spend today: FB catalog 359 (7 ATC, 1 purchase), IG catalog 134 (2 ATC), retargeting 32 (paused since 10:55 UTC).
+- No new orders. Today 2 orders, 1,540, both ads.
+- 7-day ad level (asked by owner): FB catalog 3,899 / 90 ATC / 19 purchases; IG catalog 1,714 / 48 / 11; retargeting 709 / 8 / 2. No losers by the 2x rule.
+- No product changes. Indigo Denim Hoop Earrings still not in catalog. Product set 164.
+- amount_spent 321,018 cents (about 1,790 of 5,000 left).
