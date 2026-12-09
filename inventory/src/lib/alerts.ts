@@ -84,6 +84,28 @@ export function unlockSound() {
   } catch {}
 }
 
+/** Scanner beep: a clear "beep" when a code is read, a low buzz when it is not found. Uses the shared, tap-unlocked audio. */
+export function scanBeep(ok: boolean) {
+  try {
+    navigator.vibrate?.(ok ? 60 : [90, 60, 90]);
+    ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    if (ctx.state === "suspended") void ctx.resume();
+    const t = ctx.currentTime + 0.01;
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = ok ? "square" : "sawtooth";
+    o.frequency.value = ok ? 1800 : 220;
+    const len = ok ? 0.12 : 0.3;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(ok ? 0.25 : 0.2, t + 0.01);
+    g.gain.setValueAtTime(ok ? 0.25 : 0.2, t + len - 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g).connect(ctx.destination);
+    o.start(t);
+    o.stop(t + len + 0.02);
+  } catch {}
+}
+
 /** Delivered: a short happy tune. iPhone only plays sound after a tap, so it waits for the first tap if needed. */
 function celebrate() {
   try {

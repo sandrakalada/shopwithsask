@@ -9,6 +9,7 @@ import { db, type Product, type Reason, type Variant } from "@/lib/db";
 import { findAllByCode, variantLabel } from "@/lib/stock";
 import { pending } from "@/lib/pending";
 import Scanner from "@/components/Scanner";
+import { scanBeep } from "@/lib/alerts";
 import { AdjustSheet, Header, QtyPill, Thumb, Toast } from "@/components/ui";
 
 type Mode = "lookup" | "receive" | "sale" | "return" | "count";
@@ -20,20 +21,7 @@ const MODES: { value: Mode; label: string; hint: string }[] = [
   { value: "count", label: "Count", hint: "Scan, then enter what is on the shelf" },
 ];
 
-function beep(ok: boolean) {
-  try {
-    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new Ctx();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.frequency.value = ok ? 1100 : 300;
-    g.gain.value = 0.08;
-    o.connect(g).connect(ctx.destination);
-    o.start();
-    o.stop(ctx.currentTime + (ok ? 0.08 : 0.25));
-    navigator.vibrate?.(ok ? 40 : [80, 60, 80]);
-  } catch {}
-}
+const beep = scanBeep;
 
 export default function ScanPage() {
   const router = useRouter();
