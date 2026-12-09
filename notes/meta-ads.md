@@ -909,5 +909,52 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## 2026-12-08 09:35 UTC check
 - Today so far: FB catalog 70 (5 ATC), IG catalog 35 (1 ATC), retargeting 20. No orders yet (11:35 Cairo). All ACTIVE, product set 168, no product changes. Limit used about 2,807 of 5,000.
-2026-12-08 daily report: Dec 7 Meta 841 EGP (FB catalog 542 / 2 pur; IG Stories+Reels 213 / 1 pur; Retarget 86 / 0 ATC, 3rd empty day). Meta 3 = Shopify 3 Meta-paid (3,150). Last 7 days Meta 6,321 EGP, Shopify Meta-paid 26 kept (34,609, ROAS 5.48) + 5 cancelled (16%); prior 7 days 17. Spending limit 2,852 of 5,000 used (~2.5 days). Nothing paused.
-2026-12-08 13:00 Cairo (owner 'Yes'): Retargeting campaign 52567266178720 PAUSED (3 days, 0 ATC, ~306 EGP); its 100/day moved to FB catalog campaign 52565506125320: 540 -> 640/day. Total live unchanged.
+
+## 2026-12-08 12:35 UTC check
+- Spend today: FB catalog 155 (7 ATC, 1 purchase), IG catalog 81 (1 ATC), retargeting 31 (2 ATC, 1 purchase).
+- Retargeting campaign 52567266178720 found PAUSED, updated 10:55 UTC (not by this session; presumably the owner). Left as is.
+- Orders today: #1484 1,135 Denim Mini Skirt with Lace Hem (retargeting, Cairo); #1485 405 Red Pomegranate Stud Earrings (FB catalog). Both now sold out, catalog shows out of stock.
+- New product Indigo Denim Hoop Earrings (updated 10:32) not yet in catalog; image 900x1200.
+- Product set 164. amount_spent 294,798 cents (about 2,052 of 5,000 left).
+
+## 2026-12-08 15:35 UTC check
+- Spend today: FB catalog 258 (7 ATC, 1 purchase), IG catalog 99 (1 ATC), retargeting 31 (campaign still paused since 10:55 UTC, not by this session).
+- No new orders since #1485. Today 2 orders, 1,540, both ads.
+- No product changes since 10:32. Indigo Denim Hoop Earrings still not in catalog (900x1200 image, 1 in stock).
+- Product set 164. amount_spent 307,036 cents (about 1,930 of 5,000 left).
+
+## 2026-12-08 18:35 UTC check
+- Spend today: FB catalog 359 (7 ATC, 1 purchase), IG catalog 134 (2 ATC), retargeting 32 (paused since 10:55 UTC).
+- No new orders. Today 2 orders, 1,540, both ads.
+- 7-day ad level (asked by owner): FB catalog 3,899 / 90 ATC / 19 purchases; IG catalog 1,714 / 48 / 11; retargeting 709 / 8 / 2. No losers by the 2x rule.
+- No product changes. Indigo Denim Hoop Earrings still not in catalog. Product set 164.
+- amount_spent 321,018 cents (about 1,790 of 5,000 left).
+
+## 2026-12-08 21:35 UTC check
+- Spend today: FB catalog 471 (9 ATC, 2 purchases), IG catalog 175 (2 ATC), retargeting 32 (paused).
+- New order #1486 1,095 Navy & White Chevron Striped Maxi Skirt (FB catalog, fb source). Today 3 orders, 2,635, all ads.
+- Many products bulk updated 19:58 UTC (not this session). Chevron Colorblock Windbreaker now 0 and shows out of stock in catalog. Indigo Denim Hoop Earrings still not in catalog.
+- Product set 164. amount_spent 336,223 cents (about 1,640 of 5,000 left).
+
+## 2026-12-09 00:35 UTC check (account day Dec 8, near close)
+- Spend Dec 8: FB catalog 551 (9 ATC, 2 purchases), IG catalog 217 (2 ATC), retargeting 32 (paused since 10:55 UTC). Total about 800.
+- No new orders. Dec 8 total 3 orders, 2,635, all ads (#1484 RT, #1485 and #1486 FB catalog).
+- No product changes since 19:58. Product set 164.
+- amount_spent 348,430 cents (about 1,515 of 5,000 left; reminded owner).
+
+## 2026-12-09 03:35 UTC check
+- New account day started 02:00 UTC: FB catalog 5.6, IG catalog 1.4, retargeting paused. No orders on Dec 9 yet.
+- No product changes. Product set 164.
+- amount_spent 352,568 of 500,000 cents (about 1,475 left, under the 1,500 reminder line).
+
+## 2026-12-09 06:35 UTC check
+- Spend today: FB catalog 48, IG catalog 40, retargeting paused. No ATC, no orders yet.
+- No product changes. Product set 164.
+- amount_spent 360,700 of 500,000 cents (about 1,390 left; reminded owner).
+
+## 2026-12-09 09:35 UTC check
+- Spend today: FB catalog 171 (3 ATC, 1 purchase), IG catalog 97 (2 ATC, 1 purchase), retargeting paused.
+- Orders today: #1487 1,135 Light Blue Formal Shirt with Tie (IG catalog, Dar Misr); #1488 1,625 Black Gold Napoleon Braid Jacket (FB catalog, Fifth Settlement). 2,760, all ads.
+- Sold-out sizes show out of stock in catalog. Product set 161 (from 164). Indigo Denim Hoop Earrings still not in catalog.
+- amount_spent 378,657 of 500,000 cents (about 1,215 left; reminded owner).
+2026-12-09 daily report: Dec 8 Meta 838 EGP (FB catalog 578 / 2 pur; IG Stories+Reels 229 / 0; Retarget 32 / 1 pur before pause). Meta 3 = Shopify 3 Meta-paid (2,635). Last 7 days Meta 6,328 EGP, Shopify Meta-paid 26 kept (34,169, ROAS 5.40) + 4 cancelled; prior 7 days 18. Spending limit 3,852 of 5,000 used (~1 day left). Nothing paused.
