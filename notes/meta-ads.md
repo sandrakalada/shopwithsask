@@ -946,3 +946,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - New account day started 02:00 UTC: FB catalog 5.6, IG catalog 1.4, retargeting paused. No orders on Dec 9 yet.
 - No product changes. Product set 164.
 - amount_spent 352,568 of 500,000 cents (about 1,475 left, under the 1,500 reminder line).
+
+## 2026-12-09 06:35 UTC check
+- Spend today: FB catalog 48, IG catalog 40, retargeting paused. No ATC, no orders yet.
+- No product changes. Product set 164.
+- amount_spent 360,700 of 500,000 cents (about 1,390 left; reminded owner).
