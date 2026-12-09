@@ -14,7 +14,7 @@ import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
 import { Attempts, ScorePill } from "@/components/CustomerScore";
 import { phoneKey, useScoresByPhone } from "@/lib/customerScore";
-import { isFailedAttempt, isRefused } from "@/lib/courierStatus";
+import { isDelivered, isFailedAttempt, isRefused, isReturned } from "@/lib/courierStatus";
 
 type Filter = "active" | ShipmentStatus | "rescheduled" | "refused" | "all";
 const FILTERS: [Filter, string][] = [["active", "Open"], ["ready", "Created"], ["picked_up", "In transit"], ["rescheduled", "Rescheduled"], ["refused", "Refused"], ["delivered", "Delivered"], ["returned", "Returned"], ["all", "All"]];
@@ -59,6 +59,7 @@ export default function ShipmentsPage() {
   const r = useMemo(() => range(period, from, to), [period, from, to]);
   const inR = (iso?: string | null) => !r || (!!iso && new Date(iso).getTime() >= r[0] && new Date(iso).getTime() < r[1]);
   const matches = (s: Shipment, k: Filter) => {
+    if (k === "rescheduled" && (!isOpen(s) || isDelivered(s.nok_status) || isReturned(s.nok_status))) return false; // only ones still waiting for delivery
     if (k === "refused" || k === "rescheduled") return events(s, k).some((e) => inR(e.at));
     if (!inR(s.created_at)) return false;
     if (k === "active") return isOpen(s);
