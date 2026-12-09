@@ -3,13 +3,13 @@
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { db, type Product, type Reason, type Variant } from "@/lib/db";
 import { findAllByCode, variantLabel } from "@/lib/stock";
 import { pending } from "@/lib/pending";
 import Scanner from "@/components/Scanner";
-import { scanBeep } from "@/lib/alerts";
+import { scanBeep, unlockSound } from "@/lib/alerts";
 import { AdjustSheet, Header, QtyPill, Thumb, Toast } from "@/components/ui";
 
 type Mode = "lookup" | "receive" | "sale" | "return" | "count";
@@ -24,6 +24,12 @@ const MODES: { value: Mode; label: string; hint: string }[] = [
 const beep = scanBeep;
 
 export default function ScanPage() {
+  // iPhone plays sound only after a tap: any tap on this page unlocks the beep
+  useEffect(() => {
+    unlockSound();
+    window.addEventListener("pointerdown", unlockSound, { passive: true });
+    return () => window.removeEventListener("pointerdown", unlockSound);
+  }, []);
   const router = useRouter();
   const [mode, setMode] = useSaved<Mode>("scan-mode", "lookup");
   const [found, setFound] = useState<{ v: Variant; p?: Product } | null>(null);
