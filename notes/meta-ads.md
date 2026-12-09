@@ -963,3 +963,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - New orders: #1489 1,335 Black Cream Floral Western Jacket (FB catalog, Cairo); #1490 1,235 Navy Floral Embroidered Jacket (no utm, Obour). Today 4 orders, 5,330 (3 ads).
 - Both jackets now 0 stock. Product set 159.
 - amount_spent 395,025 of 500,000 cents (about 1,050 left; reminded owner).
+
+## 2026-12-09 15:35 UTC check
+- Spend today: FB catalog 356 (13 ATC, 3 purchases), IG catalog 170 (2 ATC, 1 purchase), retargeting paused.
+- No new orders since 11:52. Today 4 orders, 5,330 (3 ads).
+- No product changes. Product set 159.
+- amount_spent 404,170 of 500,000 cents (about 960 left; reminded owner).
