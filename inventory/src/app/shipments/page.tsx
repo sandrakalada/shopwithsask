@@ -9,7 +9,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Shipment, type ShipmentStatus } from "@/lib/db";
 import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
-import { STATUS_TONE, statusText, statusTone } from "@/lib/shipments";
+import { STATUS_TONE, refusedReturning, statusText, statusTone } from "@/lib/shipments";
 import ShippingProblems from "@/components/ShippingProblems";
 import { FLAG, shipmentProblem } from "@/lib/problems";
 import { Attempts, ScorePill } from "@/components/CustomerScore";
@@ -63,6 +63,7 @@ export default function ShipmentsPage() {
     if (k === "refused" || k === "rescheduled") return events(s, k).some((e) => inR(e.at));
     if (!inR(s.created_at)) return false;
     if (k === "active") return isOpen(s);
+    if (k === "picked_up") return s.status === "picked_up" && !refusedReturning(s);
     return k === "all" || s.status === k;
   };
   const rows = useMemo(() => {
