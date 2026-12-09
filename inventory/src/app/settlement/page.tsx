@@ -11,7 +11,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { BOSTA_BUNDLE, BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, bostaPaidTotal, BOSTA_OPEN_PACKAGE, BOSTA_ZONES, isBosta, VAT, BOSTA_TRANSFER_FEE, lastPayday, nextPayday, settle } from "@/lib/settlement";
+import { BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_INSURANCE, BOSTA_L_EXTRA, bostaPaidTotal, BOSTA_OPEN_PACKAGE, BOSTA_XL_EXTRA, BOSTA_ZONES, isBosta, VAT, BOSTA_TRANSFER_FEE, lastPayday, nextPayday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean; prepaid: number };
 
@@ -33,7 +33,7 @@ function Dates({ r }: { r: Shipment }) {
 const money = (n: number) => `${n < 0 ? "-" : ""}${egp(Math.abs(n))}`;
 
 const GROUPS: { key: string; title: string; note: string; test: (r: Row) => boolean }[] = [
-  { key: "transfer", title: "In the next transfer", note: "Delivered, cash collected. Fees come out of your Bosta balance first; only fees above it are taken from the cash.", test: (r) => r.stage === "transfer" || (r.stage === "returned" && !r.deducted) },
+  { key: "transfer", title: "In the next transfer", note: "Delivered, cash collected. Shipping is paid by your Bosta bundle; insurance, open package, 1% collection above 2,000 and VAT come out of the cash.", test: (r) => r.stage === "transfer" || (r.stage === "returned" && !r.deducted) },
   { key: "on_way", title: "On the way", note: "If delivered, this is what you will get.", test: (r) => r.stage === "on_way" },
   { key: "settled", title: "Paid to you", note: "Settled by the shipping company.", test: (r) => r.stage === "settled" || (r.stage === "returned" && r.deducted) },
   { key: "lost", title: "Lost or damaged", note: "Follow up with the shipping company.", test: (r) => r.stage === "lost" },
@@ -48,17 +48,24 @@ export default function SettlementPage() {
 
   const rows = useMemo<Row[]>(() => {
     const lm = lastPayday().getTime();
-    // fees come out of the prepaid Bosta balance first (oldest shipment first), so the cash comes in full until it runs out
+    // shipping is paid by the prepaid Bosta bundle (oldest shipment first); the small fees always come out of the cash
     let balance = bostaPaidTotal();
     return (ships ?? [])
       .filter((s) => isBosta(s) && !!s.tracking && s.status !== "cancelled")
       .sort((a, b) => a.created_at.localeCompare(b.created_at))
       .map((s) => {
         const r = settle(s);
-        const prepaid = Math.max(0, Math.min(r.fee, balance));
+        let fee = r.fee, net = r.net, prepaid: number;
+        if (r.exact) prepaid = r.bundle; // Bosta's real figures: net is what it deposited
+        else {
+          prepaid = Math.max(0, Math.min(r.shipping, balance));
+          const extra = (r.shipping - prepaid) * (1 + VAT); // bundle used up: shipping + VAT comes out of the cash
+          fee += extra; net -= extra;
+        }
         balance -= prepaid;
         const changed = new Date(s.updated_at).getTime();
-        return { ...s, ...r, net: r.net + prepaid, prepaid, deducted: r.stage === "returned" && changed < lm, overdue: r.stage === "transfer" && changed < lm };
+        const del = deliveredAt(s);
+        return { ...s, ...r, fee, net, prepaid, deducted: r.stage === "returned" && changed < lm, overdue: r.stage === "transfer" && !r.exact && !!del && Date.now() - new Date(del).getTime() > 3 * 864e5 };
       })
       .sort((a, b) => b.created_at.localeCompare(a.created_at));
   }, [ships]);
@@ -66,7 +73,10 @@ export default function SettlementPage() {
   const next = nextPayday();
   const isToday = next.toDateString() === new Date().toDateString();
   const sum = (f: (r: Row) => boolean, k: "net" | "cod" | "fee") => rows.filter(f).reduce((t, r) => t + r[k], 0);
-  const transferRaw = sum(GROUPS[0].test, "net");
+  // next Wednesday pays the cycles Bosta deposited at least a week before
+  const transferRaw = rows.filter((r) => r.stage === "transfer" && r.payDate && new Date(r.payDate).toDateString() === next.toDateString()).reduce((t, r) => t + r.net, 0);
+  const notDeposited = rows.filter((r) => r.stage === "transfer" && !r.exact);
+  const laterDeposited = rows.filter((r) => r.stage === "transfer" && r.payDate && new Date(r.payDate).toDateString() !== next.toDateString());
   // Bosta takes 25 EGP for each weekly transfer
   const transfer = transferRaw !== 0 ? transferRaw - BOSTA_TRANSFER_FEE : 0;
   const onWay = sum(GROUPS[1].test, "net");
@@ -81,6 +91,7 @@ export default function SettlementPage() {
   const inMonth = (r: Row) => { const d = new Date(r.created_at); return d >= start && d < end; };
   const mRows = rows.filter(inMonth);
   const mFees = mRows.reduce((t, r) => t + r.fee, 0);
+  const mBundle = mRows.reduce((t, r) => t + r.prepaid, 0);
   const mPaid = mRows.filter(GROUPS[2].test).reduce((t, r) => t + r.net, 0);
   const delivered = mRows.filter((r) => r.stage === "transfer" || r.stage === "settled").length;
   const returned = mRows.filter((r) => r.stage === "returned").length;
@@ -93,21 +104,28 @@ export default function SettlementPage() {
         <section className="card p-4">
           <p className="text-xs uppercase tracking-wide text-taupe">Expected cash with shipping companies</p>
           <p className="mt-1 text-[32px] font-bold tracking-tight">{money(withCompany)}</p>
-          <p className="text-sm text-taupe">Fees above your Bosta balance taken off, from {holding.length} order{holding.length === 1 ? "" : "s"} still with the shipping company ({egp(withCompanyCod)} cash to collect).</p>
+          <p className="text-sm text-taupe">Bosta fees taken off, from {holding.length} order{holding.length === 1 ? "" : "s"} still with the shipping company ({egp(withCompanyCod)} cash to collect).</p>
           <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-3 text-sm">
             <div>
               <p className="text-xs text-taupe">Next transfer {isToday ? "today" : day(next)}</p>
               <p className="font-semibold">{money(transfer)}</p>
-              <p className="text-xs text-taupe">delivered orders, every Wednesday, after the {BOSTA_TRANSFER_FEE} EGP transfer fee</p>
+              <p className="text-xs text-taupe">cash Bosta deposited a week before, after the {BOSTA_TRANSFER_FEE} EGP transfer fee</p>
             </div>
             <div>
               <p className="text-xs text-taupe">On the way</p>
               <p className="font-semibold">{money(onWay)}</p>
               <p className="text-xs text-taupe">if all are delivered</p>
             </div>
+            {(notDeposited.length > 0 || laterDeposited.length > 0) && (
+              <div className="col-span-2">
+                <p className="text-xs text-taupe">Delivered, in a later transfer</p>
+                <p className="font-semibold">{money([...notDeposited, ...laterDeposited].reduce((t, r) => t + r.net, 0))}</p>
+                <p className="text-xs text-taupe">{laterDeposited.length ? `${laterDeposited.length} deposited by Bosta` : ""}{laterDeposited.length && notDeposited.length ? " · " : ""}{notDeposited.length ? `${notDeposited.length} not deposited yet (estimate)` : ""}</p>
+              </div>
+            )}
             {sum((r) => r.overdue, "net") !== 0 && (
               <div className="col-span-2">
-                <p className="text-xs text-taupe">Overdue from last Wednesday</p>
+                <p className="text-xs text-taupe">Delivered over 3 days ago, Bosta has not deposited it yet</p>
                 <p className="font-semibold text-danger">{money(sum((r) => r.overdue, "net"))}</p>
               </div>
             )}
@@ -116,15 +134,15 @@ export default function SettlementPage() {
 
         {rows.length > 0 && (() => {
           const paid = bostaPaidTotal();
-          const used = rows.reduce((t, r) => t + r.fee, 0);
+          const used = rows.reduce((t, r) => t + r.prepaid, 0);
           const left = paid - used;
           return (
             <section className="card p-4">
-              <p className="text-xs uppercase tracking-wide text-taupe">Bosta balance</p>
-              <p className="mt-1 text-xs text-taupe">Already paid to Bosta. Fees come out of this, so delivered cash is transferred in full while there is balance left.</p>
+              <p className="text-xs uppercase tracking-wide text-taupe">Bosta shipping bundle</p>
+              <p className="mt-1 text-xs text-taupe">Already paid to Bosta. It pays the shipping price of each order (shown as EGP 0 in Bosta); the small fees still come out of the cash.</p>
               <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
                 <div><p className="text-xs text-taupe">Paid</p><p className="font-semibold">{egp(paid)}</p></div>
-                <div><p className="text-xs text-taupe">Fees used</p><p className="font-semibold">{egp(Math.round(used * 100) / 100)}</p></div>
+                <div><p className="text-xs text-taupe">Shipping used</p><p className="font-semibold">{egp(Math.round(used * 100) / 100)}</p></div>
                 <div><p className="text-xs text-taupe">Left</p><p className={`font-semibold ${left < 0 ? "text-danger" : "text-success"}`}>{egp(Math.round(left * 100) / 100)}</p></div>
               </div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className={`h-full ${left < 0 ? "bg-danger" : "bg-success"}`} style={{ width: `${Math.min(100, (used / paid) * 100)}%` }} /></div>
@@ -151,7 +169,7 @@ export default function SettlementPage() {
                         <p className="flex items-center gap-1.5 text-sm font-semibold">{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
                         <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-taupe">
                           <span className={`rounded-full px-2 py-0.5 font-semibold ${STATUS_TONE[r.status]}`}>{courierLabel(r.nok_status, r.nok_location) ?? "Status not read yet"}</span>
-                          <span>{r.zoneLabel} · COD {egp(r.cod)} · fee {egp(r.fee)}{r.prepaid >= r.fee && r.fee > 0 ? " (paid from balance)" : r.prepaid > 0 ? ` (${egp(r.prepaid)} from balance)` : ""}</span>
+                          <span>{r.zoneLabel}{r.size ? ` · ${r.size}` : ""} · COD {egp(r.cod)} · fees {egp(r.fee)}{r.prepaid > 0 ? ` · shipping ${egp(r.prepaid)} from bundle` : ""}{r.exact ? " · Bosta figures" : " · estimate"}</span>
                         </p>
                         <Dates r={r} />
                         {r.nok_checked_at && <p className="text-[11px] text-faint">checked {new Date(r.nok_checked_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>}
@@ -164,7 +182,7 @@ export default function SettlementPage() {
               </ul>
               <details className="group/p border-t border-line px-4 py-2 text-sm">
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{(BOSTA_BUNDLE ? `Bosta bundle: ${BOSTA_BUNDLE} EGP per shipment` : `Bosta prices (small & medium, + ${Math.round(VAT * 100)}% VAT)`)}</span>
+                  <span className="text-xs font-semibold tracking-wide text-taupe uppercase">{`Bosta shipping prices (small & medium, before ${Math.round(VAT * 100)}% VAT)`}</span>
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-taupe transition-transform group-open/p:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
                 </summary>
                   <>
@@ -176,7 +194,7 @@ export default function SettlementPage() {
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-2 pb-2 text-xs text-taupe">{BOSTA_BUNDLE ? `Starter bundle: 2,000 EGP for 20 shipments, so every shipment costs you ${BOSTA_BUNDLE} EGP in any area, delivered or returned. The list above is Bosta's normal price without the bundle.` : `Delivered: deliver fee + ${BOSTA_OPEN_PACKAGE} EGP open package, plus 1% of the cash above ${BOSTA_COD_FREE.toLocaleString("en-US")} EGP, all + VAT. Refused or not delivered: return to origin fee + VAT. Customer return: return fee + VAT. FlexShip: if the customer opens and refuses, she pays ${BOSTA_FLEX_FEE} EGP and Bosta keeps ${BOSTA_FLEX_CUT}. Fees come out of the balance you already paid Bosta (${bostaPaidTotal().toLocaleString("en-US")} EGP so far).`}</p>
+                    <p className="mt-2 pb-2 text-xs text-taupe">{`Large parcels + ${BOSTA_L_EXTRA} EGP shipping, X-Large + ${BOSTA_XL_EXTRA}. Shipping is paid by your prepaid bundle (${bostaPaidTotal().toLocaleString("en-US")} EGP so far); after it runs out it is taken from the cash + VAT. Every delivered order also pays, from the cash: insurance ${BOSTA_INSURANCE} EGP + open package ${BOSTA_OPEN_PACKAGE} EGP + 1% of the cash above ${BOSTA_COD_FREE.toLocaleString("en-US")} EGP, then + VAT on those. FlexShip: if the customer opens and refuses, she pays ${BOSTA_FLEX_FEE} EGP and Bosta keeps ${BOSTA_FLEX_CUT}. Once Bosta deposits an order, the app uses Bosta's own numbers.`}</p>
                   </>
               </details>
             </details>
@@ -191,7 +209,7 @@ export default function SettlementPage() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-3 text-sm lg:grid-cols-4">
             <div><p className="text-xs text-taupe">Shipments</p><p className="font-semibold">{mRows.length}</p></div>
-            <div><p className="text-xs text-taupe">Shipping fees (incl. VAT)</p><p className="font-semibold">{egp(mFees)}</p></div>
+            <div><p className="text-xs text-taupe">Bosta fees from cash</p><p className="font-semibold">{egp(Math.round(mFees * 100) / 100)}</p><p className="text-[11px] text-taupe">+ {egp(Math.round(mBundle))} shipping from bundle</p></div>
             <div><p className="text-xs text-taupe">Paid to you</p><p className="font-semibold">{money(mPaid)}</p></div>
             <div><p className="text-xs text-taupe">Success rate</p><p className="font-semibold">{rate === null ? "–" : `${rate}%`}</p></div>
           </div>
@@ -200,12 +218,13 @@ export default function SettlementPage() {
         {(() => {
           const sel = rows.filter((r) => { const d = isoDay(r.created_at); return d >= from && d <= to; });
           function download() {
-            const head = ["Order", "Tracking", "Courier", "Customer", "Phone", "City", "Address", "Zone", "Created", "Picked up", "Delivered", "Returned", "Courier status", "Attempts", "Settlement", "Cash to collect (EGP)", "Bosta fee incl. VAT (EGP)", "Paid from balance (EGP)", "Net to you (EGP)"];
+            const head = ["Order", "Tracking", "Courier", "Customer", "Phone", "City", "Address", "Zone", "Created", "Picked up", "Delivered", "Returned", "Courier status", "Attempts", "Settlement", "Cash to collect (EGP)", "Parcel size", "Bosta fees from cash incl. VAT (EGP)", "Shipping paid by bundle (EGP)", "Net to you (EGP)", "Deposited by Bosta", "Paid out on", "Figures"];
             const lines = sel.slice().reverse().map((r) => [
               r.order_name ?? "", r.tracking, r.courier, r.recipient.name ?? "", r.recipient.phone ?? "", r.recipient.province || r.recipient.city || "",
               [r.recipient.address1, r.recipient.address2, r.recipient.city].filter(Boolean).join(", "), r.zoneLabel,
               isoDay(r.created_at), isoDay(pickedAt(r)), isoDay(deliveredAt(r)), isoDay(returnedAt(r)), courierLabel(r.nok_status, r.nok_location) ?? r.nok_status ?? "",
-              String(r.attempts ?? 0), STAGE[r.stage] ?? r.stage, String(r.cod), String(Math.round(r.fee * 100) / 100), String(Math.round(r.prepaid * 100) / 100), String(Math.round(r.net * 100) / 100),
+              String(r.attempts ?? 0), STAGE[r.stage] ?? r.stage, String(r.cod), r.size ?? "", String(Math.round(r.fee * 100) / 100), String(Math.round(r.prepaid * 100) / 100), String(Math.round(r.net * 100) / 100),
+              isoDay(r.depositedAt), isoDay(r.payDate), r.exact ? "Bosta" : "Estimate",
             ]);
             const csv = [head, ...lines].map((l) => l.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
             const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
@@ -245,7 +264,7 @@ export default function SettlementPage() {
                         <p className="flex items-center gap-1.5 text-sm font-semibold">{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
                         {settlementProblem(r) && <p className="text-xs font-semibold text-danger">{settlementProblem(r)}</p>}
                         <p className="text-xs text-taupe">
-                          {[courierLabel(r.nok_status, r.nok_location) ?? "Not checked yet", r.zoneLabel, r.stage === "returned" ? `return fee ${egp(r.fee)}` : `COD ${egp(r.cod)} · fee ${egp(r.fee)}`, r.overdue ? "overdue" : ""].filter(Boolean).join(" · ")}
+                          {[courierLabel(r.nok_status, r.nok_location) ?? "Not checked yet", r.zoneLabel, r.stage === "returned" ? `return ${egp(r.shipping)} from bundle` : `COD ${egp(r.cod)} · fees ${egp(r.fee)}`, r.payDate ? `paid out ${short(r.payDate)}` : "", r.overdue ? "overdue" : ""].filter(Boolean).join(" · ")}
                         </p>
                         <Dates r={r} />
                       </div>

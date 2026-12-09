@@ -1,5 +1,6 @@
 // Bosta shows "Exception" when a delivery run fails; this reads Bosta's reason (e.g. "Cancellation - product issue" = refused)
 // into shipments.nok_location so the app can say what happened, and alerts once per new reason. Cron hourly.
+// Also saves Bosta's real money figures (wallet.cashCycle) into shipments.bosta_wallet once the cash is deposited.
 // Every exception is also kept in shipments.exceptions [{at, reason, kind}] so history survives after the shipment moves on.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -24,10 +25,24 @@ Deno.serve(async (req) => {
   if (!CRON_SECRET || (req.headers.get("x-cron-secret") ?? "") !== CRON_SECRET) return json({ error: "not allowed" }, 401);
   try {
     const { data: rows, error } = await admin.from("shipments")
-      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions")
+      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet")
       .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 60 * 864e5).toISOString());
     if (error) throw error;
-    let set = 0;
+    let set = 0, wallets = 0;
+    const NUM = ["cod", "bosta_fees", "shipping_fees", "bundle_discount", "collection_fees", "insurance_fees", "opening_package_fees", "flex_ship_fees", "cod_fees", "expedite_fees", "rto_discount", "promotion_discount_amount", "vat", "deposited_amt", "total_amount"];
+    for (const r of rows ?? []) {
+      // money figures: once delivered / returned, until Bosta has deposited it
+      if (!r.bosta_wallet?.deposited_at && /deliver|return|settl|rto|lost|damage|refus/i.test(String(r.nok_status ?? ""))) {
+        const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
+        const c = g.status === 200 ? g.body?.data?.wallet?.cashCycle : null;
+        if (c && typeof c === "object") {
+          const w: Record<string, unknown> = { size: c.size ?? null, deposited_at: c.deposited_at ?? null };
+          for (const k of NUM) if (c[k] != null) w[k] = Number(c[k]);
+          await admin.from("shipments").update({ bosta_wallet: w, updated_at: new Date().toISOString() }).eq("id", r.id);
+          wallets++;
+        }
+      }
+    }
     for (const r of rows ?? []) {
       const isEx = /^exception$/i.test(String(r.nok_status ?? "").trim());
       const steps: { label?: string; time?: string | null }[] = Array.isArray(r.nok_steps) ? r.nok_steps : [];
@@ -64,7 +79,7 @@ Deno.serve(async (req) => {
         });
       }
     }
-    return json({ checked: rows?.length ?? 0, set });
+    return json({ checked: rows?.length ?? 0, set, wallets });
   } catch (e) {
     return json({ error: String((e as Error).message) }, 500);
   }

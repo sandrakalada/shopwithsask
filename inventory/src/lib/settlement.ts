@@ -30,9 +30,21 @@ export const BOSTA_PAYMENTS: { date: string; amount: number }[] = [{ date: "2026
 export const bostaPaidTotal = () => BOSTA_PAYMENTS.reduce((t, p) => t + p.amount, 0);
 /** Old flat per-shipment cost; null = use the real fees above. */
 export const BOSTA_BUNDLE: number | null = null;
-/** Bosta fee for one delivered order, VAT included. */
+/** Safe plan insurance: Bosta charged 5 EGP on every order so far (0.5% of value, min 5, max 20). */
+export const BOSTA_INSURANCE = 5;
+/** Bigger parcels cost more shipping than Normal (Small & Medium): Large + 5, X-Large + 10 (Bosta wallet, Dec 2026). */
+export const BOSTA_L_EXTRA = 5;
+export const BOSTA_XL_EXTRA = 10;
+/**
+ * What Bosta takes from the cash of one delivered order, VAT included (checked against the Bosta wallet, Dec 2026):
+ * (insurance 5 + open package 7 + 1% of the cash above 2,000) x 1.14. Shipping itself is paid by the prepaid bundle.
+ */
+export function bostaCashFees(cod: number) {
+  return (BOSTA_INSURANCE + BOSTA_OPEN_PACKAGE + Math.max(0, cod - BOSTA_COD_FREE) * BOSTA_COD_PCT) * (1 + VAT);
+}
+/** Old name kept for other screens: full delivered cost if nothing were prepaid (shipping + cash fees, VAT included). */
 export function bostaDeliverFee(z: BostaZone, cod: number) {
-  return (BOSTA_ZONES[z].fee + BOSTA_OPEN_PACKAGE + Math.max(0, cod - BOSTA_COD_FREE) * BOSTA_COD_PCT) * (1 + VAT);
+  return BOSTA_ZONES[z].fee * (1 + VAT) + bostaCashFees(cod);
 }
 export type BostaZone = keyof typeof BOSTA_ZONES;
 export const isBosta = (s: Pick<Shipment, "courier">) => /bosta/i.test(s.courier ?? "");
@@ -55,25 +67,51 @@ export function bostaZone(s: Pick<Shipment, "recipient">): BostaZone {
 
 export type Stage = "transfer" | "returned" | "settled" | "on_way" | "lost";
 
+/** Bosta's own figures, saved from its wallet once the cash is deposited. */
+export type BostaWallet = {
+  size?: string | null; deposited_at?: string | null; cod?: number; bosta_fees?: number; shipping_fees?: number; bundle_discount?: number;
+  collection_fees?: number; insurance_fees?: number; opening_package_fees?: number; flex_ship_fees?: number; vat?: number; deposited_amt?: number;
+};
+export const walletOf = (s: Shipment) => (s as Shipment & { bosta_wallet?: BostaWallet | null }).bosta_wallet ?? null;
+
+/** Bosta cashes out every Wednesday the cycles deposited at least a week before. */
+export function payDateFor(depositedAt: string) {
+  const d = new Date(depositedAt);
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + 7);
+  d.setDate(d.getDate() + ((PAYDAY - d.getDay() + 7) % 7));
+  return d;
+}
+
 export function stage(s: Shipment): Stage {
   const n = (s.nok_status ?? "").toLowerCase();
-  if (/settled/.test(n)) return "settled";
+  const w = walletOf(s);
+  if (/settled/.test(n) || (w?.deposited_at && payDateFor(w.deposited_at).getTime() <= Date.now())) return "settled";
   if (/lost|damage/.test(n)) return "lost";
   if (/undeliver|return|cancel|rto|refus/.test(n) || (!n && (s.status === "returned" || s.status === "cancelled"))) return "returned";
   if (isDelivered(n) || (!n && s.status === "delivered")) return "transfer";
   return "on_way";
 }
 
+/**
+ * fee = taken from the cash by Bosta (VAT incl.), shipping = Bosta shipping price (paid by the bundle while it lasts),
+ * net = what reaches you. Uses Bosta's real numbers when it has deposited the cash (exact), otherwise the price list.
+ */
 export function settle(s: Shipment) {
   const st = stage(s);
-  const cod = Number(s.cod_amount ?? 0);
   const z = bostaZone(s);
   const zone: string = z, zoneLabel = BOSTA_ZONES[z].label;
-  const deliveryFee = BOSTA_BUNDLE ?? bostaDeliverFee(z, cod);
-  const returnFee = BOSTA_BUNDLE ?? BOSTA_ZONES[z].ret * (1 + VAT);
-  const fee = st === "returned" ? returnFee : st === "lost" ? 0 : deliveryFee;
-  const net = st === "returned" ? -returnFee : st === "lost" ? 0 : cod - deliveryFee;
-  return { zone, zoneLabel, stage: st, cod: st === "returned" || st === "lost" ? 0 : cod, fee, net, deliveryFee, returnFee };
+  const w = walletOf(s);
+  if (w?.deposited_at && w.deposited_amt != null) {
+    const shipping = w.shipping_fees ?? 0, bundle = w.bundle_discount ?? 0, fee = w.bosta_fees ?? 0;
+    return { zone, zoneLabel, stage: st, cod: w.cod ?? 0, fee, shipping, bundle, net: w.deposited_amt, exact: true, size: w.size ?? null, depositedAt: w.deposited_at, payDate: payDateFor(w.deposited_at).toISOString() };
+  }
+  const cod = Number(s.cod_amount ?? 0);
+  const xl = /x-?large/i.test(w?.size ?? "") ? BOSTA_XL_EXTRA : /large/i.test(w?.size ?? "") ? BOSTA_L_EXTRA : 0;
+  const returned = st === "returned";
+  const shipping = st === "lost" ? 0 : (returned ? BOSTA_ZONES[z].ret : BOSTA_ZONES[z].fee) + xl;
+  const fee = returned || st === "lost" ? 0 : bostaCashFees(cod);
+  return { zone, zoneLabel, stage: st, cod: returned || st === "lost" ? 0 : cod, fee, shipping, bundle: 0, net: (returned || st === "lost" ? 0 : cod) - fee, exact: false, size: w?.size ?? null, depositedAt: null as string | null, payDate: null as string | null };
 }
 
 /** Bosta pays out weekly on Wednesday (3), 25 EGP per transfer. */
