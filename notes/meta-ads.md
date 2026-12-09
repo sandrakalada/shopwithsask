@@ -951,3 +951,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Spend today: FB catalog 48, IG catalog 40, retargeting paused. No ATC, no orders yet.
 - No product changes. Product set 164.
 - amount_spent 360,700 of 500,000 cents (about 1,390 left; reminded owner).
+
+## 2026-12-09 09:35 UTC check
+- Spend today: FB catalog 171 (3 ATC, 1 purchase), IG catalog 97 (2 ATC, 1 purchase), retargeting paused.
+- Orders today: #1487 1,135 Light Blue Formal Shirt with Tie (IG catalog, Dar Misr); #1488 1,625 Black Gold Napoleon Braid Jacket (FB catalog, Fifth Settlement). 2,760, all ads.
+- Sold-out sizes show out of stock in catalog. Product set 161 (from 164). Indigo Denim Hoop Earrings still not in catalog.
+- amount_spent 378,657 of 500,000 cents (about 1,215 left; reminded owner).
