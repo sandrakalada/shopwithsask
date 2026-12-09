@@ -957,3 +957,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Orders today: #1487 1,135 Light Blue Formal Shirt with Tie (IG catalog, Dar Misr); #1488 1,625 Black Gold Napoleon Braid Jacket (FB catalog, Fifth Settlement). 2,760, all ads.
 - Sold-out sizes show out of stock in catalog. Product set 161 (from 164). Indigo Denim Hoop Earrings still not in catalog.
 - amount_spent 378,657 of 500,000 cents (about 1,215 left; reminded owner).
+
+## 2026-12-09 12:35 UTC check
+- Spend today: FB catalog 284 (12 ATC, 2 purchases), IG catalog 146 (2 ATC, 1 purchase), retargeting paused.
+- New orders: #1489 1,335 Black Cream Floral Western Jacket (FB catalog, Cairo); #1490 1,235 Navy Floral Embroidered Jacket (no utm, Obour). Today 4 orders, 5,330 (3 ads).
+- Both jackets now 0 stock. Product set 159.
+- amount_spent 395,025 of 500,000 cents (about 1,050 left; reminded owner).
