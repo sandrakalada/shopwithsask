@@ -195,6 +195,8 @@ export type Shipment = {
   nok_steps?: CourierStep[] | null;
   /** delivery attempts so far (Bosta allows 3) */
   attempts?: number | null;
+  /** every Bosta exception so far (kept after the shipment moves on): refused, rescheduled, no_answer, address, other */
+  exceptions?: { at: string; reason: string; kind: string }[] | null;
   /** problem the owner already saw (cleared from the red flags until the status changes) */
   problem_ack?: string | null;
   created_by?: string | null;
