@@ -935,3 +935,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - New order #1486 1,095 Navy & White Chevron Striped Maxi Skirt (FB catalog, fb source). Today 3 orders, 2,635, all ads.
 - Many products bulk updated 19:58 UTC (not this session). Chevron Colorblock Windbreaker now 0 and shows out of stock in catalog. Indigo Denim Hoop Earrings still not in catalog.
 - Product set 164. amount_spent 336,223 cents (about 1,640 of 5,000 left).
+
+## 2026-12-09 00:35 UTC check (account day Dec 8, near close)
+- Spend Dec 8: FB catalog 551 (9 ATC, 2 purchases), IG catalog 217 (2 ATC), retargeting 32 (paused since 10:55 UTC). Total about 800.
+- No new orders. Dec 8 total 3 orders, 2,635, all ads (#1484 RT, #1485 and #1486 FB catalog).
+- No product changes since 19:58. Product set 164.
+- amount_spent 348,430 cents (about 1,515 of 5,000 left; reminded owner).
