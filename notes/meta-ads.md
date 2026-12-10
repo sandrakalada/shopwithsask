@@ -981,3 +981,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - No new orders. Today 4 orders, 5,330 (3 ads).
 - No product changes. Product set 159.
 - amount_spent 433,557 of 500,000 cents (about 665 left; reminded owner, likely stops tomorrow midday).
+
+## 2026-12-10 00:35 UTC check (account day Dec 9, near close)
+- Spend Dec 9: FB catalog 650 (21 ATC, 3 purchases), IG catalog 269 (2 ATC, 1 purchase), retargeting paused. Total about 919.
+- No new orders. Dec 9 total 4 orders, 5,330 (3 ads: #1487 IG catalog, #1488 and #1489 FB catalog; #1490 direct).
+- No product changes. Product set 159.
+- amount_spent 443,433 of 500,000 cents (about 565 left; ads will stop around midday Dec 10 Cairo unless the owner raises the limit).
