@@ -51,6 +51,8 @@ Deno.serve(async (req) => {
         value: st.value ?? null, masked: d.maskedState ?? null, returning: returning && !delivered, delivered,
         canceled_at: st.canceled?.time ?? null, attempts: typeof d.attemptsCount === "number" ? d.attemptsCount : null,
         last_exception: lastEx?.reason ?? null, last_exception_at: lastEx?.time ?? null, checked_at: new Date().toISOString(),
+        // Bosta's own step-by-step timeline (the one in its app), kept as is
+        timeline: tl.map((t: { value?: string; done?: boolean; date?: string; desc?: string }) => ({ value: t.value ?? null, done: !!t.done, date: t.date ?? null, desc: t.desc ?? null })),
       };
       const upd: Record<string, unknown> = { bosta_state: bs };
       if (bs.attempts != null && bs.attempts !== r.attempts) upd.attempts = bs.attempts;

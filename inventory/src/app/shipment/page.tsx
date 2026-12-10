@@ -1,5 +1,6 @@
 "use client";
 
+import { timelineLabel } from "@/lib/shipments";
 import { courierLabel } from "@/lib/courierStatus";
 import { Attempts, CustomerScoreCard } from "@/components/CustomerScore";
 import { ask } from "@/components/Dialog";
@@ -276,6 +277,20 @@ function ShipmentView({ id }: { id: string }) {
                       </p>
                       {trackLink && <a href={trackLink} target="_blank" rel="noreferrer" className="btn-light min-h-10 shrink-0 px-3 text-[14px]">Track</a>}
                     </div>
+                    {(s.bosta_state?.timeline?.length ?? 0) > 0 && (
+                      <div className="mt-2 rounded-lg bg-white/70 px-3 py-2">
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-taupe">Bosta timeline{s.bosta_state?.checked_at ? ` · ${when(s.bosta_state.checked_at)}` : ""}</p>
+                        <ol className="mt-1.5 space-y-1">
+                          {s.bosta_state!.timeline!.map((t, i) => (
+                            <li key={i} className="flex items-center gap-2">
+                              <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${t.done ? "bg-success text-white" : "border border-taupe/40 bg-white"}`} aria-hidden>{t.done ? "\u2713" : ""}</span>
+                              <span className={`flex-1 ${t.done ? "font-semibold" : "text-taupe"}`}>{timelineLabel(t.value)}{t.desc ? ` · ${t.desc}` : ""}</span>
+                              {t.date && <span className="text-xs text-taupe">{new Date(t.date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>}
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
                     {shown.length > 0 ? (
                       <ol className="mt-2">
                         {shown.map((st, i) => {

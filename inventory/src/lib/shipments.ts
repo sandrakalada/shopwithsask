@@ -23,6 +23,20 @@ export const STATUS_TONE: Record<ShipmentStatus, string> = {
 };
 
 /** Status in the courier's own words when we have it (e.g. "In Transit", "Out For Delivery"), else ours. */
+/** Bosta's own timeline steps (its app's step by step), in plain words. */
+export const TIMELINE_LABEL: Record<string, string> = {
+  new: "Order created", picked_up: "Picked up from you", in_transit: "In progress", out_for_delivery: "Out for delivery",
+  delivered: "Delivered", out_for_return: "Coming back to you", returned_to_origin: "Returned to you", returned_to_business: "Returned to you",
+  exception: "Not delivered", terminated: "Cancelled", lost: "Lost", damaged: "Damaged",
+};
+export const timelineLabel = (v?: string | null) => (v ? TIMELINE_LABEL[v] ?? v.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()) : "");
+/** Current step of Bosta's timeline: the last one marked done. */
+export const timelineNow = (s: { bosta_state?: Shipment["bosta_state"] }) => {
+  const t = s.bosta_state?.timeline ?? [];
+  for (let i = t.length - 1; i >= 0; i--) if (t[i].done) return t[i];
+  return null;
+};
+
 /** Customer refused it and Bosta is bringing it back (still "picked up" until it reaches you). */
 export const refusedReturning = (s: Pick<Shipment, "status" | "nok_status"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"] }) => {
   if (!(s.status === "picked_up" || s.status === "ready") || /^delivered/i.test(s.nok_status ?? "")) return false;
@@ -31,7 +45,9 @@ export const refusedReturning = (s: Pick<Shipment, "status" | "nok_status"> & { 
   return (s.exceptions ?? []).some((e) => e.kind === "refused");
 };
 export const statusText = (s: Pick<Shipment, "status" | "nok_status" | "nok_location"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"] }) =>
-  refusedReturning(s) ? ((s.exceptions ?? []).some((e) => e.kind === "refused") || /cancel|refus/i.test(s.bosta_state?.last_exception ?? "") ? "Refused · coming back" : "Coming back to you") : (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? exceptionShort(s.nok_location) : s.nok_status) || STATUS_LABEL[s.status];
+  refusedReturning(s) ? ((s.exceptions ?? []).some((e) => e.kind === "refused") || /cancel|refus/i.test(s.bosta_state?.last_exception ?? "") ? "Refused · coming back" : "Coming back to you")
+  // open shipment: follow Bosta's own timeline so the app says exactly what Bosta says
+  : (s.status === "picked_up" || s.status === "ready") && !/^delivered/i.test(s.nok_status ?? "") && timelineNow(s) ? timelineLabel(timelineNow(s)!.value) + (timelineNow(s)!.desc ? ` · ${timelineNow(s)!.desc}` : "") : (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? exceptionShort(s.nok_location) : s.nok_status) || STATUS_LABEL[s.status];
 /** Pill colour: red when the courier could not deliver. */
 export const statusTone = (s: Pick<Shipment, "status" | "nok_status"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"] }) =>
   refusedReturning(s) || s.status === "picked_up" && /exception|reschedul|unsuccess|fail/i.test(s.nok_status ?? "") ? "bg-red-100 text-red-700" : STATUS_TONE[s.status];
