@@ -1019,3 +1019,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Order #1491 900 Mint Mandarin Collar Vest, New Cairo, no visit data (no utm). Vest now sold out, catalog shows out of stock. Black Gold Napoleon Braid Jacket restocked to 1 (one catalog variant in stock). Product set 159.
 - amount_spent 19,112 cents: ~4,810 left.
 - Owner asked to stop losers: only 1 ad per live campaign, both profitable (7d FB 4,071 spend 17 purch ~20.8k; IG 1,725 spend 8 purch ~11.4k); retargeting (weakest) already paused. Meta product_id breakdown shows spend only, no conversions.
+
+## 2026-12-10 15:35 UTC check
+- FB catalog 279.36 spend, 1,088 impr, 1 ATC; IG catalog 142.39, 413 impr, 1 ATC, 1 purchase.
+- #1492 1,225 Polka Dot Asymmetrical Maxi Dress, Cairo, IG catalog. Dress now sold out. Today 2 orders 2,125 (1 from ads). Product set 158.
+- amount_spent 33,169 cents: ~4,670 left.
