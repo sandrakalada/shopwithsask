@@ -1009,3 +1009,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 88.66 spend, 333 impr, 1 ATC; IG catalog 49.22, 162 impr, 0 ATC (budgets now 320 + 125 since the halving). Retargeting paused.
 - No orders Dec 10 yet. Product set 159.
 - Spending limit was reset (amount_spent 4,891 cents = ~49 EGP of 5,000): about 4,950 left.
+
+## 2026-12-10 10:30 UTC owner: weekend push
+- Owner approved full Meta budgets Thu Dec 10 to Sat Dec 12: FB catalog 640/day, IG catalog 250/day (Fridays were best: 7-8 purchases vs ~4 weekdays).
+- Back to half (320/125) on Sun Dec 13 00:05 Cairo via scheduled task trig_01H7LuzM5M87YKjicbCnNpdG. Google stays 50/day.
