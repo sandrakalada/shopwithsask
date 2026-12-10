@@ -59,7 +59,7 @@ export default function ShipmentsPage() {
   const r = useMemo(() => range(period, from, to), [period, from, to]);
   const inR = (iso?: string | null) => !r || (!!iso && new Date(iso).getTime() >= r[0] && new Date(iso).getTime() < r[1]);
   const matches = (s: Shipment, k: Filter) => {
-    if (k === "rescheduled" && (!isOpen(s) || isDelivered(s.nok_status) || isReturned(s.nok_status))) return false; // only ones still waiting for delivery
+    if (k === "rescheduled" && (!isOpen(s) || isDelivered(s.nok_status) || isReturned(s.nok_status) || refusedReturning(s))) return false; // only ones still waiting for delivery
     if (k === "refused" || k === "rescheduled") return events(s, k).some((e) => inR(e.at));
     if (!inR(s.created_at)) return false;
     if (k === "active") return isOpen(s);
