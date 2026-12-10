@@ -1024,3 +1024,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 279.36 spend, 1,088 impr, 1 ATC; IG catalog 142.39, 413 impr, 1 ATC, 1 purchase.
 - #1492 1,225 Polka Dot Asymmetrical Maxi Dress, Cairo, IG catalog. Dress now sold out. Today 2 orders 2,125 (1 from ads). Product set 158.
 - amount_spent 33,169 cents: ~4,670 left.
+
+## 2026-12-10 18:35 UTC check
+- FB catalog 363.93 spend, 1,455 impr, 3 ATC; IG catalog 184.23, 561 impr, 1 ATC, 1 purchase.
+- No new orders; today 2 orders 2,125 (#1492 IG catalog). Product set 158. No product updates.
+- amount_spent 46,074 cents: ~4,540 left.
