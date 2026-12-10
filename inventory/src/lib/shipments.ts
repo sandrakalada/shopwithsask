@@ -24,12 +24,16 @@ export const STATUS_TONE: Record<ShipmentStatus, string> = {
 
 /** Status in the courier's own words when we have it (e.g. "In Transit", "Out For Delivery"), else ours. */
 /** Customer refused it and Bosta is bringing it back (still "picked up" until it reaches you). */
-export const refusedReturning = (s: Pick<Shipment, "status" | "nok_status"> & { exceptions?: Shipment["exceptions"] }) =>
-  (s.status === "picked_up" || s.status === "ready") && !/^delivered/i.test(s.nok_status ?? "") && (s.exceptions ?? []).some((e) => e.kind === "refused");
-export const statusText = (s: Pick<Shipment, "status" | "nok_status" | "nok_location"> & { exceptions?: Shipment["exceptions"] }) =>
-  refusedReturning(s) ? "Refused · coming back" : (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? exceptionShort(s.nok_location) : s.nok_status) || STATUS_LABEL[s.status];
+export const refusedReturning = (s: Pick<Shipment, "status" | "nok_status"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"] }) => {
+  if (!(s.status === "picked_up" || s.status === "ready") || /^delivered/i.test(s.nok_status ?? "")) return false;
+  // Bosta's own answer (audited hourly) wins; the app's reading of the reasons is only a fallback
+  if (s.bosta_state && typeof s.bosta_state.returning === "boolean") return s.bosta_state.returning;
+  return (s.exceptions ?? []).some((e) => e.kind === "refused");
+};
+export const statusText = (s: Pick<Shipment, "status" | "nok_status" | "nok_location"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"] }) =>
+  refusedReturning(s) ? ((s.exceptions ?? []).some((e) => e.kind === "refused") || /cancel|refus/i.test(s.bosta_state?.last_exception ?? "") ? "Refused · coming back" : "Coming back to you") : (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? exceptionShort(s.nok_location) : s.nok_status) || STATUS_LABEL[s.status];
 /** Pill colour: red when the courier could not deliver. */
-export const statusTone = (s: Pick<Shipment, "status" | "nok_status"> & { exceptions?: Shipment["exceptions"] }) =>
+export const statusTone = (s: Pick<Shipment, "status" | "nok_status"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"] }) =>
   refusedReturning(s) || s.status === "picked_up" && /exception|reschedul|unsuccess|fail/i.test(s.nok_status ?? "") ? "bg-red-100 text-red-700" : STATUS_TONE[s.status];
 
 /** Courier tracking pages, so the tracking number can be sent to Shopify as a link. */

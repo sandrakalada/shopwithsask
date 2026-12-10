@@ -1,6 +1,9 @@
 // Bosta shows "Exception" when a delivery run fails; this reads Bosta's reason (e.g. "Cancellation - product issue" = refused)
 // into shipments.nok_location so the app can say what happened, and alerts once per new reason. Cron hourly.
 // Also saves Bosta's real money figures (wallet.cashCycle) into shipments.bosta_wallet once the cash is deposited.
+// Audit (hourly): for every open shipment, Bosta's own state is saved in shipments.bosta_state
+// {value, masked, returning, canceled_at, attempts, last_exception, checked_at}; the app uses it for "Refused · coming back"
+// and attempts, and a "Bosta audit" alert pops when the app's reading disagrees with Bosta.
 // Every exception is also kept in shipments.exceptions [{at, reason, kind}] so history survives after the shipment moves on.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -25,11 +28,46 @@ Deno.serve(async (req) => {
   if (!CRON_SECRET || (req.headers.get("x-cron-secret") ?? "") !== CRON_SECRET) return json({ error: "not allowed" }, 401);
   try {
     const { data: rows, error } = await admin.from("shipments")
-      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet, attempts")
+      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet, attempts, status, bosta_state")
       .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 60 * 864e5).toISOString());
     if (error) throw error;
     let set = 0, wallets = 0;
     const NUM = ["cod", "bosta_fees", "shipping_fees", "bundle_discount", "collection_fees", "insurance_fees", "opening_package_fees", "flex_ship_fees", "cod_fees", "expedite_fees", "rto_discount", "promotion_discount_amount", "vat", "deposited_amt", "total_amount"];
+    let audited = 0, mismatches = 0;
+    for (const r of rows ?? []) {
+      // audit: open shipments, compare with Bosta itself
+      if (!["ready", "picked_up"].includes(String(r.status))) continue;
+      const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
+      if (g.status !== 200 || !g.body?.data) continue;
+      const d = g.body.data;
+      const st = d.state ?? {};
+      const tl: { value?: string; done?: boolean }[] = Array.isArray(d.timeline) ? d.timeline : [];
+      const exs = Array.isArray(st.exception) ? st.exception : [];
+      // Bosta's list is not in time order: take the newest
+      const lastEx = exs.slice().sort((a: { time?: string }, b: { time?: string }) => String(a.time ?? "").localeCompare(String(b.time ?? ""))).at(-1) ?? null;
+      const returning = !!st.canceled || tl.some((t) => /return/i.test(String(t.value ?? "")) && t.done) || /return/i.test(String(st.value ?? "")) || st.receivedAtWarehouse?.warehouse?.type === "REVERSE_HUB";
+      const delivered = !!st.deliveryTime || /^delivered/i.test(String(st.value ?? ""));
+      const bs = {
+        value: st.value ?? null, masked: d.maskedState ?? null, returning: returning && !delivered, delivered,
+        canceled_at: st.canceled?.time ?? null, attempts: typeof d.attemptsCount === "number" ? d.attemptsCount : null,
+        last_exception: lastEx?.reason ?? null, last_exception_at: lastEx?.time ?? null, checked_at: new Date().toISOString(),
+      };
+      const upd: Record<string, unknown> = { bosta_state: bs };
+      if (bs.attempts != null && bs.attempts !== r.attempts) upd.attempts = bs.attempts;
+      await admin.from("shipments").update(upd).eq("id", r.id);
+      audited++;
+      // the app's own reading: refused + still open = coming back
+      const appRefused = (Array.isArray(r.exceptions) ? r.exceptions : []).some((e: Ex) => e.kind === "refused");
+      const prev = r.bosta_state?.returning;
+      if (appRefused !== bs.returning && prev !== bs.returning) {
+        mismatches++;
+        await admin.from("wa_alerts").insert({
+          order_name: r.order_name ?? r.tracking, order_id: r.order_id, customer: r.recipient?.name ?? null, phone: r.recipient?.phone ?? null, total: r.cod_amount,
+          kind: "Bosta audit",
+          detail: [bs.returning ? "Bosta is returning it to you" : "Bosta is still delivering it", `Bosta status: ${bs.value ?? "?"}`, bs.last_exception ? `last reason: ${bs.last_exception}` : "", `Tracking ${r.tracking}`].filter(Boolean).join(" · "),
+        });
+      }
+    }
     for (const r of rows ?? []) {
       // money figures: once delivered / returned, until Bosta has deposited it
       if (!r.bosta_wallet?.deposited_at && /deliver|return|settl|rto|lost|damage|refus/i.test(String(r.nok_status ?? ""))) {
@@ -61,6 +99,7 @@ Deno.serve(async (req) => {
         if (typeof n === "number" && n !== r.attempts) await admin.from("shipments").update({ attempts: n }).eq("id", r.id);
         const ex = g.body?.data?.state?.exception;
         const arr = (Array.isArray(ex) ? ex : []).filter((e: { reason?: string }) => e?.reason);
+        arr.sort((a: { time?: string }, b: { time?: string }) => String(a.time ?? "").localeCompare(String(b.time ?? ""))); // oldest first
         if (isEx && arr.length) reason = String(arr[arr.length - 1].reason).trim().slice(0, 200);
         const fresh: Ex[] = arr.map((e: { reason: string; time?: string; createdAt?: string; date?: string }, i: number) => {
           const txt = String(e.reason).trim().slice(0, 200);
@@ -83,7 +122,7 @@ Deno.serve(async (req) => {
         });
       }
     }
-    return json({ checked: rows?.length ?? 0, set, wallets });
+    return json({ checked: rows?.length ?? 0, set, wallets, audited, mismatches });
   } catch (e) {
     return json({ error: String((e as Error).message) }, 500);
   }
