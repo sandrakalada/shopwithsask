@@ -1013,3 +1013,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-10 10:30 UTC owner: weekend push
 - Owner approved full Meta budgets Thu Dec 10 to Sat Dec 12: FB catalog 640/day, IG catalog 250/day (Fridays were best: 7-8 purchases vs ~4 weekdays).
 - Back to half (320/125) on Sun Dec 13 00:05 Cairo via scheduled task trig_01H7LuzM5M87YKjicbCnNpdG. Google stays 50/day.
+
+## 2026-12-10 12:35 UTC check
+- FB catalog 170.93 spend, 650 impr, 1 ATC; IG catalog 106.78, 320 impr, 0 ATC (full budgets 640/250 since 10:30 UTC). Retargeting paused.
+- Order #1491 900 Mint Mandarin Collar Vest, New Cairo, no visit data (no utm). Vest now sold out, catalog shows out of stock. Black Gold Napoleon Braid Jacket restocked to 1 (one catalog variant in stock). Product set 159.
+- amount_spent 19,112 cents: ~4,810 left.
+- Owner asked to stop losers: only 1 ad per live campaign, both profitable (7d FB 4,071 spend 17 purch ~20.8k; IG 1,725 spend 8 purch ~11.4k); retargeting (weakest) already paused. Meta product_id breakdown shows spend only, no conversions.
