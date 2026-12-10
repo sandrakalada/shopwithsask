@@ -997,3 +997,10 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 32.83 spend, 121 impr, 0 ATC; IG catalog 19.76, 75 impr, 0 ATC; retargeting campaign still paused.
 - No orders Dec 10 yet. No product updates since last check. Product set 159.
 - amount_spent 451,602 of 500,000 cents: about 484 EGP left; ads stop around midday Cairo unless limit raised.
+
+## 2026-12-10 owner: cut all budgets in half
+- FB catalog campaign 52565506125320: 640 -> 320/day (budget was 640, not 540 as noted earlier).
+- IG catalog 52567105258520: 250 -> 125/day.
+- Retargeting 52567266178720 (still paused): 100 -> 56/day (Meta minimum 55.14).
+- Google PMax Campaign #1 budget 16101173234: 100 -> 50 EGP/day.
+- New total live: Meta 445 + Google 50 = 495/day.
