@@ -1029,3 +1029,10 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 363.93 spend, 1,455 impr, 3 ATC; IG catalog 184.23, 561 impr, 1 ATC, 1 purchase.
 - No new orders; today 2 orders 2,125 (#1492 IG catalog). Product set 158. No product updates.
 - amount_spent 46,074 cents: ~4,540 left.
+
+## 2026-12-10 21:35 UTC check
+- FB catalog 456.64 spend, 1,905 impr, 6 ATC, 1 purchase; IG catalog 211.27, 677 impr, 1 ATC, 1 purchase.
+- #1493 475 Colorful Mosaic + Boho Dreamcatcher Earrings, 6th of October, FB catalog campaign (source ig). Today 3 orders 2,600, 2 from ads. Sold out items show out of stock in catalog. Product set 156.
+- Bulk product touch 19:57 UTC (not this session).
+- Found 18 active in-stock products NOT published to the Facebook & Instagram channel (so not in the ads catalog): Cream Floral Embroidered Jacket (2), Floral Tapestry Quilted Bomber Jacket, Floral Tapestry Wide-Leg Pants, Burgundy Embroidered Suede Vest, Brown Quilted Crossbody Bag, Teal Flower Statement Earrings, Black Cat Ear Jacket Earrings, Amber Blue Pendant Necklace, Silver Western Ring Set, 7 beaded charm necklaces. Asked owner before publishing.
+- amount_spent 57,867 cents: ~4,420 left.
