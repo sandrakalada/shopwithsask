@@ -1004,3 +1004,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Retargeting 52567266178720 (still paused): 100 -> 56/day (Meta minimum 55.14).
 - Google PMax Campaign #1 budget 16101173234: 100 -> 50 EGP/day.
 - New total live: Meta 445 + Google 50 = 495/day.
+
+## 2026-12-10 09:35 UTC check
+- FB catalog 88.66 spend, 333 impr, 1 ATC; IG catalog 49.22, 162 impr, 0 ATC (budgets now 320 + 125 since the halving). Retargeting paused.
+- No orders Dec 10 yet. Product set 159.
+- Spending limit was reset (amount_spent 4,891 cents = ~49 EGP of 5,000): about 4,950 left.
