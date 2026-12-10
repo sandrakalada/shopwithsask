@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
   if (!CRON_SECRET || (req.headers.get("x-cron-secret") ?? "") !== CRON_SECRET) return json({ error: "not allowed" }, 401);
   try {
     const { data: rows, error } = await admin.from("shipments")
-      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet")
+      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet, attempts")
       .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 60 * 864e5).toISOString());
     if (error) throw error;
     let set = 0, wallets = 0;
@@ -35,6 +35,8 @@ Deno.serve(async (req) => {
       if (!r.bosta_wallet?.deposited_at && /deliver|return|settl|rto|lost|damage|refus/i.test(String(r.nok_status ?? ""))) {
         const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
         const c = g.status === 200 ? g.body?.data?.wallet?.cashCycle : null;
+        const n = g.body?.data?.attemptsCount;
+        if (typeof n === "number" && n !== r.attempts) await admin.from("shipments").update({ attempts: n }).eq("id", r.id);
         if (c && typeof c === "object") {
           const w: Record<string, unknown> = { size: c.size ?? null, deposited_at: c.deposited_at ?? null };
           for (const k of NUM) if (c[k] != null) w[k] = Number(c[k]);
@@ -55,6 +57,8 @@ Deno.serve(async (req) => {
       if (isEx || exSteps.length > have.length) {
         const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
         if (g.status !== 200) continue; // try again next hour
+        const n = g.body?.data?.attemptsCount; // Bosta's own count (one per day)
+        if (typeof n === "number" && n !== r.attempts) await admin.from("shipments").update({ attempts: n }).eq("id", r.id);
         const ex = g.body?.data?.state?.exception;
         const arr = (Array.isArray(ex) ? ex : []).filter((e: { reason?: string }) => e?.reason);
         if (isEx && arr.length) reason = String(arr[arr.length - 1].reason).trim().slice(0, 200);
