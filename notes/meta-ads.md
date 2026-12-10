@@ -957,4 +957,60 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Orders today: #1487 1,135 Light Blue Formal Shirt with Tie (IG catalog, Dar Misr); #1488 1,625 Black Gold Napoleon Braid Jacket (FB catalog, Fifth Settlement). 2,760, all ads.
 - Sold-out sizes show out of stock in catalog. Product set 161 (from 164). Indigo Denim Hoop Earrings still not in catalog.
 - amount_spent 378,657 of 500,000 cents (about 1,215 left; reminded owner).
-2026-12-09 daily report: Dec 8 Meta 838 EGP (FB catalog 578 / 2 pur; IG Stories+Reels 229 / 0; Retarget 32 / 1 pur before pause). Meta 3 = Shopify 3 Meta-paid (2,635). Last 7 days Meta 6,328 EGP, Shopify Meta-paid 26 kept (34,169, ROAS 5.40) + 4 cancelled; prior 7 days 18. Spending limit 3,852 of 5,000 used (~1 day left). Nothing paused.
+
+## 2026-12-09 12:35 UTC check
+- Spend today: FB catalog 284 (12 ATC, 2 purchases), IG catalog 146 (2 ATC, 1 purchase), retargeting paused.
+- New orders: #1489 1,335 Black Cream Floral Western Jacket (FB catalog, Cairo); #1490 1,235 Navy Floral Embroidered Jacket (no utm, Obour). Today 4 orders, 5,330 (3 ads).
+- Both jackets now 0 stock. Product set 159.
+- amount_spent 395,025 of 500,000 cents (about 1,050 left; reminded owner).
+
+## 2026-12-09 15:35 UTC check
+- Spend today: FB catalog 356 (13 ATC, 3 purchases), IG catalog 170 (2 ATC, 1 purchase), retargeting paused.
+- No new orders since 11:52. Today 4 orders, 5,330 (3 ads).
+- No product changes. Product set 159.
+- amount_spent 404,170 of 500,000 cents (about 960 left; reminded owner).
+
+## 2026-12-09 18:35 UTC check
+- Spend today: FB catalog 454 (14 ATC, 3 purchases), IG catalog 209 (2 ATC, 1 purchase), retargeting paused.
+- No new orders. Today 4 orders, 5,330 (3 ads).
+- No product changes. Product set 159.
+- amount_spent 418,449 of 500,000 cents (about 815 left; reminded owner).
+
+## 2026-12-09 21:35 UTC check
+- Spend today: FB catalog 569 (19 ATC, 3 purchases), IG catalog 244 (2 ATC, 1 purchase), retargeting paused.
+- No new orders. Today 4 orders, 5,330 (3 ads).
+- No product changes. Product set 159.
+- amount_spent 433,557 of 500,000 cents (about 665 left; reminded owner, likely stops tomorrow midday).
+
+## 2026-12-10 00:35 UTC check (account day Dec 9, near close)
+- Spend Dec 9: FB catalog 650 (21 ATC, 3 purchases), IG catalog 269 (2 ATC, 1 purchase), retargeting paused. Total about 919.
+- No new orders. Dec 9 total 4 orders, 5,330 (3 ads: #1487 IG catalog, #1488 and #1489 FB catalog; #1490 direct).
+- No product changes. Product set 159.
+- amount_spent 443,433 of 500,000 cents (about 565 left; ads will stop around midday Dec 10 Cairo unless the owner raises the limit).
+
+## 2026-12-10 03:35 UTC check
+- New account day: FB catalog 4, IG catalog 1.5, retargeting paused. No orders on Dec 10 yet.
+- No product changes. Product set 159.
+- amount_spent 446,753 of 500,000 cents (about 530 left; reminded owner).
+
+## 2026-12-10 06:35 UTC check
+- FB catalog 32.83 spend, 121 impr, 0 ATC; IG catalog 19.76, 75 impr, 0 ATC; retargeting campaign still paused.
+- No orders Dec 10 yet. No product updates since last check. Product set 159.
+- amount_spent 451,602 of 500,000 cents: about 484 EGP left; ads stop around midday Cairo unless limit raised.
+
+## 2026-12-10 owner: cut all budgets in half
+- FB catalog campaign 52565506125320: 640 -> 320/day (budget was 640, not 540 as noted earlier).
+- IG catalog 52567105258520: 250 -> 125/day.
+- Retargeting 52567266178720 (still paused): 100 -> 56/day (Meta minimum 55.14).
+- Google PMax Campaign #1 budget 16101173234: 100 -> 50 EGP/day.
+- New total live: Meta 445 + Google 50 = 495/day.
+
+## 2026-12-10 09:35 UTC check
+- FB catalog 88.66 spend, 333 impr, 1 ATC; IG catalog 49.22, 162 impr, 0 ATC (budgets now 320 + 125 since the halving). Retargeting paused.
+- No orders Dec 10 yet. Product set 159.
+- Spending limit was reset (amount_spent 4,891 cents = ~49 EGP of 5,000): about 4,950 left.
+
+## 2026-12-10 10:30 UTC owner: weekend push
+- Owner approved full Meta budgets Thu Dec 10 to Sat Dec 12: FB catalog 640/day, IG catalog 250/day (Fridays were best: 7-8 purchases vs ~4 weekdays).
+- Back to half (320/125) on Sun Dec 13 00:05 Cairo via scheduled task trig_01H7LuzM5M87YKjicbCnNpdG. Google stays 50/day.
+2026-12-10 daily report: Dec 9 Meta 941 EGP (FB catalog 664 / 3 pur; IG Stories+Reels 277 / 1 pur). Shopify 3 Meta-paid (4,095); store 4 orders 5,330. Last 7 days Meta 6,429 EGP, Shopify Meta-paid 24 kept (32,549, ROAS 5.06) + 3 cancelled; prior 7 days 21. Spending limit reset (80 of 5,000). Nothing paused.
