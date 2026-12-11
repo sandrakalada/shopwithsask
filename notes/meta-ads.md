@@ -1052,3 +1052,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## 2026-12-11 owner "Yes": published missing products to Facebook & Instagram channel
 - 16 active in-stock products (earlier count of 18 was a miscount) published to publication 346035257528: Cream Floral Embroidered Jacket, Floral Tapestry Wide-Leg Pants, Floral Tapestry Quilted Bomber Jacket, Burgundy Embroidered Suede Vest, Pink Beaded Lobster Charm Necklace, Blue Beaded Fish Charm Necklace, Teal Flower Statement Earrings, 5 Lavender beaded necklaces, Brown Quilted Crossbody Bag, Silver Western Ring Set, Black Cat Ear Jacket Earrings, Amber Blue Pendant Necklace. Verified all in-stock active products now on the channel. Check next run that they reach catalog 1647854970337416 and product set 1646945297477460 with 1080px+ images.
+
+## 2026-12-11 owner: check new products on Meta, boost jackets
+- The 16 products published earlier are now in the catalog, in stock; product set now 172.
+- 14 new accessories created by owner 2026-12-11 07:52-08:19 UTC were not on the FB & IG channel; published them (Woven Raffia Cuff Bracelet, Layered Celestial Charms Necklace, Layered Cowrie and Stars Necklace, Enamel/Crystal Burger Studs, Pearl Ice Cream Drop, Lemonade Jar Drop, Orange Pumpkin Studs, Crystal Fries Studs, Turquoise Leopard Drop, Navy Crab Studs, Red Crystal Cherry, Brown Teddy Bear Studs, Ace Card Mismatched). Pearl Ice Cream and Navy Crab are excluded from ads by the summer name filter.
+- Jackets: ~21 distinct in-stock jackets/cardigans in the 172-item ads set (~12%), so budget is spread across everything. Proposed to owner: a jackets-only catalog ad set with its own budget. Waiting for answer.
