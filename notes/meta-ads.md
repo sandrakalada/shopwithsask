@@ -1062,3 +1062,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Jackets: product set 1093884383733395 "Jackets in stock (weekend ads)" (in stock AND product_type/name jacket|cardigan|blazer, no earrings; 25 items). Campaign 52569643538520 "SWS | Catalog | Jackets | Weekend Dec 2026" CBO 200/day, ad set 52569643565920 (Purchase, same targeting as FB catalog: FB feed + IG feed, high-end circles, women 20-45 suggestion), creative 2066354787408196 (EN+AR jackets text, link /collections/jackets, SHOP_NOW, url_tags), ad 52569643625920. Ends 2026-12-12 21:59 UTC (Sat midnight Cairo).
 - Post boost: latest IG post 18663393502040186 (carousel "A touch of Christmas red with a gingham twist", DgzNmCnCJDn). Campaign 52569643679120, ad set 52569643703120 80/day, Purchase, IG only (feed, stories, reels), same circles/women. Creative 1191715376751594 source_instagram_media_id, SHOP_NOW -> /collections/new-collection (could not identify the exact product: Instagram CDN blocked here). Ad 52569643792320. Ends same time.
 - Both IN_PROCESS (review) at creation. Weekend Meta total ~1,170/day (640 + 250 + 200 + 80). Script: scratchpad build_weekend.py.
+
+## 2026-12-11 09:35 UTC check
+- FB catalog 101.57 spend, 349 impr, 0 ATC; IG catalog 53.37, 129 impr, 1 ATC; JACKETS 6.69, 22 impr (approved, delivering); POST BOOST approved ACTIVE, no impressions yet (1h old).
+- No orders Dec 11 yet. Product set 189 (new products synced), jackets set 26. All active in-stock products on FB & IG channel.
+- amount_spent 86,578 cents: ~4,135 left.
