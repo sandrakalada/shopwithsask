@@ -1036,3 +1036,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Bulk product touch 19:57 UTC (not this session).
 - Found 18 active in-stock products NOT published to the Facebook & Instagram channel (so not in the ads catalog): Cream Floral Embroidered Jacket (2), Floral Tapestry Quilted Bomber Jacket, Floral Tapestry Wide-Leg Pants, Burgundy Embroidered Suede Vest, Brown Quilted Crossbody Bag, Teal Flower Statement Earrings, Black Cat Ear Jacket Earrings, Amber Blue Pendant Necklace, Silver Western Ring Set, 7 beaded charm necklaces. Asked owner before publishing.
 - amount_spent 57,867 cents: ~4,420 left.
+
+## 2026-12-11 00:35 UTC check (account day still Dec 10)
+- FB catalog 532.82 spend, 2,240 impr, 6 ATC, 1 purchase; IG catalog 236.79, 800 impr, 1 ATC, 1 purchase.
+- No new orders; Dec 10 total 3 orders 2,600 (2 from ads). Product set 156. Minor product edits (Napoleon, Western jacket), stock unchanged.
+- amount_spent 68,267 cents: ~4,320 left. Still waiting for owner on publishing the 18 unpublished in-stock products to the FB & IG channel.
