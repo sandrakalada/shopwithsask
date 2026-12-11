@@ -1013,4 +1013,58 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-10 10:30 UTC owner: weekend push
 - Owner approved full Meta budgets Thu Dec 10 to Sat Dec 12: FB catalog 640/day, IG catalog 250/day (Fridays were best: 7-8 purchases vs ~4 weekdays).
 - Back to half (320/125) on Sun Dec 13 00:05 Cairo via scheduled task trig_01H7LuzM5M87YKjicbCnNpdG. Google stays 50/day.
-2026-12-10 daily report: Dec 9 Meta 941 EGP (FB catalog 664 / 3 pur; IG Stories+Reels 277 / 1 pur). Shopify 3 Meta-paid (4,095); store 4 orders 5,330. Last 7 days Meta 6,429 EGP, Shopify Meta-paid 24 kept (32,549, ROAS 5.06) + 3 cancelled; prior 7 days 21. Spending limit reset (80 of 5,000). Nothing paused.
+
+## 2026-12-10 12:35 UTC check
+- FB catalog 170.93 spend, 650 impr, 1 ATC; IG catalog 106.78, 320 impr, 0 ATC (full budgets 640/250 since 10:30 UTC). Retargeting paused.
+- Order #1491 900 Mint Mandarin Collar Vest, New Cairo, no visit data (no utm). Vest now sold out, catalog shows out of stock. Black Gold Napoleon Braid Jacket restocked to 1 (one catalog variant in stock). Product set 159.
+- amount_spent 19,112 cents: ~4,810 left.
+- Owner asked to stop losers: only 1 ad per live campaign, both profitable (7d FB 4,071 spend 17 purch ~20.8k; IG 1,725 spend 8 purch ~11.4k); retargeting (weakest) already paused. Meta product_id breakdown shows spend only, no conversions.
+
+## 2026-12-10 15:35 UTC check
+- FB catalog 279.36 spend, 1,088 impr, 1 ATC; IG catalog 142.39, 413 impr, 1 ATC, 1 purchase.
+- #1492 1,225 Polka Dot Asymmetrical Maxi Dress, Cairo, IG catalog. Dress now sold out. Today 2 orders 2,125 (1 from ads). Product set 158.
+- amount_spent 33,169 cents: ~4,670 left.
+
+## 2026-12-10 18:35 UTC check
+- FB catalog 363.93 spend, 1,455 impr, 3 ATC; IG catalog 184.23, 561 impr, 1 ATC, 1 purchase.
+- No new orders; today 2 orders 2,125 (#1492 IG catalog). Product set 158. No product updates.
+- amount_spent 46,074 cents: ~4,540 left.
+
+## 2026-12-10 21:35 UTC check
+- FB catalog 456.64 spend, 1,905 impr, 6 ATC, 1 purchase; IG catalog 211.27, 677 impr, 1 ATC, 1 purchase.
+- #1493 475 Colorful Mosaic + Boho Dreamcatcher Earrings, 6th of October, FB catalog campaign (source ig). Today 3 orders 2,600, 2 from ads. Sold out items show out of stock in catalog. Product set 156.
+- Bulk product touch 19:57 UTC (not this session).
+- Found 18 active in-stock products NOT published to the Facebook & Instagram channel (so not in the ads catalog): Cream Floral Embroidered Jacket (2), Floral Tapestry Quilted Bomber Jacket, Floral Tapestry Wide-Leg Pants, Burgundy Embroidered Suede Vest, Brown Quilted Crossbody Bag, Teal Flower Statement Earrings, Black Cat Ear Jacket Earrings, Amber Blue Pendant Necklace, Silver Western Ring Set, 7 beaded charm necklaces. Asked owner before publishing.
+- amount_spent 57,867 cents: ~4,420 left.
+
+## 2026-12-11 00:35 UTC check (account day still Dec 10)
+- FB catalog 532.82 spend, 2,240 impr, 6 ATC, 1 purchase; IG catalog 236.79, 800 impr, 1 ATC, 1 purchase.
+- No new orders; Dec 10 total 3 orders 2,600 (2 from ads). Product set 156. Minor product edits (Napoleon, Western jacket), stock unchanged.
+- amount_spent 68,267 cents: ~4,320 left. Still waiting for owner on publishing the 18 unpublished in-stock products to the FB & IG channel.
+
+## 2026-12-11 03:35 UTC check
+- New account day Dec 11 (Friday): FB catalog 7.87 spend, IG catalog 5.35. No orders yet. Product set 156. No product changes.
+- amount_spent 72,480 cents: ~4,275 left. Still waiting for owner on the 18 unpublished in-stock products.
+
+## 2026-12-11 06:35 UTC check
+- FB catalog 24.02 spend, 91 impr, 0 ATC; IG catalog 17.65, 42 impr, 1 ATC. No orders yet Dec 11. Product set 156. No product changes.
+- amount_spent 75,061 cents: ~4,250 left. Owner has not answered on the 18 unpublished in-stock products.
+
+## 2026-12-11 owner "Yes": published missing products to Facebook & Instagram channel
+- 16 active in-stock products (earlier count of 18 was a miscount) published to publication 346035257528: Cream Floral Embroidered Jacket, Floral Tapestry Wide-Leg Pants, Floral Tapestry Quilted Bomber Jacket, Burgundy Embroidered Suede Vest, Pink Beaded Lobster Charm Necklace, Blue Beaded Fish Charm Necklace, Teal Flower Statement Earrings, 5 Lavender beaded necklaces, Brown Quilted Crossbody Bag, Silver Western Ring Set, Black Cat Ear Jacket Earrings, Amber Blue Pendant Necklace. Verified all in-stock active products now on the channel. Check next run that they reach catalog 1647854970337416 and product set 1646945297477460 with 1080px+ images.
+
+## 2026-12-11 owner: check new products on Meta, boost jackets
+- The 16 products published earlier are now in the catalog, in stock; product set now 172.
+- 14 new accessories created by owner 2026-12-11 07:52-08:19 UTC were not on the FB & IG channel; published them (Woven Raffia Cuff Bracelet, Layered Celestial Charms Necklace, Layered Cowrie and Stars Necklace, Enamel/Crystal Burger Studs, Pearl Ice Cream Drop, Lemonade Jar Drop, Orange Pumpkin Studs, Crystal Fries Studs, Turquoise Leopard Drop, Navy Crab Studs, Red Crystal Cherry, Brown Teddy Bear Studs, Ace Card Mismatched). Pearl Ice Cream and Navy Crab are excluded from ads by the summer name filter.
+- Jackets: ~21 distinct in-stock jackets/cardigans in the 172-item ads set (~12%), so budget is spread across everything. Proposed to owner: a jackets-only catalog ad set with its own budget. Waiting for answer.
+
+## 2026-12-11 owner "Yes" to jackets ad + boost latest post 80/day for the weekend
+- Jackets: product set 1093884383733395 "Jackets in stock (weekend ads)" (in stock AND product_type/name jacket|cardigan|blazer, no earrings; 25 items). Campaign 52569643538520 "SWS | Catalog | Jackets | Weekend Dec 2026" CBO 200/day, ad set 52569643565920 (Purchase, same targeting as FB catalog: FB feed + IG feed, high-end circles, women 20-45 suggestion), creative 2066354787408196 (EN+AR jackets text, link /collections/jackets, SHOP_NOW, url_tags), ad 52569643625920. Ends 2026-12-12 21:59 UTC (Sat midnight Cairo).
+- Post boost: latest IG post 18663393502040186 (carousel "A touch of Christmas red with a gingham twist", DgzNmCnCJDn). Campaign 52569643679120, ad set 52569643703120 80/day, Purchase, IG only (feed, stories, reels), same circles/women. Creative 1191715376751594 source_instagram_media_id, SHOP_NOW -> /collections/new-collection (could not identify the exact product: Instagram CDN blocked here). Ad 52569643792320. Ends same time.
+- Both IN_PROCESS (review) at creation. Weekend Meta total ~1,170/day (640 + 250 + 200 + 80). Script: scratchpad build_weekend.py.
+
+## 2026-12-11 09:35 UTC check
+- FB catalog 101.57 spend, 349 impr, 0 ATC; IG catalog 53.37, 129 impr, 1 ATC; JACKETS 6.69, 22 impr (approved, delivering); POST BOOST approved ACTIVE, no impressions yet (1h old).
+- No orders Dec 11 yet. Product set 189 (new products synced), jackets set 26. All active in-stock products on FB & IG channel.
+- amount_spent 86,578 cents: ~4,135 left.
+2026-12-11 daily report: Dec 10 Meta 803 EGP (FB catalog 556 / 6 ATC / 1 pur; IG Stories+Reels 247 / 1 ATC / 1 pur). Meta 2 = Shopify 2 Meta-paid (1,700); store 3 orders 2,600. Carts low (7 vs ~20 usual). Last 7 days Meta 6,341 EGP, Shopify Meta-paid 23 kept (28,644, ROAS 4.52) + 3 cancelled; prior 7 days 16. Spending limit 971 of 5,000 used. Nothing paused.
