@@ -1072,3 +1072,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 214.34 spend, 781 impr, 11 ATC; IG catalog 98.74, 255 impr, 4 ATC; JACKETS 65.73, 161 impr, 0 ATC; POST BOOST 16.69, 26 impr. No purchases yet.
 - No orders Dec 11 yet. Product set 189, jackets 26. All in-stock products on FB & IG channel; no product changes since 08:56 UTC.
 - amount_spent 111,028 cents: ~3,890 left.
+- 2026-12-11 ~12:50 UTC owner "what's wrong" (15 ATC, 0 checkouts, 0 orders by 2:50pm Cairo): tested live site on mobile with Playwright, add to cart 200 and checkout page loads fine (Cream Floral jacket, EGP 1,740). No site issue. Last 7 days ATC->purchase normal (e.g. Dec 9 23 ATC / 4 purch); Friday orders usually come later in the day. Jackets + boost still in learning.
