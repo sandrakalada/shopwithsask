@@ -1073,3 +1073,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - No orders Dec 11 yet. Product set 189, jackets 26. All in-stock products on FB & IG channel; no product changes since 08:56 UTC.
 - amount_spent 111,028 cents: ~3,890 left.
 - 2026-12-11 ~12:50 UTC owner "what's wrong" (15 ATC, 0 checkouts, 0 orders by 2:50pm Cairo): tested live site on mobile with Playwright, add to cart 200 and checkout page loads fine (Cream Floral jacket, EGP 1,740). No site issue. Last 7 days ATC->purchase normal (e.g. Dec 9 23 ATC / 4 purch); Friday orders usually come later in the day. Jackets + boost still in learning.
+
+## 2026-12-11 15:35 UTC check
+- FB catalog 321.55 spend, 1,160 impr, 11 ATC; IG catalog 125.86, 373 impr, 4 ATC; JACKETS 111.38, 288 impr, 0 ATC; POST BOOST 34.73, 77 impr, 0 ATC. Meta shows 0 purchases today so far.
+- #1494 915 Purple Polka Dot Sheer Maxi Skirt, Sheikh Zayed, 15:32 UTC, no visit data yet (may fill in later). 1 left in stock. Product set 189.
+- amount_spent 130,435 cents: ~3,700 left.
