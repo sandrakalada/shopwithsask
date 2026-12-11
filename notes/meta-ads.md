@@ -1084,3 +1084,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Today so far: FB catalog 416.98 spend, 15 ATC, 1 pixel purchase; IG catalog 166.08, 4 ATC; Jackets 151.78, 2 ATC (now ACTIVE after audience fix, IG only, 21-44); Post boost 54.08, 0 ATC. Total about 789.
 - Orders today: #1494 915 Purple Polka Dot Sheer Maxi Skirt, Sheikh Zayed, no utm (Meta pixel counts 1 purchase on FB catalog, likely this one).
 - Product set 188 (was 189; skirt sold out). All recent in-stock products on FB & IG channel. Limit: 1,500.63 of 5,000 used, about 3,499 left. No ad issues.
+- 2026-12-11 ~18:45 UTC owner: stop post boost. Campaign 52569643679120 PAUSED (spent about 54 today, 0 ATC). Live now: FB catalog, IG catalog, Jackets.
