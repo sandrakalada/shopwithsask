@@ -1086,3 +1086,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Product set 188 (was 189; skirt sold out). All recent in-stock products on FB & IG channel. Limit: 1,500.63 of 5,000 used, about 3,499 left. No ad issues.
 - 2026-12-11 ~18:45 UTC owner: stop post boost. Campaign 52569643679120 PAUSED (spent about 54 today, 0 ATC). Live now: FB catalog, IG catalog, Jackets.
 - 2026-12-11 20:46 UTC owner "How are ads": #1495 1,945 Boho Maxi Skirt x2, Giza, IG catalog; #1496 1,235 Dark Navy Floral Embroidered Cropped Jacket, 6th of October, JACKETS campaign (first jackets order after audience fix). Spend today FB 500 (15 ATC, 1 purch), IG 203 (8 ATC), Jackets 182 (2 ATC), boost 54 paused. Limit about 3,347 left. Pending owner answer: fix IG catalog placements (Facebook leak) and strict 21-44 on catalog ad sets.
+
+## 2026-12-11 21:35 UTC check
+- Today: FB catalog 538 (15 ATC, 1 purch), IG catalog 216.5 (8 ATC, 1 purch), Jackets 188.6 (2 ATC, order #1496 by utm), boost 54 (paused). Total about 997.
+- Orders today: #1494 915 no utm; #1495 1,945 IG catalog; #1496 1,235 Jackets. No new orders since 20:23.
+- Product set 185 (sold items dropping out). Recent products on FB & IG channel. Limit about 3,290 left. No ad issues. Catalog fix (placements, strict 21-44) still awaiting owner yes.
