@@ -1078,3 +1078,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 321.55 spend, 1,160 impr, 11 ATC; IG catalog 125.86, 373 impr, 4 ATC; JACKETS 111.38, 288 impr, 0 ATC; POST BOOST 34.73, 77 impr, 0 ATC. Meta shows 0 purchases today so far.
 - #1494 915 Purple Polka Dot Sheer Maxi Skirt, Sheikh Zayed, 15:32 UTC, no visit data yet (may fill in later). 1 left in stock. Product set 189.
 - amount_spent 130,435 cents: ~3,700 left.
+- 2026-12-11 ~16:00 UTC owner "Jackets is not working well fix the audience": jackets ad set 52569643565920 had 70% of spend on Facebook feed (78 of 112 EGP) and 30% on ages 45-54 (Advantage+ audience widening), 0 ATC. Changed targeting: Instagram only (feed, stories, reels, profile feed), Advantage+ audience OFF, women 21-44 strict, same 10 high-end circles (home + frequently in), purchasers 30d excluded. Budget unchanged 200/day. Re-entered review (IN_PROCESS).
