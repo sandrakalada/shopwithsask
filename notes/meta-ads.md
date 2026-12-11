@@ -1067,3 +1067,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 101.57 spend, 349 impr, 0 ATC; IG catalog 53.37, 129 impr, 1 ATC; JACKETS 6.69, 22 impr (approved, delivering); POST BOOST approved ACTIVE, no impressions yet (1h old).
 - No orders Dec 11 yet. Product set 189 (new products synced), jackets set 26. All active in-stock products on FB & IG channel.
 - amount_spent 86,578 cents: ~4,135 left.
+
+## 2026-12-11 12:35 UTC check
+- FB catalog 214.34 spend, 781 impr, 11 ATC; IG catalog 98.74, 255 impr, 4 ATC; JACKETS 65.73, 161 impr, 0 ATC; POST BOOST 16.69, 26 impr. No purchases yet.
+- No orders Dec 11 yet. Product set 189, jackets 26. All in-stock products on FB & IG channel; no product changes since 08:56 UTC.
+- amount_spent 111,028 cents: ~3,890 left.
