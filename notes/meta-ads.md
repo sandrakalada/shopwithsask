@@ -1049,3 +1049,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-11 06:35 UTC check
 - FB catalog 24.02 spend, 91 impr, 0 ATC; IG catalog 17.65, 42 impr, 1 ATC. No orders yet Dec 11. Product set 156. No product changes.
 - amount_spent 75,061 cents: ~4,250 left. Owner has not answered on the 18 unpublished in-stock products.
+
+## 2026-12-11 owner "Yes": published missing products to Facebook & Instagram channel
+- 16 active in-stock products (earlier count of 18 was a miscount) published to publication 346035257528: Cream Floral Embroidered Jacket, Floral Tapestry Wide-Leg Pants, Floral Tapestry Quilted Bomber Jacket, Burgundy Embroidered Suede Vest, Pink Beaded Lobster Charm Necklace, Blue Beaded Fish Charm Necklace, Teal Flower Statement Earrings, 5 Lavender beaded necklaces, Brown Quilted Crossbody Bag, Silver Western Ring Set, Black Cat Ear Jacket Earrings, Amber Blue Pendant Necklace. Verified all in-stock active products now on the channel. Check next run that they reach catalog 1647854970337416 and product set 1646945297477460 with 1080px+ images.
