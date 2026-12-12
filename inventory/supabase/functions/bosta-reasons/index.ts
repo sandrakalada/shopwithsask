@@ -4,6 +4,7 @@
 // Audit (hourly): for every open shipment, Bosta's own state is saved in shipments.bosta_state
 // {value, masked, returning, canceled_at, attempts, last_exception, checked_at}; the app uses it for "Refused · coming back"
 // and attempts, and a "Bosta audit" alert pops when the app's reading disagrees with Bosta.
+// A missing shipping label is downloaded again here.
 // Every exception is also kept in shipments.exceptions [{at, reason, kind}] so history survives after the shipment moves on.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -28,7 +29,7 @@ Deno.serve(async (req) => {
   if (!CRON_SECRET || (req.headers.get("x-cron-secret") ?? "") !== CRON_SECRET) return json({ error: "not allowed" }, 401);
   try {
     const { data: rows, error } = await admin.from("shipments")
-      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet, attempts, status, bosta_state")
+      .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet, attempts, status, bosta_state, awb_path")
       .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 60 * 864e5).toISOString());
     if (error) throw error;
     let set = 0, wallets = 0;
@@ -58,6 +59,20 @@ Deno.serve(async (req) => {
       if (bs.attempts != null && bs.attempts !== r.attempts) upd.attempts = bs.attempts;
       await admin.from("shipments").update(upd).eq("id", r.id);
       audited++;
+      // label missing (Bosta sometimes is not ready right after the shipment is created): fetch it again
+      if (!r.awb_path && d._id) {
+        for (const t of [`/deliveries/mass-awb?ids=${d._id}&requestedAwbType=A6`, `/deliveries/mass-awb?trackingNumbers=${r.tracking}&requestedAwbType=A6`]) {
+          const a = await bosta(t);
+          const x = a.body?.data;
+          const b64 = typeof x === "string" ? x : x?.data ?? x?.pdf ?? null;
+          if (a.status !== 200 || typeof b64 !== "string" || b64.length < 500) continue;
+          const bytes = Uint8Array.from(atob(b64.replace(/^data:application\/pdf;base64,/, "")), (c) => c.charCodeAt(0));
+          const path = `${r.id}-${Date.now()}.pdf`;
+          const { error: ue } = await admin.storage.from("awb").upload(path, bytes, { contentType: "application/pdf", upsert: true });
+          if (!ue) await admin.from("shipments").update({ awb_path: path, updated_at: new Date().toISOString() }).eq("id", r.id);
+          break;
+        }
+      }
       // the app's own reading: refused + still open = coming back
       const appRefused = (Array.isArray(r.exceptions) ? r.exceptions : []).some((e: Ex) => e.kind === "refused");
       const prev = r.bosta_state?.returning;
