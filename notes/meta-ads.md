@@ -1105,3 +1105,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-12 06:35 UTC check
 - Account day Dec 12 so far: FB catalog 42.4 (0 ATC), IG catalog 25.6 (2 ATC), Jackets 5.5. Early morning, normal.
 - Orders: only #1497 (1,135, Cairo, no utm) since midnight Cairo. Product set 184. Limit about 3,034 left. No ad issues.
+
+## 2026-12-12 09:35 UTC check
+- Account day Dec 12 so far: FB catalog 134.9 (0 ATC), IG catalog 72.2 (4 ATC), Jackets 27.4 (0 ATC). Total about 235.
+- No new orders since #1497. Product set 184. Bulk product update at 07:58 UTC (not this session), all still on FB & IG channel. Limit about 2,871 left. No ad issues.
