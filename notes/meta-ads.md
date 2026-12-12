@@ -1096,3 +1096,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Account day so far: FB catalog 625.6 (18 ATC, 1 purch), IG catalog 253.8 (10 ATC, 1 purch), Jackets 208.8 (4 ATC, 1 purch), boost 54 paused. Total about 1,142.
 - New order #1497 1,135 Burgundy Velvet Mini Skirt, Cairo, 00:07 UTC, no utm yet. Dec 11 Cairo day: #1494, #1495 (IG catalog), #1496 (Jackets).
 - Product set 184. Recent products on FB & IG channel. Limit about 3,142 left. No ad issues.
+
+## 2026-12-12 03:35 UTC check
+- Final account day Dec 11: FB catalog 649.75 (20 ATC, 2 purch), IG catalog 263.04 (10 ATC, 1 purch), Jackets 213.55 (4 ATC, 1 purch), boost 54 paused. Total about 1,181, pixel 4 purchases.
+- Dec 12 so far (1.5h): 15 EGP, night. No new orders since #1497 (00:07 UTC, 1,135, Cairo, no utm).
+- Product set 184. Limit about 3,089 left. No ad issues.
