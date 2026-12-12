@@ -1067,4 +1067,46 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB catalog 101.57 spend, 349 impr, 0 ATC; IG catalog 53.37, 129 impr, 1 ATC; JACKETS 6.69, 22 impr (approved, delivering); POST BOOST approved ACTIVE, no impressions yet (1h old).
 - No orders Dec 11 yet. Product set 189 (new products synced), jackets set 26. All active in-stock products on FB & IG channel.
 - amount_spent 86,578 cents: ~4,135 left.
-2026-12-11 daily report: Dec 10 Meta 803 EGP (FB catalog 556 / 6 ATC / 1 pur; IG Stories+Reels 247 / 1 ATC / 1 pur). Meta 2 = Shopify 2 Meta-paid (1,700); store 3 orders 2,600. Carts low (7 vs ~20 usual). Last 7 days Meta 6,341 EGP, Shopify Meta-paid 23 kept (28,644, ROAS 4.52) + 3 cancelled; prior 7 days 16. Spending limit 971 of 5,000 used. Nothing paused.
+
+## 2026-12-11 12:35 UTC check
+- FB catalog 214.34 spend, 781 impr, 11 ATC; IG catalog 98.74, 255 impr, 4 ATC; JACKETS 65.73, 161 impr, 0 ATC; POST BOOST 16.69, 26 impr. No purchases yet.
+- No orders Dec 11 yet. Product set 189, jackets 26. All in-stock products on FB & IG channel; no product changes since 08:56 UTC.
+- amount_spent 111,028 cents: ~3,890 left.
+- 2026-12-11 ~12:50 UTC owner "what's wrong" (15 ATC, 0 checkouts, 0 orders by 2:50pm Cairo): tested live site on mobile with Playwright, add to cart 200 and checkout page loads fine (Cream Floral jacket, EGP 1,740). No site issue. Last 7 days ATC->purchase normal (e.g. Dec 9 23 ATC / 4 purch); Friday orders usually come later in the day. Jackets + boost still in learning.
+
+## 2026-12-11 15:35 UTC check
+- FB catalog 321.55 spend, 1,160 impr, 11 ATC; IG catalog 125.86, 373 impr, 4 ATC; JACKETS 111.38, 288 impr, 0 ATC; POST BOOST 34.73, 77 impr, 0 ATC. Meta shows 0 purchases today so far.
+- #1494 915 Purple Polka Dot Sheer Maxi Skirt, Sheikh Zayed, 15:32 UTC, no visit data yet (may fill in later). 1 left in stock. Product set 189.
+- amount_spent 130,435 cents: ~3,700 left.
+- 2026-12-11 ~16:00 UTC owner "Jackets is not working well fix the audience": jackets ad set 52569643565920 had 70% of spend on Facebook feed (78 of 112 EGP) and 30% on ages 45-54 (Advantage+ audience widening), 0 ATC. Changed targeting: Instagram only (feed, stories, reels, profile feed), Advantage+ audience OFF, women 21-44 strict, same 10 high-end circles (home + frequently in), purchasers 30d excluded. Budget unchanged 200/day. Re-entered review (IN_PROCESS).
+
+## 2026-12-11 18:35 UTC check
+- Today so far: FB catalog 416.98 spend, 15 ATC, 1 pixel purchase; IG catalog 166.08, 4 ATC; Jackets 151.78, 2 ATC (now ACTIVE after audience fix, IG only, 21-44); Post boost 54.08, 0 ATC. Total about 789.
+- Orders today: #1494 915 Purple Polka Dot Sheer Maxi Skirt, Sheikh Zayed, no utm (Meta pixel counts 1 purchase on FB catalog, likely this one).
+- Product set 188 (was 189; skirt sold out). All recent in-stock products on FB & IG channel. Limit: 1,500.63 of 5,000 used, about 3,499 left. No ad issues.
+- 2026-12-11 ~18:45 UTC owner: stop post boost. Campaign 52569643679120 PAUSED (spent about 54 today, 0 ATC). Live now: FB catalog, IG catalog, Jackets.
+- 2026-12-11 20:46 UTC owner "How are ads": #1495 1,945 Boho Maxi Skirt x2, Giza, IG catalog; #1496 1,235 Dark Navy Floral Embroidered Cropped Jacket, 6th of October, JACKETS campaign (first jackets order after audience fix). Spend today FB 500 (15 ATC, 1 purch), IG 203 (8 ATC), Jackets 182 (2 ATC), boost 54 paused. Limit about 3,347 left. Pending owner answer: fix IG catalog placements (Facebook leak) and strict 21-44 on catalog ad sets.
+
+## 2026-12-11 21:35 UTC check
+- Today: FB catalog 538 (15 ATC, 1 purch), IG catalog 216.5 (8 ATC, 1 purch), Jackets 188.6 (2 ATC, order #1496 by utm), boost 54 (paused). Total about 997.
+- Orders today: #1494 915 no utm; #1495 1,945 IG catalog; #1496 1,235 Jackets. No new orders since 20:23.
+- Product set 185 (sold items dropping out). Recent products on FB & IG channel. Limit about 3,290 left. No ad issues. Catalog fix (placements, strict 21-44) still awaiting owner yes.
+
+## 2026-12-12 00:35 UTC check (account day Dec 11, 22:35 UTC-2)
+- Account day so far: FB catalog 625.6 (18 ATC, 1 purch), IG catalog 253.8 (10 ATC, 1 purch), Jackets 208.8 (4 ATC, 1 purch), boost 54 paused. Total about 1,142.
+- New order #1497 1,135 Burgundy Velvet Mini Skirt, Cairo, 00:07 UTC, no utm yet. Dec 11 Cairo day: #1494, #1495 (IG catalog), #1496 (Jackets).
+- Product set 184. Recent products on FB & IG channel. Limit about 3,142 left. No ad issues.
+
+## 2026-12-12 03:35 UTC check
+- Final account day Dec 11: FB catalog 649.75 (20 ATC, 2 purch), IG catalog 263.04 (10 ATC, 1 purch), Jackets 213.55 (4 ATC, 1 purch), boost 54 paused. Total about 1,181, pixel 4 purchases.
+- Dec 12 so far (1.5h): 15 EGP, night. No new orders since #1497 (00:07 UTC, 1,135, Cairo, no utm).
+- Product set 184. Limit about 3,089 left. No ad issues.
+
+## 2026-12-12 06:35 UTC check
+- Account day Dec 12 so far: FB catalog 42.4 (0 ATC), IG catalog 25.6 (2 ATC), Jackets 5.5. Early morning, normal.
+- Orders: only #1497 (1,135, Cairo, no utm) since midnight Cairo. Product set 184. Limit about 3,034 left. No ad issues.
+
+## 2026-12-12 09:35 UTC check
+- Account day Dec 12 so far: FB catalog 134.9 (0 ATC), IG catalog 72.2 (4 ATC), Jackets 27.4 (0 ATC). Total about 235.
+- No new orders since #1497. Product set 184. Bulk product update at 07:58 UTC (not this session), all still on FB & IG channel. Limit about 2,871 left. No ad issues.
+2026-12-12 daily report: Dec 11 Meta 1,183 EGP (FB catalog 652 / 20 ATC / 2 pur; IG Stories+Reels 263 / 10 ATC / 1; Jackets 214 / 4 ATC / 1; Post boost 54 / 0). Meta counted 4 (5,230) vs Shopify 2 Meta-paid (3,180); store 3 orders 4,095. Last 7 days Meta 6,462 EGP, Shopify Meta-paid 20 kept (26,795, ROAS 4.15) + 2 cancelled; prior 7 days 16. Spending limit 2,216 of 5,000 used. Nothing paused.
