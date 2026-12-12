@@ -1114,3 +1114,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Strong Saturday: 6 orders since midnight Cairo, 12,905 EGP. #1497 1,135 (no utm); #1498 1,165 Black Lace Sleeve Baseball Jacket, FB catalog (ig); #1499 3,080 Celestial Cardigan + Baseball Jacket, FB catalog (ig); #1500 1,295 Navy Heart Sweater Vest, FB catalog (fb); #1501 1,250 Sage Military Vest, New Cairo, no visit data; #1502 4,980 two jackets, Dokki, no utm. #1498/#1499 both contain the Baseball Jacket (2 min apart, Cairo): possible duplicate, owner to check.
 - Spend today: FB catalog 249 (9 ATC, 4 purch), IG catalog 103 (4 ATC), Jackets 38. Total about 391.
 - Product set 178 (sold items dropping). Limit about 2,705 left. No ad issues.
+
+## 2026-12-12 15:35 UTC check
+- Spend today: FB catalog 356.5 (13 ATC, 4 purch), IG catalog 145.6 (8 ATC), Jackets 64.8 (0 ATC). Total about 567, 21 ATC.
+- No new orders since #1502 (11:44 UTC). Day total still 6 orders, 12,905 EGP; 3 by utm from FB catalog (5,540).
+- Product set 180. Recent product updates all on FB & IG channel. Limit about 2,532 left. No ad issues.
