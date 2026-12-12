@@ -1132,4 +1132,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## 2026-12-12 22:05 UTC weekend push ended (owner plan Dec 10)
 - Budgets back to half: FB catalog 52565506125320 64000 -> 32000, IG catalog 52567105258520 25000 -> 12500. Verified (IN_PROCESS after edit). Jackets ends 21:59 UTC on its own.
-- Thu-Sat (Cairo days Dec 10-12): 13 orders, 20,485 EGP; 7 by utm from ads, 10,420 EGP (FB catalog 5: 7,015 incl. #1493; IG catalog 2: 3,170; Jackets 1: 1,235). Meta spend Dec 10-12 (account days): 2,902.96 EGP.
+- Thu-Sat (Cairo days Dec 10-12): 13 orders, 20,485 EGP; 7 by utm from ads, 10,420 EGP (FB catalog 4: 6,015; IG catalog 2: 3,170; Jackets 1: 1,235). Meta spend Dec 10-12 (account days): 2,902.96 EGP.
