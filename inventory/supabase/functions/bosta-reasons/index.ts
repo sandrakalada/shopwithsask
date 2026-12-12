@@ -5,6 +5,7 @@
 // {value, masked, returning, canceled_at, attempts, last_exception, checked_at}; the app uses it for "Refused · coming back"
 // and attempts, and a "Bosta audit" alert pops when the app's reading disagrees with Bosta.
 // A missing shipping label is downloaded again here.
+// While Bosta waits for the owner to choose (return or try again), a "Bosta: waiting for your decision" alert pops once an hour.
 // Every exception is also kept in shipments.exceptions [{at, reason, kind}] so history survives after the shipment moves on.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -50,7 +51,9 @@ Deno.serve(async (req) => {
       const delivered = !!st.deliveryTime || /^delivered/i.test(String(st.value ?? ""));
       const bs = {
         value: st.value ?? null, masked: d.maskedState ?? null, returning: returning && !delivered, delivered,
-        canceled_at: st.canceled?.time ?? null, attempts: typeof d.attemptsCount === "number" ? d.attemptsCount : null,
+        canceled_at: st.canceled?.time ?? null,
+        // Bosta is waiting for the owner to choose: return it or try again
+        waiting: !delivered && !returning && (tl.some((t) => t.value === "waiting_for_business_action" && t.done) || (/^exception$/i.test(String(st.value ?? "")) && /cancel|refus/i.test(String(lastEx?.reason ?? "")))), attempts: typeof d.attemptsCount === "number" ? d.attemptsCount : null,
         last_exception: lastEx?.reason ?? null, last_exception_at: lastEx?.time ?? null, checked_at: new Date().toISOString(),
         // Bosta's own step-by-step timeline (the one in its app), kept as is
         timeline: tl.map((t: { value?: string; done?: boolean; date?: string; desc?: string }) => ({ value: t.value ?? null, done: !!t.done, date: t.date ?? null, desc: t.desc ?? null })),
@@ -72,6 +75,16 @@ Deno.serve(async (req) => {
           if (!ue) await admin.from("shipments").update({ awb_path: path, updated_at: new Date().toISOString() }).eq("id", r.id);
           break;
         }
+      }
+      // waiting for the owner's decision: remind her once an hour until she answers in Bosta
+      if (bs.waiting) {
+        const { count } = await admin.from("wa_alerts").select("id", { count: "exact", head: true })
+          .eq("order_name", r.order_name ?? r.tracking).eq("kind", "Bosta: waiting for your decision").gte("created_at", new Date(Date.now() - 3600_000).toISOString());
+        if (!count) await admin.from("wa_alerts").insert({
+          order_name: r.order_name ?? r.tracking, order_id: r.order_id, customer: r.recipient?.name ?? null, phone: r.recipient?.phone ?? null, total: r.cod_amount,
+          kind: "Bosta: waiting for your decision",
+          detail: ["Open Bosta and choose: return it to you or try again", bs.last_exception ? `reason: ${bs.last_exception}` : "", `Tracking ${r.tracking}`].filter(Boolean).join(" · "),
+        });
       }
       // the app's own reading: refused + still open = coming back
       const appRefused = (Array.isArray(r.exceptions) ? r.exceptions : []).some((e: Ex) => e.kind === "refused");

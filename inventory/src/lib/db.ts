@@ -198,7 +198,7 @@ export type Shipment = {
   /** every Bosta exception so far (kept after the shipment moves on): refused, rescheduled, no_answer, address, other */
   exceptions?: { at: string; reason: string; kind: string }[] | null;
   /** hourly audit: Bosta's own view (returning = coming back to you), trusted over the app's reading of the steps */
-  bosta_state?: { value?: string | null; masked?: string | null; returning?: boolean; delivered?: boolean; canceled_at?: string | null; attempts?: number | null; last_exception?: string | null; last_exception_at?: string | null; checked_at?: string;
+  bosta_state?: { value?: string | null; masked?: string | null; returning?: boolean; delivered?: boolean; canceled_at?: string | null; waiting?: boolean; attempts?: number | null; last_exception?: string | null; last_exception_at?: string | null; checked_at?: string;
     timeline?: { value: string | null; done: boolean; date: string | null; desc: string | null }[] } | null;
   /** problem the owner already saw (cleared from the red flags until the status changes) */
   problem_ack?: string | null;
