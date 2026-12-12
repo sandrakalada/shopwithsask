@@ -1101,3 +1101,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Final account day Dec 11: FB catalog 649.75 (20 ATC, 2 purch), IG catalog 263.04 (10 ATC, 1 purch), Jackets 213.55 (4 ATC, 1 purch), boost 54 paused. Total about 1,181, pixel 4 purchases.
 - Dec 12 so far (1.5h): 15 EGP, night. No new orders since #1497 (00:07 UTC, 1,135, Cairo, no utm).
 - Product set 184. Limit about 3,089 left. No ad issues.
+
+## 2026-12-12 06:35 UTC check
+- Account day Dec 12 so far: FB catalog 42.4 (0 ATC), IG catalog 25.6 (2 ATC), Jackets 5.5. Early morning, normal.
+- Orders: only #1497 (1,135, Cairo, no utm) since midnight Cairo. Product set 184. Limit about 3,034 left. No ad issues.
