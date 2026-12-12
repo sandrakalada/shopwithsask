@@ -1124,3 +1124,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - New order #1503 885 Leopard Print Pleated Skirt, Cairo, 16:05 UTC, no utm. Day: 7 orders, 13,790 EGP; 3 by utm from FB catalog (5,540).
 - Spend today: FB catalog 467.6 (15 ATC, 5 purch), IG catalog 167.6 (8 ATC), Jackets 82 (0 ATC, ends tonight). Total about 717.
 - Product set 179. Limit about 2,384 left. No ad issues.
+
+## 2026-12-12 21:35 UTC check
+- Spend today: FB catalog 570.4 (19 ATC, 5 purch), IG catalog 212.2 (8 ATC), Jackets 95.6 (0 ATC today; ends 21:59 UTC). Total about 878, 27 ATC.
+- No new orders since #1503. Day: 7 orders, 13,790 EGP; 3 by utm from FB catalog (5,540). Weekend Jackets total: 1 order by utm (#1496 1,235).
+- Product set 179. Limit about 2,227 left. Budgets halve at 22:05 UTC via trig_01H7LuzM5M87YKjicbCnNpdG. No ad issues.
