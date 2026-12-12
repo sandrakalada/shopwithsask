@@ -163,7 +163,7 @@ export default function ShipmentsPage() {
                   {/* status on its own line, so a long Bosta status never squeezes the name */}
                   <p className="mt-1.5 flex items-start gap-1.5">
                     {shipmentProblem(s) && <span className={`mt-0.5 shrink-0 ${FLAG}`} title={shipmentProblem(s)!}>!</span>}
-                    <span className={`rounded-lg px-2 py-0.5 text-xs font-semibold leading-snug ${statusTone(s)}`}>{statusText(s)}</span>
+                    <span className={`rounded-lg px-2 py-0.5 text-xs font-semibold leading-snug ${statusTone(s)}`}>{(() => { const t = statusText(s); const [head, ...rest] = t.split(" · "); return rest.length && why(s)?.includes(rest.join(" · ")) ? head : t; })()}</span>
                   </p>
                   {why(s) && <p className="mt-1 text-xs font-semibold text-amber-800">{why(s)}</p>}
                   {shipmentProblem(s) && <p className="truncate text-xs font-semibold text-danger">{shipmentProblem(s)}</p>}
