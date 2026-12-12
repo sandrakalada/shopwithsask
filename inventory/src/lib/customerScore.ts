@@ -37,7 +37,7 @@ export const receivedOrder = (o: Order) => !o.cancelled_at && /^paid$/i.test(o.f
 
 /** Read the WhatsApp confirmation (blue ticks) but never tapped a reply, 24 hours or more after the order.
  * Not counted when the order went ahead anyway (shipped, fulfilled or paid). */
-const REPLY = /^(cod-confirmed|instapay-pending|change-requested|cancel-requested)$/i;
+const REPLY = /^(order-confirmed|cod-confirmed|instapay-pending|change-requested|cancel-requested)$/i;
 export const ignoredWhatsApp = (o: Order, shipped: Set<string>) => {
   const tags = o.tags ?? [];
   if (!tags.some((t) => /^wa-read$/i.test(t)) || tags.some((t) => REPLY.test(t))) return false;

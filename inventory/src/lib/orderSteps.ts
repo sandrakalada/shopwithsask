@@ -29,12 +29,12 @@ export function orderSteps(o: Order, sh?: Shipment | null): Step[] {
 
   const steps: Step[] = [
     { key: "placed", label: "Order placed", state: "done", at: o.created_at },
-    { key: "sent", label: has(o, /^(wa-read|cod-confirmed|instapay-pending|change-requested|cancel-requested)$/i) ? "Confirmation read on WhatsApp" : has(o, /^wa-delivered$/i) ? "Confirmation delivered on WhatsApp" : has(o, /^wa-failed$/i) ? "WhatsApp message failed" : "Confirmation sent on WhatsApp", state: sent ? "done" : has(o, /^wa-failed$/i) ? "bad" : "todo" },
+    { key: "sent", label: has(o, /^(wa-read|order-confirmed|cod-confirmed|instapay-pending|change-requested|cancel-requested)$/i) ? "Confirmation read on WhatsApp" : has(o, /^wa-delivered$/i) ? "Confirmation delivered on WhatsApp" : has(o, /^wa-failed$/i) ? "WhatsApp message failed" : "Confirmation sent on WhatsApp", state: sent ? "done" : has(o, /^wa-failed$/i) ? "bad" : "todo" },
     {
       key: "confirmed",
       label: refused ? "Customer cancelled" : change && !confirmed ? "Customer asked for a change" : "Customer confirmed",
       state: refused ? "bad" : confirmed ? "done" : change ? "now" : sent ? "now" : "todo",
-      note: change ? "Change requested" : undefined,
+      note: change ? "Change requested" : has(o, /^order-confirmed$/i) && !has(o, /^(cod-confirmed|instapay-pending)$/i) ? "Payment method not chosen yet" : undefined,
     },
   ];
   if (sh) {
@@ -105,6 +105,8 @@ export function orderStage(o: Order, sh?: Shipment | null): { text: string; tone
   if (done.key === "placed") return Date.now() - new Date(o.created_at).getTime() < 3 * 86400_000 ? { text: "New order", tone: "bg-sand text-taupe" } : null;
   // confirmed on WhatsApp with cash on delivery
   if (done.key === "confirmed" && has(o, /^cod-confirmed$/i)) return { text: "Confirmed COD", tone: "bg-emerald-600 text-white" };
+  // tapped Confirm Order but has not chosen cash or Instapay yet
+  if (done.key === "confirmed" && has(o, /^order-confirmed$/i)) return { text: "Confirmed, payment pending", tone: "bg-emerald-50 text-emerald-700" };
   const [text, tone] = map[done.key];
   return { text, tone };
 }

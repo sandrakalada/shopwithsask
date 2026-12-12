@@ -26,7 +26,7 @@ export function StatusPills({ o, compact = false }: { o: Order; compact?: boolea
   if (o.cancelled_at) return <Pill cls="bg-red-50 text-red-700">Cancelled</Pill>;
   const f = compact && o.financial_status === "PENDING" ? ["", ""] : FIN[o.financial_status ?? ""] ?? [o.financial_status ?? "", "bg-sand text-taupe"];
   const u = compact && o.fulfillment_status === "UNFULFILLED" ? ["", ""] : FUL[o.fulfillment_status ?? ""] ?? [o.fulfillment_status ?? "", "bg-sand text-taupe"];
-  const tags = showTags(o).filter((t) => !compact || !/^(instapay-pending|cod-confirmed)$/i.test(t));
+  const tags = showTags(o).filter((t) => !compact || !/^(instapay-pending|cod-confirmed|order-confirmed)$/i.test(t));
   return (
     <span className="flex flex-wrap gap-1">
       {f[0] && <Pill cls={f[1]}>{f[0]}</Pill>}
@@ -47,7 +47,7 @@ export const showTags = (o: Order) => {
 export const waStatus = (o: Order) => {
   const has = (t: string) => (o.tags ?? []).some((x) => x.toLowerCase() === t);
   // a reply from the customer (button tap) means the message was read
-  const replied = (o.tags ?? []).some((x) => /^(cod-confirmed|instapay-pending|change-requested|cancel-requested)$/i.test(x));
+  const replied = (o.tags ?? []).some((x) => /^(order-confirmed|cod-confirmed|instapay-pending|change-requested|cancel-requested)$/i.test(x));
   return has("wa-read") || replied ? "WhatsApp read" : has("wa-failed") ? "WhatsApp failed" : has("wa-delivered") ? "WhatsApp delivered" : has("wa-sent") ? "WhatsApp sent" : null;
 };
 const tagTone = (t: string) =>

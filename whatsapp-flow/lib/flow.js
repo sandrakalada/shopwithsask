@@ -62,6 +62,8 @@ export async function onButton(from, payload, d) {
   switch (btn) {
     case BTN.CONFIRM:
       await d.wa.sendButtons(from, msg.pay(order), payButtons(order.id));
+      // order confirmed, payment method still to choose
+      await d.shop.addTags(order.gid, ['order-confirmed']).catch(() => {});
       return 'pay-ask';
 
     case BTN.CASH:
