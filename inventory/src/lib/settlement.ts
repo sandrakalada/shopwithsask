@@ -80,7 +80,7 @@ export function payDateFor(depositedAt: string) {
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() + 7);
   d.setDate(d.getDate() + ((PAYDAY - d.getDay() + 7) % 7));
-  return d;
+  return d < FIRST_PAYDAY ? new Date(FIRST_PAYDAY) : d;
 }
 
 export function stage(s: Shipment): Stage {
@@ -117,6 +117,8 @@ export function settle(s: Shipment) {
 /** Bosta pays out weekly on Wednesday (3), 25 EGP per transfer. */
 export const PAYDAY = 3;
 export const BOSTA_TRANSFER_FEE = 25;
+/** Bosta's first transfer to the owner: Wednesday 16 Dec 2026 (nothing was paid out before it). */
+export const FIRST_PAYDAY = new Date(2026, 11, 16);
 export function nextPayday(from = new Date()) {
   const d = new Date(from);
   d.setHours(0, 0, 0, 0);
@@ -127,5 +129,6 @@ export function lastPayday(from = new Date()) {
   const d = new Date(from);
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() - ((d.getDay() - PAYDAY + 7) % 7));
-  return d;
+  // no transfer before the first one: nothing counts as already paid out
+  return d < FIRST_PAYDAY ? new Date(0) : d;
 }
