@@ -160,13 +160,15 @@ export default function ShipmentsPage() {
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-2 text-[15px] font-semibold"><span className="truncate">{s.recipient.name ?? "Customer"}{s.order_name ? ` · ${s.order_name}` : ""}</span><ScorePill sc={scores?.get(phoneKey(s.recipient.phone))} /></p>
                   <p className="truncate text-xs text-taupe"><span dir="ltr">{s.tracking}</span>{s.recipient.city ? ` · ${s.recipient.city}` : ""}{/bosta/i.test(s.courier) ? <> · Attempts <Attempts s={s} /></> : null}</p>
-                  {why(s) && <p className="text-xs font-semibold text-amber-800">{why(s)}</p>}
+                  {/* status on its own line, so a long Bosta status never squeezes the name */}
+                  <p className="mt-1.5 flex items-start gap-1.5">
+                    {shipmentProblem(s) && <span className={`mt-0.5 shrink-0 ${FLAG}`} title={shipmentProblem(s)!}>!</span>}
+                    <span className={`rounded-lg px-2 py-0.5 text-xs font-semibold leading-snug ${statusTone(s)}`}>{statusText(s)}</span>
+                  </p>
+                  {why(s) && <p className="mt-1 text-xs font-semibold text-amber-800">{why(s)}</p>}
                   {shipmentProblem(s) && <p className="truncate text-xs font-semibold text-danger">{shipmentProblem(s)}</p>}
                 </div>
-                <div className="text-right">
-                  <span className="inline-flex items-center gap-1.5">{shipmentProblem(s) && <span className={FLAG} title={shipmentProblem(s)!}>!</span>}<span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${statusTone(s)}`}>{statusText(s)}</span></span>
-                  {s.cod_amount > 0 && <p className="mt-1 text-xs font-semibold">{egp(s.cod_amount)}</p>}
-                </div>
+                {s.cod_amount > 0 && <p className="shrink-0 self-start text-sm font-semibold">{egp(s.cod_amount)}</p>}
               </Link>
             </li>
           ))}

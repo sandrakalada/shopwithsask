@@ -27,7 +27,7 @@ export const STATUS_TONE: Record<ShipmentStatus, string> = {
 export const TIMELINE_LABEL: Record<string, string> = {
   new: "Order created", picked_up: "Picked up from you", in_transit: "In progress", out_for_delivery: "Out for delivery",
   delivered: "Delivered", out_for_return: "Coming back to you", returned_to_origin: "Returned to you", returned_to_business: "Returned to you",
-  exception: "Not delivered", terminated: "Cancelled", lost: "Lost", damaged: "Damaged",
+  exception: "Not delivered", waiting_for_business_action: "Waiting for your decision", terminated: "Cancelled", lost: "Lost", damaged: "Damaged",
 };
 export const timelineLabel = (v?: string | null) => (v ? TIMELINE_LABEL[v] ?? v.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()) : "");
 /** Current step of Bosta's timeline: the last one marked done. */
