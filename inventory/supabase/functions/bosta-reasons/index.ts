@@ -6,6 +6,9 @@
 // and attempts, and a "Bosta audit" alert pops when the app's reading disagrees with Bosta.
 // A missing shipping label is downloaded again here.
 // While Bosta waits for the owner to choose (return or try again), a "Bosta: waiting for your decision" alert pops once an hour.
+// Health check (every 3 hours, body {"mode":"health"}, cron sask-bosta-health): compares every Bosta shipment with Bosta and
+// Shopify, fixes what it safely can (status / Bosta state / Shopify shipped flag) and pops one "Bosta check" alert listing
+// anything still wrong. Last result in app_settings "bosta_health".
 // Every exception is also kept in shipments.exceptions [{at, reason, kind}] so history survives after the shipment moves on.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -19,6 +22,81 @@ const kindOf = (r: string) =>
 type Ex = { at: string; reason: string; kind: string };
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { "content-type": "application/json" } });
 
+const SHOP = (Deno.env.get("SHOPIFY_SHOP") ?? "").replace(/\.myshopify\.com$/, "").replace(/^https?:\/\//, "");
+async function shopifyGql(query: string, variables: Record<string, unknown> = {}) {
+  const t = await fetch(`https://${SHOP}.myshopify.com/admin/oauth/access_token`, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "client_credentials", client_id: Deno.env.get("SHOPIFY_CLIENT_ID") ?? "", client_secret: Deno.env.get("SHOPIFY_CLIENT_SECRET") ?? "" }) });
+  if (!t.ok) throw new Error(`Shopify login failed (${t.status})`);
+  const tok = (await t.json()).access_token;
+  const r = await fetch(`https://${SHOP}.myshopify.com/admin/api/2026-10/graphql.json`, { method: "POST", headers: { "content-type": "application/json", "X-Shopify-Access-Token": tok }, body: JSON.stringify({ query, variables }) });
+  const b = await r.json().catch(() => ({}));
+  if (!r.ok || b.errors) throw new Error(`Shopify: ${JSON.stringify(b.errors ?? b).slice(0, 200)}`);
+  return b.data;
+}
+const appStatus = (st: string, current: string) => {
+  const n = st.toLowerCase();
+  if (/ready to return|returned|return/.test(n)) return "returned";
+  if (/\bdelivered\b/.test(n) && !/out for|undeliver|ready for/.test(n)) return "delivered";
+  if (/out for delivery|transit|ready for delivery|hub|picked|warehouse|exception/.test(n)) return "picked_up";
+  return current;
+};
+
+/** Every 3 hours: Bosta vs app vs Shopify for every Bosta shipment; fix what is safe, alert the rest. */
+async function health() {
+  const fixed: string[] = [], issues: string[] = [];
+  const { data: rows, error } = await admin.from("shipments")
+    .select("id, order_id, order_name, tracking, status, nok_status, nok_checked_at, bosta_state, awb_path, shopify_fulfilled, created_at, updated_at, recipient, cod_amount")
+    .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 45 * 864e5).toISOString());
+  if (error) throw error;
+  const H = 3600_000, now = Date.now();
+  for (const r of rows ?? []) {
+    const name = r.order_name ?? r.tracking;
+    const open = ["ready", "picked_up"].includes(String(r.status));
+    const recent = now - new Date(r.updated_at ?? r.created_at).getTime() < 10 * 864e5;
+    if (!open && !recent) continue;
+    // 1. app status vs Bosta's own record
+    const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
+    if (g.status !== 200 || !g.body?.data) { issues.push(`${name}: Bosta could not be read (${g.status})`); continue; }
+    const d = g.body.data, st = d.state ?? {};
+    const value = String(st.value ?? "");
+    // Bosta sets deliveryTime also when a return is handed back to you: only the state value counts
+    const delivered = /^delivered/i.test(value);
+    const canceled = !!st.canceled;
+    const want = delivered ? "delivered" : appStatus(value, String(r.status));
+    const patch: Record<string, unknown> = {};
+    if (value && value !== r.nok_status) { patch.nok_status = value; fixed.push(`${name}: status "${r.nok_status ?? "-"}" -> "${value}"`); }
+    if (want !== r.status && r.status !== "returned") { patch.status = want; fixed.push(`${name}: app status ${r.status} -> ${want}`); }
+    const bs = r.bosta_state ?? {};
+    if (canceled && !bs.canceled_at) { patch.bosta_state = { ...bs, canceled_at: st.canceled.time ?? new Date().toISOString(), returning: !delivered, waiting: false, value }; fixed.push(`${name}: marked as coming back (cancelled in Bosta)`); }
+    if (delivered && (bs.returning || bs.waiting)) { patch.bosta_state = { ...bs, delivered: true, returning: false, waiting: false, value }; fixed.push(`${name}: cleared old refused flag (delivered)`); }
+    if (Object.keys(patch).length) { patch.updated_at = new Date().toISOString(); patch.nok_checked_at = patch.updated_at; await admin.from("shipments").update(patch).eq("id", r.id); }
+    if (!open && !Object.keys(patch).length) continue;
+    // 2. Shopify shipped flag
+    if (r.order_id && !r.shopify_fulfilled) {
+      try {
+        const o = await shopifyGql(`query($id: ID!){ order(id: $id){ displayFulfillmentStatus cancelledAt } }`, { id: `gid://shopify/Order/${r.order_id}` });
+        const fs = String(o?.order?.displayFulfillmentStatus ?? "");
+        if (/^FULFILLED|PARTIALLY_FULFILLED/.test(fs)) { await admin.from("shipments").update({ shopify_fulfilled: true }).eq("id", r.id); fixed.push(`${name}: Shopify already shipped, app updated`); }
+        else if (o?.order?.cancelledAt) issues.push(`${name}: order is cancelled in Shopify but has a Bosta shipment`);
+        else if (now - new Date(r.created_at).getTime() > H) issues.push(`${name}: not marked shipped in Shopify`);
+      } catch (e) { issues.push(`${name}: Shopify check failed (${String((e as Error).message).slice(0, 80)})`); }
+    }
+    // 3. things only the owner / Bosta can fix
+    if (open && !r.awb_path && now - new Date(r.created_at).getTime() > 3 * H) issues.push(`${name}: no shipping label yet`);
+    const last = [...(Array.isArray(d.timeline) ? d.timeline : [])].filter((t: { done?: boolean; date?: string }) => t.done && t.date).map((t: { date: string }) => new Date(t.date).getTime()).sort().at(-1);
+    if (open && last && now - last > 5 * 864e5) issues.push(`${name}: no movement at Bosta for ${Math.floor((now - last) / 864e5)} days (${value})`);
+    if (open && value === "Pickup requested" && now - new Date(r.created_at).getTime() > 48 * H) issues.push(`${name}: Bosta has not picked it up after 2 days`);
+  }
+  await admin.from("app_settings").upsert({ key: "bosta_health", value: { at: new Date().toISOString(), checked: rows?.length ?? 0, fixed, issues } });
+  // one alert per run, only for news (same issue list as last time = no new alert)
+  if (fixed.length || issues.length) {
+    const detail = [fixed.length ? `Fixed: ${fixed.join("; ")}` : "", issues.length ? `Needs a look: ${issues.join("; ")}` : ""].filter(Boolean).join(" · ").slice(0, 1500);
+    const { data: prev } = await admin.from("wa_alerts").select("detail").eq("kind", "Bosta check").order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (fixed.length || prev?.detail !== detail) await admin.from("wa_alerts").insert({ order_name: "Bosta check", kind: "Bosta check", detail });
+  }
+  return { checked: rows?.length ?? 0, fixed, issues };
+}
+
 async function bosta(path: string) {
   const key = Deno.env.get("BOSTA_API_KEY");
   if (!key) throw new Error("BOSTA_API_KEY is not set");
@@ -29,6 +107,8 @@ async function bosta(path: string) {
 Deno.serve(async (req) => {
   if (!CRON_SECRET || (req.headers.get("x-cron-secret") ?? "") !== CRON_SECRET) return json({ error: "not allowed" }, 401);
   try {
+    const body = await req.json().catch(() => ({}));
+    if (body?.mode === "health") return json(await health());
     const { data: rows, error } = await admin.from("shipments")
       .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet, attempts, status, bosta_state, awb_path")
       .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 60 * 864e5).toISOString());
