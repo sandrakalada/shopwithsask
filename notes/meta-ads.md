@@ -1163,3 +1163,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-13 18:35 UTC check
 - Spend today: FB catalog 254.5 (9 ATC), IG catalog 125.1 (10 ATC, 1 purch; IG budget nearly used). Total about 380.
 - Orders today: #1504 2,620 IG catalog only. Product set 177. Limit about 4,808 left. No ad issues.
+
+## 2026-12-13 21:35 UTC check
+- Spend today: FB catalog 309.7 (9 ATC, 0 purch), IG catalog 144.8 (10 ATC, 1 purch). Total about 455.
+- Orders Sunday (Cairo): 1, #1504 2,620 IG catalog. Product set 177. Limit about 4,740 left. No ad issues. FB catalog had a weak day (0 orders on 310).
