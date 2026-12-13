@@ -151,10 +151,10 @@ export default function SettlementPage() {
           return (
             <section className="card p-4">
               <p className="text-xs uppercase tracking-wide text-taupe">Bosta shipping bundle</p>
-              <p className="mt-1 text-xs text-taupe">{BOSTA_PAYMENTS.length} bundle{BOSTA_PAYMENTS.length === 1 ? "" : "s"} bought: {BOSTA_PAYMENTS.map((p) => `${new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${egp(p.amount)} + ${BOSTA_BUNDLE_FEE} fee`).join(" · ")}.</p>
+              <p className="mt-1 text-xs text-taupe">{BOSTA_PAYMENTS.length} bundle{BOSTA_PAYMENTS.length === 1 ? "" : "s"} bought: {BOSTA_PAYMENTS.map((p) => `${new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${egp(p.amount)}${BOSTA_BUNDLE_FEE ? ` + ${BOSTA_BUNDLE_FEE} fee` : ""}`).join(" · ")}.</p>
               <p className="mt-1 text-xs text-taupe">Already paid to Bosta. It pays the shipping price of each order (shown as EGP 0 in Bosta); the small fees still come out of the cash.</p>
               <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
-                <div><p className="text-xs text-taupe">Paid</p><p className="font-semibold">{egp(paid + bostaBundleFees())}</p><p className="text-[11px] text-faint">incl. {egp(bostaBundleFees())} fees</p></div>
+                <div><p className="text-xs text-taupe">Paid</p><p className="font-semibold">{egp(paid + bostaBundleFees())}</p>{bostaBundleFees() > 0 && <p className="text-[11px] text-faint">incl. {egp(bostaBundleFees())} fees</p>}</div>
                 <div><p className="text-xs text-taupe">Shipping used</p><p className="font-semibold">{egp(Math.round(used * 100) / 100)}</p></div>
                 <div><p className="text-xs text-taupe">Left</p><p className={`font-semibold ${left < 0 ? "text-danger" : "text-success"}`}>{egp(Math.round(left * 100) / 100)}</p></div>
               </div>

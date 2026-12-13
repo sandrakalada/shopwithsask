@@ -26,7 +26,7 @@ export const BOSTA_FLEX_CUT = 20;
 /** Paid to Bosta every month; fees are taken from this balance. */
 export const BOSTA_MONTHLY = 2000;
 /** Money already paid to Bosta (prepaid balance). Fees come out of it first, so cash is transferred in full until it runs out. Add a line for each new payment. */
-export const BOSTA_BUNDLE_FEE = 20; // Bosta charges 20 EGP on top of each 2,000 EGP bundle
+export const BOSTA_BUNDLE_FEE = 0; // no fee on bundles (owner: paid exactly 2,000 each)
 export const BOSTA_PAYMENTS: { date: string; amount: number }[] = [{ date: "2026-12-01", amount: 2000 }, { date: "2026-12-13", amount: 2000 }];
 export const bostaBundleFees = () => BOSTA_PAYMENTS.length * BOSTA_BUNDLE_FEE;
 export const bostaPaidTotal = () => BOSTA_PAYMENTS.reduce((t, p) => t + p.amount, 0);
