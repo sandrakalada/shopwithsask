@@ -1159,3 +1159,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Spend today: FB catalog 190.8 (8 ATC), IG catalog 98.4 (10 ATC, 1 purch). Total about 289.
 - Orders today: #1504 2,620 IG catalog only. Product set 177. Limit about 4,898 left (reset Dec 13). No ad issues.
 - 2026-12-13 ~15:55 UTC owner "anything down or needs fixing": site 200; account active, limit reset; both catalog ads ACTIVE, no review issues, url_tags present. Catalog diagnostics: 164 "not shown" = sold-out items (expected); 19 unmatched ViewContent IDs were the products published Dec 11, now in catalog in stock (diagnostic lag). Only open item: owner's yes on catalog placement/age fix.
+
+## 2026-12-13 18:35 UTC check
+- Spend today: FB catalog 254.5 (9 ATC), IG catalog 125.1 (10 ATC, 1 purch; IG budget nearly used). Total about 380.
+- Orders today: #1504 2,620 IG catalog only. Product set 177. Limit about 4,808 left. No ad issues.
