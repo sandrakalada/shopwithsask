@@ -251,13 +251,19 @@ function ShipmentView({ id }: { id: string }) {
           ) : (
             <>
               <section className="card p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-xs text-taupe">Tracking number</p>
-                    <p className="text-xl font-semibold" dir="ltr">{s.tracking}</p>
-                  </div>
-                  <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-semibold ${statusTone(s)}`}>{statusText(s)}</span>
+                <div className="min-w-0">
+                  <p className="text-xs text-taupe">Tracking number</p>
+                  <p className="text-xl font-semibold" dir="ltr">{s.tracking}</p>
                 </div>
+                {(() => {
+                  const [head, ...rest] = statusText(s).split(" · ");
+                  return (
+                    <div className="mt-2">
+                      <span className={`inline-block max-w-full rounded-lg px-2.5 py-1 text-[13px] font-semibold leading-snug ${statusTone(s)}`}>{head}</span>
+                      {rest.length > 0 && <p className="mt-1 text-xs text-taupe">{rest.join(" · ")}</p>}
+                    </div>
+                  );
+                })()}
                 <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
                   <div>
                     <p className="text-xs text-taupe">Cash to collect</p>
@@ -282,10 +288,10 @@ function ShipmentView({ id }: { id: string }) {
                         <p className="text-[11px] font-semibold uppercase tracking-wide text-taupe">Bosta timeline{s.bosta_state?.checked_at ? ` · ${when(s.bosta_state.checked_at)}` : ""}</p>
                         <ol className="mt-1.5 space-y-1">
                           {s.bosta_state!.timeline!.map((t, i) => (
-                            <li key={i} className="flex items-center gap-2">
-                              <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${t.done ? "bg-success text-white" : "border border-taupe/40 bg-white"}`} aria-hidden>{t.done ? "\u2713" : ""}</span>
-                              <span className={`flex-1 ${t.done ? "font-semibold" : "text-taupe"}`}>{timelineLabel(t.value)}{t.desc ? ` · ${t.desc}` : ""}</span>
-                              {t.date && <span className="text-xs text-taupe">{new Date(t.date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>}
+                            <li key={i} className="flex items-start gap-2">
+                              <span className={`flex h-4 w-4 shrink-0 items-center justify-center mt-0.5 rounded-full text-[10px] ${t.done ? "bg-success text-white" : "border border-taupe/40 bg-white"}`} aria-hidden>{t.done ? "\u2713" : ""}</span>
+                              <span className={`min-w-0 flex-1 ${t.done ? "font-semibold" : "text-taupe"}`}>{timelineLabel(t.value)}{t.desc && /attempt/i.test(t.desc) ? ` · ${t.desc}` : ""}{t.desc && !/attempt/i.test(t.desc) && <span className="block text-xs font-normal text-taupe">{t.desc}</span>}</span>
+                              {t.date && <span className="shrink-0 pt-0.5 text-xs text-taupe">{new Date(t.date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>}
                             </li>
                           ))}
                         </ol>

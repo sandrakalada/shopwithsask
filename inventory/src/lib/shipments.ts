@@ -44,8 +44,20 @@ export const refusedReturning = (s: Pick<Shipment, "status" | "nok_status"> & { 
   if (s.bosta_state && typeof s.bosta_state.returning === "boolean") return s.bosta_state.returning;
   return (s.exceptions ?? []).some((e) => e.kind === "refused");
 };
-export const statusText = (s: Pick<Shipment, "status" | "nok_status" | "nok_location"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"] }) =>
+/** Bosta's tracking steps can be newer than its timeline (read every 15 min): e.g. back out for delivery after a failed try. */
+const newerStep = (s: { nok_steps?: Shipment["nok_steps"]; bosta_state?: Shipment["bosta_state"] }) => {
+  const now = timelineNow(s);
+  const steps = (s.nok_steps ?? []).filter((x) => x.done && x.time);
+  const last = steps.at(-1);
+  if (!now?.date || !last?.time || new Date(last.time).getTime() <= new Date(now.date).getTime()) return null;
+  // courier took it out again after a failed try
+  if (/^picked up$/i.test(last.label ?? "") && steps.slice(0, -1).some((x) => /^exception$/i.test(x.label ?? ""))) return "Out for delivery again";
+  return null;
+};
+export const statusText = (s: Pick<Shipment, "status" | "nok_status" | "nok_location"> & { exceptions?: Shipment["exceptions"]; bosta_state?: Shipment["bosta_state"]; nok_steps?: Shipment["nok_steps"] }) =>
   refusedReturning(s) ? ((s.exceptions ?? []).some((e) => e.kind === "refused") || /cancel|refus/i.test(s.bosta_state?.last_exception ?? "") ? "Refused · coming back" : "Coming back to you")
+  : (s.status === "picked_up" || s.status === "ready") && newerStep(s) ? newerStep(s)! + (s.nok_location ? ` · last try: ${s.nok_location}` : "")
+  : refusedReturning(s) ? ((s.exceptions ?? []).some((e) => e.kind === "refused") || /cancel|refus/i.test(s.bosta_state?.last_exception ?? "") ? "Refused · coming back" : "Coming back to you")
   // open shipment: follow Bosta's own timeline so the app says exactly what Bosta says
   : (s.status === "picked_up" || s.status === "ready") && !/^delivered/i.test(s.nok_status ?? "") && timelineNow(s) ? timelineLabel(timelineNow(s)!.value) + (timelineNow(s)!.desc ? ` · ${timelineNow(s)!.desc}` : "") : (s.nok_status && /^exception$/i.test(s.nok_status.trim()) ? exceptionShort(s.nok_location) : s.nok_status) || STATUS_LABEL[s.status];
 /** Pill colour: red when the courier could not deliver. */
