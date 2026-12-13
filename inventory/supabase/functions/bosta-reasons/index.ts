@@ -8,7 +8,8 @@
 // While Bosta waits for the owner to choose (return or try again), a "Bosta: waiting for your decision" alert pops once an hour.
 // Health check (every 3 hours, body {"mode":"health"}, cron sask-bosta-health): compares every Bosta shipment with Bosta and
 // Shopify, fixes what it safely can (status / Bosta state / Shopify shipped flag) and pops one "Bosta check" alert listing
-// anything still wrong. Last result in app_settings "bosta_health".
+// anything still wrong. Also checks the money: refreshes Bosta's per-order wallet figures (14 days), flags stale COD, FlexShip
+// refusals without the 85, orders delivered/returned 3+ days without a deposit. Last result in app_settings "bosta_health".
 // Every exception is also kept in shipments.exceptions [{at, reason, kind}] so history survives after the shipment moves on.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -45,10 +46,49 @@ const appStatus = (st: string, current: string) => {
 async function health() {
   const fixed: string[] = [], issues: string[] = [];
   const { data: rows, error } = await admin.from("shipments")
-    .select("id, order_id, order_name, tracking, status, nok_status, nok_checked_at, bosta_state, awb_path, shopify_fulfilled, created_at, updated_at, recipient, cod_amount")
+    .select("id, order_id, order_name, tracking, status, nok_status, nok_checked_at, bosta_state, awb_path, shopify_fulfilled, created_at, updated_at, recipient, cod_amount, bosta_wallet")
     .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 45 * 864e5).toISOString());
   if (error) throw error;
   const H = 3600_000, now = Date.now();
+  // 4. money (settlement): Bosta's per-order wallet figures vs the real cash, so Settlement keeps matching the Bosta wallet
+  for (const r of rows ?? []) {
+    const name = r.order_name ?? r.tracking;
+    const w = r.bosta_wallet;
+    const delivered = /^delivered/i.test(String(r.nok_status ?? ""));
+    const done = delivered || /return/i.test(String(r.nok_status ?? "")) || r.status === "returned";
+    const age = now - new Date(r.updated_at ?? r.created_at).getTime();
+    if (!w?.deposited_at) {
+      if (done && age > 3 * 864e5) issues.push(`${name}: ${delivered ? "delivered" : "returned"} over 3 days ago but Bosta has not put it in the wallet yet`);
+      continue;
+    }
+    if (now - new Date(w.deposited_at).getTime() > 14 * 864e5) continue;
+    // re-read the wallet record: Bosta corrects it after a COD edit
+    const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
+    const c = g.status === 200 ? g.body?.data?.wallet?.cashCycle : null;
+    let cur = w;
+    if (c && typeof c === "object") {
+      const nw: Record<string, unknown> = { ...w };
+      let diff = false;
+      for (const k of ["cod", "bosta_fees", "shipping_fees", "bundle_discount", "collection_fees", "insurance_fees", "opening_package_fees", "flex_ship_fees", "cod_fees", "vat", "deposited_amt", "total_amount"]) {
+        if (c[k] == null) continue;
+        if (Number(c[k]) !== Number(w[k] ?? NaN)) diff = true;
+        nw[k] = Number(c[k]);
+      }
+      if (diff) { await admin.from("shipments").update({ bosta_wallet: nw }).eq("id", r.id); fixed.push(`${name}: Bosta money figures refreshed`); cur = nw; }
+    }
+    const total = Number(cur.total_amount ?? 0), cod = Number(r.cod_amount ?? 0);
+    if (now - new Date(w.deposited_at).getTime() > 3 * 864e5) continue; // flag each order once, in its first days
+    // the app uses the COD for delivered orders whose wallet record says less (stale cod); flag it so it can be checked against the wallet
+    if (delivered && cod > 0 && total < cod) issues.push(`${name}: Bosta's order record shows ${total} collected but the COD is ${cod} (app uses ${cod}; check the Bosta wallet)`);
+    // FlexShip: the customer who refuses pays 85 into the wallet; deposited_amt leaves it out, the app adds it back
+    if (Number(cur.flex_ship_fees ?? 0) > 0 && total < 85) issues.push(`${name}: FlexShip refusal but Bosta shows ${total} paid by the customer instead of 85`);
+    if (Math.abs(Number(cur.bosta_fees ?? 0)) > 100) issues.push(`${name}: unusually high Bosta fees (${cur.bosta_fees})`);
+  }
+  // wallet total the app expects (same formula as Settlement), saved for reference
+  const walletTotal = Math.round((rows ?? []).filter((r) => r.bosta_wallet?.deposited_at).reduce((t, r) => {
+    const w = r.bosta_wallet, del = /^delivered/i.test(String(r.nok_status ?? ""));
+    return t + Math.max(Number(w.total_amount ?? 0), del ? Number(r.cod_amount ?? 0) : 0) - Number(w.bosta_fees ?? 0);
+  }, 0) * 100) / 100;
   for (const r of rows ?? []) {
     const name = r.order_name ?? r.tracking;
     const open = ["ready", "picked_up"].includes(String(r.status));
@@ -87,7 +127,7 @@ async function health() {
     if (open && last && now - last > 5 * 864e5) issues.push(`${name}: no movement at Bosta for ${Math.floor((now - last) / 864e5)} days (${value})`);
     if (open && value === "Pickup requested" && now - new Date(r.created_at).getTime() > 48 * H) issues.push(`${name}: Bosta has not picked it up after 2 days`);
   }
-  await admin.from("app_settings").upsert({ key: "bosta_health", value: { at: new Date().toISOString(), checked: rows?.length ?? 0, fixed, issues } });
+  await admin.from("app_settings").upsert({ key: "bosta_health", value: { at: new Date().toISOString(), checked: rows?.length ?? 0, fixed, issues, wallet_total_45d: walletTotal } });
   // one alert per run, only for news (same issue list as last time = no new alert)
   if (fixed.length || issues.length) {
     const detail = [fixed.length ? `Fixed: ${fixed.join("; ")}` : "", issues.length ? `Needs a look: ${issues.join("; ")}` : ""].filter(Boolean).join(" · ").slice(0, 1500);
