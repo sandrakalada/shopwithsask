@@ -27,7 +27,9 @@ export const BOSTA_FLEX_CUT = 20;
 export const BOSTA_MONTHLY = 2000;
 /** Money already paid to Bosta (prepaid balance). Fees come out of it first, so cash is transferred in full until it runs out. Add a line for each new payment. */
 export const BOSTA_BUNDLE_FEE = 0; // no fee on bundles (owner: paid exactly 2,000 each)
-export const BOSTA_PAYMENTS: { date: string; amount: number }[] = [{ date: "2026-12-01", amount: 2000 }, { date: "2026-12-13", amount: 2000 }];
+export const BOSTA_PAYMENTS: { date: string; amount: number; orders: number }[] = [{ date: "2026-12-01", amount: 2000, orders: 20 }, { date: "2026-12-13", amount: 2000, orders: 20 }];
+/** Each 2,000 bundle covers 20 orders (Bosta counts orders, not money). */
+export const bostaBundleOrders = () => BOSTA_PAYMENTS.reduce((t, p) => t + p.orders, 0);
 export const bostaBundleFees = () => BOSTA_PAYMENTS.length * BOSTA_BUNDLE_FEE;
 export const bostaPaidTotal = () => BOSTA_PAYMENTS.reduce((t, p) => t + p.amount, 0);
 /** Old flat per-shipment cost; null = use the real fees above. */

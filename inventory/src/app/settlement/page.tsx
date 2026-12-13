@@ -11,7 +11,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { bostaPaidTotal, isBosta, BOSTA_TRANSFER_FEE, BOSTA_PAYMENTS, BOSTA_BUNDLE_FEE, bostaBundleFees, FIRST_PAYDAY, lastPayday, nextPayday, settle } from "@/lib/settlement";
+import { bostaPaidTotal, isBosta, BOSTA_TRANSFER_FEE, BOSTA_PAYMENTS, bostaBundleOrders, FIRST_PAYDAY, lastPayday, nextPayday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean; prepaid: number };
 
@@ -137,20 +137,22 @@ export default function SettlementPage() {
         </section>
 
         {rows.length > 0 && (() => {
-          const paid = bostaPaidTotal();
-          const used = rows.reduce((t, r) => t + r.prepaid, 0);
-          const left = paid - used;
+          const paid = bostaPaidTotal(), total = bostaBundleOrders();
+          // Bosta counts one order from the bundle when it settles it (bundle_discount on its record)
+          const used = rows.filter((r) => r.prepaid > 0).length;
+          const coming = rows.filter((r) => !r.exact && (r.stage === "on_way" || r.stage === "transfer" || r.stage === "returned")).length;
+          const left = total - used, after = left - coming;
           return (
             <section className="card p-4">
               <p className="text-xs uppercase tracking-wide text-taupe">Bosta shipping bundle</p>
-              <p className="mt-1 text-xs text-taupe">{BOSTA_PAYMENTS.length} bundle{BOSTA_PAYMENTS.length === 1 ? "" : "s"} bought: {BOSTA_PAYMENTS.map((p) => `${new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${egp(p.amount)}${BOSTA_BUNDLE_FEE ? ` + ${BOSTA_BUNDLE_FEE} fee` : ""}`).join(" · ")}.</p>
-              <p className="mt-1 text-xs text-taupe">Already paid to Bosta. Shipping used = what Bosta charged to the bundle on the orders it has settled (Bosta&apos;s figures); orders not settled yet are counted once Bosta settles them.</p>
+              <p className="mt-1 text-xs text-taupe">{BOSTA_PAYMENTS.length} bundle{BOSTA_PAYMENTS.length === 1 ? "" : "s"} bought ({egp(paid)}): {BOSTA_PAYMENTS.map((p) => `${new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${p.orders} orders`).join(" · ")}.</p>
               <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
-                <div><p className="text-xs text-taupe">Paid</p><p className="font-semibold">{egp(paid + bostaBundleFees())}</p>{bostaBundleFees() > 0 && <p className="text-[11px] text-faint">incl. {egp(bostaBundleFees())} fees</p>}</div>
-                <div><p className="text-xs text-taupe">Shipping used</p><p className="font-semibold">{egp(Math.round(used * 100) / 100)}</p></div>
-                <div><p className="text-xs text-taupe">Left</p><p className={`font-semibold ${left < 0 ? "text-danger" : "text-success"}`}>{egp(Math.round(left * 100) / 100)}</p></div>
+                <div><p className="text-xs text-taupe">Orders bought</p><p className="font-semibold">{total}</p></div>
+                <div><p className="text-xs text-taupe">Used</p><p className="font-semibold">{used}</p><p className="text-[11px] text-faint">settled by Bosta</p></div>
+                <div><p className="text-xs text-taupe">Remaining</p><p className={`font-semibold ${left <= 0 ? "text-danger" : "text-success"}`}>{left}</p></div>
               </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className={`h-full ${left < 0 ? "bg-danger" : "bg-success"}`} style={{ width: `${Math.min(100, (used / paid) * 100)}%` }} /></div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className={`h-full ${left <= 0 ? "bg-danger" : "bg-success"}`} style={{ width: `${Math.min(100, (used / total) * 100)}%` }} /></div>
+              <p className={`mt-2 text-xs ${after <= 0 ? "text-danger" : "text-taupe"}`}>{coming} order{coming === 1 ? "" : "s"} with Bosta now will use {coming === 1 ? "one" : "them"} when settled: {after > 0 ? `${after} left after that` : after === 0 ? "the bundle is then used up" : `${-after} more than the bundle covers, buy a new one`}.</p>
             </section>
           );
         })()}
