@@ -1145,3 +1145,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-13 06:35 UTC check
 - New order #1504 2,620 (Striped Summer Mini Dress, Tapestry Patchwork Tie-Back Vest, Black and White Striped Dress), Cairo, 05:25 UTC, IG catalog campaign (utm source fb, so via a Facebook placement of the IG catalog ad set).
 - Spend today: FB catalog 42.3 (0 ATC), IG catalog 34.3 (10 ATC, 1 purch). Product set 177. Limit about 2,044 left. No ad issues.
+
+## 2026-12-13 09:35 UTC check
+- Spend today: FB catalog 92.7 (0 ATC), IG catalog 56.5 (10 ATC, 1 purch). Total about 149.
+- Orders today: #1504 2,620 IG catalog. No new orders. Product set 177. Limit about 1,977 left. No ad issues.
