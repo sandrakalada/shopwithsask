@@ -105,31 +105,36 @@ export default function SettlementPage() {
           <p className="text-xs uppercase tracking-wide text-taupe">Expected cash with shipping companies</p>
           <p className="mt-1 text-[32px] font-bold tracking-tight">{money(withCompany)}</p>
           <p className="text-sm text-taupe">Bosta fees taken off, from {holding.length} order{holding.length === 1 ? "" : "s"} still with the shipping company ({egp(withCompanyCod)} cash to collect).</p>
-          <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-3 text-sm">
-            <div>
-              <p className="text-xs text-taupe">{next.getTime() === FIRST_PAYDAY.getTime() ? "First transfer" : "Next transfer"} {isToday ? "today" : day(next)}</p>
-              <p className="font-semibold">{money(transfer)}</p>
-              <p className="text-xs text-taupe">cash Bosta deposited a week before, after the {BOSTA_TRANSFER_FEE} EGP transfer fee{next.getTime() === FIRST_PAYDAY.getTime() ? ". No transfer received before this one." : ""}</p>
-            </div>
-            <div>
-              <p className="text-xs text-taupe">On the way</p>
-              <p className="font-semibold">{money(onWay)}</p>
-              <p className="text-xs text-taupe">if all are delivered</p>
-            </div>
-            {(notDeposited.length > 0 || laterDeposited.length > 0) && (
-              <div className="col-span-2">
-                <p className="text-xs text-taupe">Delivered, in a later transfer</p>
-                <p className="font-semibold">{money([...notDeposited, ...laterDeposited].reduce((t, r) => t + r.net, 0))}</p>
-                <p className="text-xs text-taupe">{laterDeposited.length ? `${laterDeposited.length} deposited by Bosta` : ""}{laterDeposited.length && notDeposited.length ? " · " : ""}{notDeposited.length ? `${notDeposited.length} not deposited yet (estimate)` : ""}</p>
+          {(() => {
+            // upcoming Bosta transfers, one row per Wednesday (25 EGP taken from each)
+            const byDay = new Map<string, Row[]>();
+            for (const r of rows) if (r.stage === "transfer" && r.payDate) {
+              const k = new Date(r.payDate).toDateString();
+              byDay.set(k, [...(byDay.get(k) ?? []), r]);
+            }
+            const days = [...byDay.entries()].sort((x, y) => new Date(x[0]).getTime() - new Date(y[0]).getTime());
+            const Line = ({ label, sub, value, tone = "" }: { label: string; sub: string; value: number; tone?: string }) => (
+              <div className="flex items-start justify-between gap-3 py-2.5">
+                <div className="min-w-0"><p className="text-sm font-semibold">{label}</p><p className="text-xs text-taupe">{sub}</p></div>
+                <p className={`shrink-0 text-sm font-semibold ${tone}`}>{money(value)}</p>
               </div>
-            )}
-            {sum((r) => r.overdue, "net") !== 0 && (
-              <div className="col-span-2">
-                <p className="text-xs text-taupe">Delivered over 3 days ago, Bosta has not deposited it yet</p>
-                <p className="font-semibold text-danger">{money(sum((r) => r.overdue, "net"))}</p>
+            );
+            const n = (k: number) => `${k} order${k === 1 ? "" : "s"}`;
+            return (
+              <div className="mt-4 divide-y divide-line border-t border-line">
+                {days.map(([k, list], i) => {
+                  const d = new Date(k);
+                  const first = d.getTime() === FIRST_PAYDAY.getTime();
+                  const total = list.reduce((t, r) => t + r.net, 0) - BOSTA_TRANSFER_FEE;
+                  return <Line key={k} label={`${first ? "First transfer" : i === 0 ? "Next transfer" : "Following transfer"} · ${d.toDateString() === new Date().toDateString() ? "today" : day(d)}`} sub={`${n(list.length)} deposited by Bosta${first ? " · no transfer before this one" : ""}`} value={total} tone={i === 0 ? "text-success" : ""} />;
+                })}
+                {notDeposited.length > 0 && <Line label="Delivered, not deposited yet" sub={`${n(notDeposited.length)} · goes into a later transfer (estimate)`} value={notDeposited.reduce((t, r) => t + r.net, 0)} />}
+                {sum((r) => r.overdue, "net") !== 0 && <Line label="Late: delivered over 3 days ago" sub="Bosta has not deposited it yet" value={sum((r) => r.overdue, "net")} tone="text-danger" />}
+                <Line label="On the way" sub={`${n(rows.filter((r) => r.stage === "on_way").length)} · if all are delivered`} value={onWay} />
+                <p className="pt-2.5 text-[11px] text-faint">Bosta transfers every Wednesday the cash it deposited at least a week before, minus {BOSTA_TRANSFER_FEE} EGP per transfer.</p>
               </div>
-            )}
-          </div>
+            );
+          })()}
         </section>
 
         {rows.length > 0 && (() => {
@@ -211,7 +216,7 @@ export default function SettlementPage() {
           <div className="mt-3 grid grid-cols-2 gap-3 text-sm lg:grid-cols-4">
             <div><p className="text-xs text-taupe">Shipments</p><p className="font-semibold">{mRows.length}</p></div>
             <div><p className="text-xs text-taupe">Bosta fees from cash</p><p className="font-semibold">{egp(Math.round(mFees * 100) / 100)}</p><p className="text-[11px] text-taupe">+ {egp(Math.round(mBundle))} shipping from bundle</p></div>
-            <div><p className="text-xs text-taupe">Paid to you</p><p className="font-semibold">{money(mPaid)}</p></div>
+            <div><p className="text-xs text-taupe">Paid to you</p><p className="font-semibold">{money(mPaid)}</p>{Date.now() < FIRST_PAYDAY.getTime() && <p className="text-[11px] text-taupe">no transfer yet · first on 16 Dec</p>}</div>
             <div><p className="text-xs text-taupe">Success rate</p><p className="font-semibold">{rate === null ? "–" : `${rate}%`}</p></div>
           </div>
         </section>
