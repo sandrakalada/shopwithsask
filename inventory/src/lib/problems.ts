@@ -32,6 +32,8 @@ function rawProblem(s: Shipment): string | null {
   if (s.status === "cancelled") return null;
   const n = (s.nok_status ?? "").toLowerCase();
   if (/lost|damage/.test(n)) return s.nok_status!;
+  // owner already answered Bosta (return requested / cancelled): it is coming back, nothing to do
+  if (s.bosta_state?.canceled_at || s.bosta_state?.returning) return null;
   if (/undeliver|pending|refus/.test(n)) return `${s.nok_status}: needs your answer to Bosta`;
   // owner already answered Bosta (return requested): nothing to do, it is coming back
   if (isRefused(s) && !s.bosta_state?.canceled_at && !s.bosta_state?.returning) return "Refused by customer: tell Bosta to return it or try again";
