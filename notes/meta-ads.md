@@ -1138,3 +1138,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Budgets confirmed half: FB catalog 32000, IG catalog 12500. Jackets ad set past end time (campaign shows ACTIVE but no delivery).
 - Account day Dec 12: FB catalog 647.9 (19 ATC, 5 purch), IG catalog 222.3 (8 ATC), Jackets 95.6. No orders since Cairo midnight.
 - Product set 179. Limit about 2,132 left. No ad issues.
+
+## 2026-12-13 03:35 UTC check
+- Account day Dec 13 (1.5h): FB catalog 8.5, IG catalog 9.3 (6 ATC). No orders since Cairo midnight. Product set 179, recent products on channel. Limit about 2,103 left. No ad issues.
