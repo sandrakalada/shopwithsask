@@ -57,13 +57,21 @@ async function health() {
     const delivered = /^delivered/i.test(String(r.nok_status ?? ""));
     const done = delivered || /return/i.test(String(r.nok_status ?? "")) || r.status === "returned";
     const age = now - new Date(r.updated_at ?? r.created_at).getTime();
+    if (!done && !w?.deposited_at) continue;
+    if (w?.deposited_at && now - new Date(w.deposited_at).getTime() > 14 * 864e5) continue;
+    // re-read Bosta's record: any later edit in Bosta (COD, fees, deposit) is copied into the app
+    const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
+    if (g.status === 200 && g.body?.data) {
+      const m = bostaMoney(g.body.data), bs0 = r.bosta_state ?? {};
+      if (m.cod !== bs0.cod || m.cod_log !== bs0.cod_log || m.shipment_fees !== bs0.shipment_fees) {
+        await admin.from("shipments").update({ bosta_state: { ...bs0, ...m } }).eq("id", r.id);
+        if (bs0.shipment_fees != null || bs0.cod != null) fixed.push(`${name}: Bosta COD / fees updated`);
+      }
+    }
     if (!w?.deposited_at) {
       if (done && age > 3 * 864e5) issues.push(`${name}: ${delivered ? "delivered" : "returned"} over 3 days ago but Bosta has not put it in the wallet yet`);
       continue;
     }
-    if (now - new Date(w.deposited_at).getTime() > 14 * 864e5) continue;
-    // re-read the wallet record: Bosta corrects it after a COD edit
-    const g = await bosta(`/deliveries/business/${encodeURIComponent(r.tracking)}`);
     const c = g.status === 200 ? g.body?.data?.wallet?.cashCycle : null;
     let cur = w;
     if (c && typeof c === "object") {
@@ -79,7 +87,9 @@ async function health() {
     const total = Number(cur.total_amount ?? 0), cod = Number(r.cod_amount ?? 0);
     if (now - new Date(w.deposited_at).getTime() > 3 * 864e5) continue; // flag each order once, in its first days
     // the app uses the COD for delivered orders whose wallet record says less (stale cod); flag it so it can be checked against the wallet
-    if (delivered && cod > 0 && total < cod) issues.push(`${name}: Bosta's order record shows ${total} collected but the COD is ${cod} (app uses ${cod}; check the Bosta wallet)`);
+    const bcod = Number(r.bosta_state?.cod_log ?? 0);
+    if (delivered && bcod > 0 && total < bcod) issues.push(`${name}: Bosta's wallet record shows ${total} collected but Bosta's COD is ${bcod} (app uses ${bcod}; check the Bosta wallet)`);
+    if (cod && bcod && cod !== bcod) issues.push(`${name}: COD in Bosta is ${bcod}, in the order ${cod}`);
     // FlexShip: the customer who refuses pays 85 into the wallet; deposited_amt leaves it out, the app adds it back
     if (Number(cur.flex_ship_fees ?? 0) > 0 && total < 85) issues.push(`${name}: FlexShip refusal but Bosta shows ${total} paid by the customer instead of 85`);
     if (Math.abs(Number(cur.bosta_fees ?? 0)) > 100) issues.push(`${name}: unusually high Bosta fees (${cur.bosta_fees})`);
@@ -87,7 +97,8 @@ async function health() {
   // wallet total the app expects (same formula as Settlement), saved for reference
   const walletTotal = Math.round((rows ?? []).filter((r) => r.bosta_wallet?.deposited_at).reduce((t, r) => {
     const w = r.bosta_wallet, del = /^delivered/i.test(String(r.nok_status ?? ""));
-    return t + Math.max(Number(w.total_amount ?? 0), del ? Number(r.cod_amount ?? 0) : 0) - Number(w.bosta_fees ?? 0);
+    const collected = Number(w.total_amount ?? 0) > 0 ? Number(w.total_amount) : del ? Number(r.bosta_state?.cod_log ?? 0) : 0;
+    return t + collected - Number(w.bosta_fees ?? 0);
   }, 0) * 100) / 100;
   for (const r of rows ?? []) {
     const name = r.order_name ?? r.tracking;
@@ -137,6 +148,16 @@ async function health() {
   return { checked: rows?.length ?? 0, fixed, issues };
 }
 
+/** Bosta's own money on a delivery: COD now, the last COD Bosta set (it zeroes cod once collected), and its fees before VAT. */
+function bostaMoney(d: any) {
+  let codLog: number | null = null;
+  for (const l of Array.isArray(d?.log) ? d.log : []) {
+    const v = l?.actionsList?.cod?.after;
+    if (typeof v === "number" && v > 0) codLog = v;
+  }
+  return { cod: typeof d?.cod === "number" ? d.cod : null, cod_log: codLog, shipment_fees: typeof d?.shipmentFees === "number" ? d.shipmentFees : null };
+}
+
 async function bosta(path: string) {
   const key = Deno.env.get("BOSTA_API_KEY");
   if (!key) throw new Error("BOSTA_API_KEY is not set");
@@ -149,6 +170,16 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json().catch(() => ({}));
     if (body?.mode === "health") return json(await health());
+    // read-only look at Bosta wallet endpoints (GET only), for setting up the wallet mirror
+    if (body?.mode === "probe" && Array.isArray(body.paths)) {
+      const out: Record<string, unknown> = {};
+      for (const p of body.paths.slice(0, 30)) {
+        if (typeof p !== "string" || !/^\/[a-z0-9\-\/?=&_.]+$/i.test(p)) continue;
+        const r = await bosta(p);
+        out[p] = { status: r.status, sample: JSON.stringify(r.body).slice(0, Number(body.len) || 700) };
+      }
+      return json(out);
+    }
     const { data: rows, error } = await admin.from("shipments")
       .select("id, order_id, order_name, tracking, recipient, cod_amount, nok_status, nok_location, nok_steps, exceptions, bosta_wallet, attempts, status, bosta_state, awb_path")
       .ilike("courier", "bosta%").neq("status", "cancelled").gte("created_at", new Date(Date.now() - 60 * 864e5).toISOString());
@@ -175,6 +206,7 @@ Deno.serve(async (req) => {
         // Bosta is waiting for the owner to choose: return it or try again
         waiting: !delivered && !returning && (tl.some((t) => t.value === "waiting_for_business_action" && t.done) || (/^exception$/i.test(String(st.value ?? "")) && /cancel|refus/i.test(String(lastEx?.reason ?? "")))), attempts: typeof d.attemptsCount === "number" ? d.attemptsCount : null,
         last_exception: lastEx?.reason ?? null, last_exception_at: lastEx?.time ?? null, checked_at: new Date().toISOString(),
+        ...bostaMoney(d),
         // Bosta's own step-by-step timeline (the one in its app), kept as is
         timeline: tl.map((t: { value?: string; done?: boolean; date?: string; desc?: string }) => ({ value: t.value ?? null, done: !!t.done, date: t.date ?? null, desc: t.desc ?? null })),
       };

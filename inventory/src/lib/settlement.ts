@@ -85,13 +85,14 @@ export function payDateFor(depositedAt: string) {
 }
 
 /**
- * What Bosta really adds to the wallet for one order = cash collected - Bosta fees.
- * Not cashCycle.deposited_amt: it leaves out the 85 FlexShip fee a refusing customer pays, and its cod can be stale (0)
- * when the COD was edited after creation, while the wallet counts the real cash.
+ * Bosta's numbers only (no price list, no app math). What Bosta adds to the wallet for one order = cash collected - Bosta fees,
+ * both from Bosta's own records. Collected = the wallet record's total_amount; when Bosta left it at 0 for a delivered order,
+ * the last COD Bosta itself set on the delivery (bosta_state.cod_log). Not cashCycle.deposited_amt: it leaves out the 85 FlexShip fee.
  */
+const bostaCollected = (s: Shipment, w: BostaWallet) =>
+  Number(w.total_amount ?? 0) > 0 ? Number(w.total_amount) : /delivered/i.test(s.nok_status ?? "") ? Number(s.bosta_state?.cod_log ?? 0) : 0;
 export function walletNet(s: Shipment, w: BostaWallet) {
-  const collected = Math.max(Number(w.total_amount ?? 0), /delivered/i.test(s.nok_status ?? "") ? Number(s.cod_amount ?? 0) : 0);
-  return Math.round((collected - Number(w.bosta_fees ?? 0)) * 100) / 100;
+  return Math.round((bostaCollected(s, w) - Number(w.bosta_fees ?? 0)) * 100) / 100;
 }
 
 export function stage(s: Shipment): Stage {
@@ -115,14 +116,14 @@ export function settle(s: Shipment) {
   const w = walletOf(s);
   if (w?.deposited_at && w.deposited_amt != null) {
     const shipping = w.shipping_fees ?? 0, bundle = w.bundle_discount ?? 0, fee = w.bosta_fees ?? 0;
-    return { zone, zoneLabel, stage: st, cod: Math.max(w.cod ?? 0, /delivered/i.test(s.nok_status ?? "") ? Number(s.cod_amount ?? 0) : 0), fee, shipping, bundle, net: walletNet(s, w), exact: true, size: w.size ?? null, depositedAt: w.deposited_at, payDate: payDateFor(w.deposited_at).toISOString() };
+    return { zone, zoneLabel, stage: st, cod: bostaCollected(s, w), fee, shipping, bundle, net: walletNet(s, w), exact: true, size: w.size ?? null, depositedAt: w.deposited_at, payDate: payDateFor(w.deposited_at).toISOString() };
   }
-  const cod = Number(s.cod_amount ?? 0);
-  const xl = /x-?large/i.test(w?.size ?? "") ? BOSTA_XL_EXTRA : /large/i.test(w?.size ?? "") ? BOSTA_L_EXTRA : 0;
-  const returned = st === "returned";
-  const shipping = st === "lost" ? 0 : (returned ? BOSTA_ZONES[z].ret : BOSTA_ZONES[z].fee) + xl;
-  const fee = returned || st === "lost" ? 0 : bostaCashFees(cod);
-  return { zone, zoneLabel, stage: st, cod: returned || st === "lost" ? 0 : cod, fee, shipping, bundle: 0, net: (returned || st === "lost" ? 0 : cod) - fee, exact: false, size: w?.size ?? null, depositedAt: null as string | null, payDate: null as string | null };
+  // not deposited yet: Bosta's own COD on the delivery and Bosta's own fees (shipmentFees, shown with Bosta's 14% VAT as in its wallet)
+  const bs = s.bosta_state;
+  const returned = st === "returned" || st === "lost";
+  const cod = returned ? 0 : Number(bs?.cod ?? bs?.cod_log ?? s.cod_amount ?? 0);
+  const fee = bs?.shipment_fees != null ? Math.round(bs.shipment_fees * (1 + VAT) * 100) / 100 : 0;
+  return { zone, zoneLabel, stage: st, cod, fee, shipping: 0, bundle: 0, net: Math.round((cod - fee) * 100) / 100, exact: false, size: w?.size ?? null, depositedAt: null as string | null, payDate: null as string | null };
 }
 
 /** Bosta pays out weekly on Wednesday (3), 25 EGP per transfer. */
