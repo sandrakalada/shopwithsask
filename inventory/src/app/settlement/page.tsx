@@ -11,7 +11,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_INSURANCE, BOSTA_L_EXTRA, bostaPaidTotal, BOSTA_OPEN_PACKAGE, BOSTA_XL_EXTRA, BOSTA_ZONES, isBosta, VAT, BOSTA_TRANSFER_FEE, lastPayday, nextPayday, settle } from "@/lib/settlement";
+import { BOSTA_COD_FREE, BOSTA_FLEX_CUT, BOSTA_FLEX_FEE, BOSTA_INSURANCE, BOSTA_L_EXTRA, bostaPaidTotal, BOSTA_OPEN_PACKAGE, BOSTA_XL_EXTRA, BOSTA_ZONES, isBosta, VAT, BOSTA_TRANSFER_FEE, BOSTA_PAYMENTS, FIRST_PAYDAY, lastPayday, nextPayday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean; prepaid: number };
 
@@ -107,9 +107,9 @@ export default function SettlementPage() {
           <p className="text-sm text-taupe">Bosta fees taken off, from {holding.length} order{holding.length === 1 ? "" : "s"} still with the shipping company ({egp(withCompanyCod)} cash to collect).</p>
           <div className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-3 text-sm">
             <div>
-              <p className="text-xs text-taupe">Next transfer {isToday ? "today" : day(next)}</p>
+              <p className="text-xs text-taupe">{next.getTime() === FIRST_PAYDAY.getTime() ? "First transfer" : "Next transfer"} {isToday ? "today" : day(next)}</p>
               <p className="font-semibold">{money(transfer)}</p>
-              <p className="text-xs text-taupe">cash Bosta deposited a week before, after the {BOSTA_TRANSFER_FEE} EGP transfer fee</p>
+              <p className="text-xs text-taupe">cash Bosta deposited a week before, after the {BOSTA_TRANSFER_FEE} EGP transfer fee{next.getTime() === FIRST_PAYDAY.getTime() ? ". No transfer received before this one." : ""}</p>
             </div>
             <div>
               <p className="text-xs text-taupe">On the way</p>
@@ -139,6 +139,7 @@ export default function SettlementPage() {
           return (
             <section className="card p-4">
               <p className="text-xs uppercase tracking-wide text-taupe">Bosta shipping bundle</p>
+              <p className="mt-1 text-xs text-taupe">{BOSTA_PAYMENTS.length} bundle{BOSTA_PAYMENTS.length === 1 ? "" : "s"} bought: {BOSTA_PAYMENTS.map((p) => `${new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${egp(p.amount)}`).join(" · ")}.</p>
               <p className="mt-1 text-xs text-taupe">Already paid to Bosta. It pays the shipping price of each order (shown as EGP 0 in Bosta); the small fees still come out of the cash.</p>
               <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
                 <div><p className="text-xs text-taupe">Paid</p><p className="font-semibold">{egp(paid)}</p></div>
