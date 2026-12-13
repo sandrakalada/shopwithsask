@@ -1149,3 +1149,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-13 09:35 UTC check
 - Spend today: FB catalog 92.7 (0 ATC), IG catalog 56.5 (10 ATC, 1 purch). Total about 149.
 - Orders today: #1504 2,620 IG catalog. No new orders. Product set 177. Limit about 1,977 left. No ad issues.
+
+## 2026-12-13 12:35 UTC check
+- Spending limit was RESET (not by this session, likely owner) since 09:35: amount_spent 302,345 -> 4,709 cents, cap still 5,000 EGP. About 4,953 left.
+- Spend today: FB catalog 150.9 (8 ATC), IG catalog 81.4 (10 ATC, 1 purch). Total about 232.
+- Orders today: #1504 2,620 IG catalog. Product set 178. Purple Polka Dot Sheer Maxi Skirt back in stock (updated 10:17), on channel. No ad issues.
