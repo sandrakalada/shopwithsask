@@ -1109,4 +1109,44 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-12 09:35 UTC check
 - Account day Dec 12 so far: FB catalog 134.9 (0 ATC), IG catalog 72.2 (4 ATC), Jackets 27.4 (0 ATC). Total about 235.
 - No new orders since #1497. Product set 184. Bulk product update at 07:58 UTC (not this session), all still on FB & IG channel. Limit about 2,871 left. No ad issues.
-2026-12-12 daily report: Dec 11 Meta 1,183 EGP (FB catalog 652 / 20 ATC / 2 pur; IG Stories+Reels 263 / 10 ATC / 1; Jackets 214 / 4 ATC / 1; Post boost 54 / 0). Meta counted 4 (5,230) vs Shopify 2 Meta-paid (3,180); store 3 orders 4,095. Last 7 days Meta 6,462 EGP, Shopify Meta-paid 20 kept (26,795, ROAS 4.15) + 2 cancelled; prior 7 days 16. Spending limit 2,216 of 5,000 used. Nothing paused.
+
+## 2026-12-12 12:35 UTC check
+- Strong Saturday: 6 orders since midnight Cairo, 12,905 EGP. #1497 1,135 (no utm); #1498 1,165 Black Lace Sleeve Baseball Jacket, FB catalog (ig); #1499 3,080 Celestial Cardigan + Baseball Jacket, FB catalog (ig); #1500 1,295 Navy Heart Sweater Vest, FB catalog (fb); #1501 1,250 Sage Military Vest, New Cairo, no visit data; #1502 4,980 two jackets, Dokki, no utm. #1498/#1499 both contain the Baseball Jacket (2 min apart, Cairo): possible duplicate, owner to check.
+- Spend today: FB catalog 249 (9 ATC, 4 purch), IG catalog 103 (4 ATC), Jackets 38. Total about 391.
+- Product set 178 (sold items dropping). Limit about 2,705 left. No ad issues.
+
+## 2026-12-12 15:35 UTC check
+- Spend today: FB catalog 356.5 (13 ATC, 4 purch), IG catalog 145.6 (8 ATC), Jackets 64.8 (0 ATC). Total about 567, 21 ATC.
+- No new orders since #1502 (11:44 UTC). Day total still 6 orders, 12,905 EGP; 3 by utm from FB catalog (5,540).
+- Product set 180. Recent product updates all on FB & IG channel. Limit about 2,532 left. No ad issues.
+
+## 2026-12-12 18:35 UTC check
+- New order #1503 885 Leopard Print Pleated Skirt, Cairo, 16:05 UTC, no utm. Day: 7 orders, 13,790 EGP; 3 by utm from FB catalog (5,540).
+- Spend today: FB catalog 467.6 (15 ATC, 5 purch), IG catalog 167.6 (8 ATC), Jackets 82 (0 ATC, ends tonight). Total about 717.
+- Product set 179. Limit about 2,384 left. No ad issues.
+
+## 2026-12-12 21:35 UTC check
+- Spend today: FB catalog 570.4 (19 ATC, 5 purch), IG catalog 212.2 (8 ATC), Jackets 95.6 (0 ATC today; ends 21:59 UTC). Total about 878, 27 ATC.
+- No new orders since #1503. Day: 7 orders, 13,790 EGP; 3 by utm from FB catalog (5,540). Weekend Jackets total: 1 order by utm (#1496 1,235).
+- Product set 179. Limit about 2,227 left. Budgets halve at 22:05 UTC via trig_01H7LuzM5M87YKjicbCnNpdG. No ad issues.
+
+## 2026-12-12 22:05 UTC weekend push ended (owner plan Dec 10)
+- Budgets back to half: FB catalog 52565506125320 64000 -> 32000, IG catalog 52567105258520 25000 -> 12500. Verified (IN_PROCESS after edit). Jackets ends 21:59 UTC on its own.
+- Thu-Sat (Cairo days Dec 10-12): 13 orders, 20,485 EGP; 7 by utm from ads, 10,420 EGP (FB catalog 4: 6,015; IG catalog 2: 3,170; Jackets 1: 1,235). Meta spend Dec 10-12 (account days): 2,902.96 EGP.
+
+## 2026-12-13 00:35 UTC check (account day Dec 12 final hours)
+- Budgets confirmed half: FB catalog 32000, IG catalog 12500. Jackets ad set past end time (campaign shows ACTIVE but no delivery).
+- Account day Dec 12: FB catalog 647.9 (19 ATC, 5 purch), IG catalog 222.3 (8 ATC), Jackets 95.6. No orders since Cairo midnight.
+- Product set 179. Limit about 2,132 left. No ad issues.
+
+## 2026-12-13 03:35 UTC check
+- Account day Dec 13 (1.5h): FB catalog 8.5, IG catalog 9.3 (6 ATC). No orders since Cairo midnight. Product set 179, recent products on channel. Limit about 2,103 left. No ad issues.
+
+## 2026-12-13 06:35 UTC check
+- New order #1504 2,620 (Striped Summer Mini Dress, Tapestry Patchwork Tie-Back Vest, Black and White Striped Dress), Cairo, 05:25 UTC, IG catalog campaign (utm source fb, so via a Facebook placement of the IG catalog ad set).
+- Spend today: FB catalog 42.3 (0 ATC), IG catalog 34.3 (10 ATC, 1 purch). Product set 177. Limit about 2,044 left. No ad issues.
+
+## 2026-12-13 09:35 UTC check
+- Spend today: FB catalog 92.7 (0 ATC), IG catalog 56.5 (10 ATC, 1 purch). Total about 149.
+- Orders today: #1504 2,620 IG catalog. No new orders. Product set 177. Limit about 1,977 left. No ad issues.
+2026-12-13 daily report: Dec 12 Meta 980 EGP (FB catalog 658 / 23 ATC / Meta 5 pur 10,325; IG Stories+Reels 224 / 8 ATC / 0; Jackets 98 / 0). Shopify Dec 12: 6 orders 12,625 = 2 Meta-paid (4,375) + 4 with no tracking (8,250). Last 7 days Meta 6,505 EGP; Shopify tagged Meta-paid 14 (18,660, ROAS 2.87) vs 22 the week before (-36%), but untagged/direct orders rose to 6 (11,410): likely ad orders losing utm tags. 3 Meta orders cancelled. Nothing paused.

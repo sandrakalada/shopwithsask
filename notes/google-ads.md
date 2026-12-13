@@ -177,4 +177,4 @@ Floral jacket and navy set excluded (sold out). Each item is 1 piece: remove its
 - 2026-12-07 owner: blog posts must not link to sold-out items, daily rule. 18 sold-out links fixed in 5 posts (EN + AR, links, anchor text, images) with notes/tools/fix_blog_links.py: statement earrings, boho clothes Egypt, Cairo winter, mini skirt winter, bomber jacket. Search Console top pages also include sold-out Colorblock Windbreaker Jacket and Boho Fringe Vest (owner informed).
 - 2026-12-10 owner: cut all budgets in half. Campaign #1 budget 16101173234: 100 -> 50 EGP/day.
 - 2026-12-11: Owner: "Stop all google ads". Campaign #1 24547367896 PAUSED (only campaign in NEW account; OLD account already paused). Budget unchanged at 100/day.
-2026-12-12: Campaign #1 paused (9 EGP on Dec 11 before pause). Old account paused. No issues.
+2026-12-13: Campaign #1 paused, 0 spend; old account paused; no issues.
