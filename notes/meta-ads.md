@@ -1141,3 +1141,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## 2026-12-13 03:35 UTC check
 - Account day Dec 13 (1.5h): FB catalog 8.5, IG catalog 9.3 (6 ATC). No orders since Cairo midnight. Product set 179, recent products on channel. Limit about 2,103 left. No ad issues.
+
+## 2026-12-13 06:35 UTC check
+- New order #1504 2,620 (Striped Summer Mini Dress, Tapestry Patchwork Tie-Back Vest, Black and White Striped Dress), Cairo, 05:25 UTC, IG catalog campaign (utm source fb, so via a Facebook placement of the IG catalog ad set).
+- Spend today: FB catalog 42.3 (0 ATC), IG catalog 34.3 (10 ATC, 1 purch). Product set 177. Limit about 2,044 left. No ad issues.
