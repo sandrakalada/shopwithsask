@@ -73,7 +73,7 @@ export default function SettlementPage() {
   const next = nextPayday();
   const isToday = next.toDateString() === new Date().toDateString();
   const sum = (f: (r: Row) => boolean, k: "net" | "cod" | "fee") => rows.filter(f).reduce((t, r) => t + r[k], 0);
-  // next Wednesday pays the cycles Bosta deposited at least a week before
+  // each Wednesday pays everything Bosta deposited before that day
   const transferRaw = rows.filter((r) => r.stage === "transfer" && r.payDate && new Date(r.payDate).toDateString() === next.toDateString()).reduce((t, r) => t + r.net, 0);
   const notDeposited = rows.filter((r) => r.stage === "transfer" && !r.exact);
   const laterDeposited = rows.filter((r) => r.stage === "transfer" && r.payDate && new Date(r.payDate).toDateString() !== next.toDateString());
@@ -131,7 +131,7 @@ export default function SettlementPage() {
                 {notDeposited.length > 0 && <Line label="Delivered, not deposited yet" sub={`${n(notDeposited.length)} · goes into a later transfer (estimate)`} value={notDeposited.reduce((t, r) => t + r.net, 0)} />}
                 {sum((r) => r.overdue, "net") !== 0 && <Line label="Late: delivered over 3 days ago" sub="Bosta has not deposited it yet" value={sum((r) => r.overdue, "net")} tone="text-danger" />}
                 <Line label="On the way" sub={`${n(rows.filter((r) => r.stage === "on_way").length)} · if all are delivered`} value={onWay} />
-                <p className="pt-2.5 text-[11px] text-faint">Bosta transfers every Wednesday the cash it deposited at least a week before, minus {BOSTA_TRANSFER_FEE} EGP per transfer.</p>
+                <p className="pt-2.5 text-[11px] text-faint">Bosta transfers every Wednesday all the cash it deposited before that day, minus {BOSTA_TRANSFER_FEE} EGP per transfer.</p>
               </div>
             );
           })()}

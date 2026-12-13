@@ -72,17 +72,26 @@ export type Stage = "transfer" | "returned" | "settled" | "on_way" | "lost";
 /** Bosta's own figures, saved from its wallet once the cash is deposited. */
 export type BostaWallet = {
   size?: string | null; deposited_at?: string | null; cod?: number; bosta_fees?: number; shipping_fees?: number; bundle_discount?: number;
-  collection_fees?: number; insurance_fees?: number; opening_package_fees?: number; flex_ship_fees?: number; vat?: number; deposited_amt?: number;
+  collection_fees?: number; insurance_fees?: number; opening_package_fees?: number; flex_ship_fees?: number; vat?: number; deposited_amt?: number; total_amount?: number;
 };
 export const walletOf = (s: Shipment) => (s as Shipment & { bosta_wallet?: BostaWallet | null }).bosta_wallet ?? null;
 
-/** Bosta cashes out every Wednesday the cycles deposited at least a week before. */
+/** Bosta cashes out every Wednesday the whole wallet balance deposited before that day (weekly plan). */
 export function payDateFor(depositedAt: string) {
   const d = new Date(depositedAt);
   d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 7);
-  d.setDate(d.getDate() + ((PAYDAY - d.getDay() + 7) % 7));
+  d.setDate(d.getDate() + 1 + ((PAYDAY - d.getDay() - 1 + 14) % 7));
   return d < FIRST_PAYDAY ? new Date(FIRST_PAYDAY) : d;
+}
+
+/**
+ * What Bosta really adds to the wallet for one order = cash collected - Bosta fees.
+ * Not cashCycle.deposited_amt: it leaves out the 85 FlexShip fee a refusing customer pays, and its cod can be stale (0)
+ * when the COD was edited after creation, while the wallet counts the real cash.
+ */
+export function walletNet(s: Shipment, w: BostaWallet) {
+  const collected = Math.max(Number(w.total_amount ?? 0), /delivered/i.test(s.nok_status ?? "") ? Number(s.cod_amount ?? 0) : 0);
+  return Math.round((collected - Number(w.bosta_fees ?? 0)) * 100) / 100;
 }
 
 export function stage(s: Shipment): Stage {
@@ -106,7 +115,7 @@ export function settle(s: Shipment) {
   const w = walletOf(s);
   if (w?.deposited_at && w.deposited_amt != null) {
     const shipping = w.shipping_fees ?? 0, bundle = w.bundle_discount ?? 0, fee = w.bosta_fees ?? 0;
-    return { zone, zoneLabel, stage: st, cod: w.cod ?? 0, fee, shipping, bundle, net: w.deposited_amt, exact: true, size: w.size ?? null, depositedAt: w.deposited_at, payDate: payDateFor(w.deposited_at).toISOString() };
+    return { zone, zoneLabel, stage: st, cod: Math.max(w.cod ?? 0, /delivered/i.test(s.nok_status ?? "") ? Number(s.cod_amount ?? 0) : 0), fee, shipping, bundle, net: walletNet(s, w), exact: true, size: w.size ?? null, depositedAt: w.deposited_at, payDate: payDateFor(w.deposited_at).toISOString() };
   }
   const cod = Number(s.cod_amount ?? 0);
   const xl = /x-?large/i.test(w?.size ?? "") ? BOSTA_XL_EXTRA : /large/i.test(w?.size ?? "") ? BOSTA_L_EXTRA : 0;
