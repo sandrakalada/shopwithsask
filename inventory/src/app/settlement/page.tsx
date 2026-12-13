@@ -168,11 +168,11 @@ export default function SettlementPage() {
                 <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-taupe transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m6 9 6 6 6-6" /></svg>
               </summary>
               <ul className="divide-y divide-line border-t border-line">
-                {list.map((r) => (
+                {list.map((r, i) => (
                   <li key={r.id}>
                     <Link href={`/shipment?id=${r.id}`} className="row">
                       <div className="min-w-0 flex-1">
-                        <p className="flex items-center gap-1.5 text-sm font-semibold">{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
+                        <p className="flex items-center gap-1.5 text-sm font-semibold"><span className="shrink-0 rounded-md bg-sand px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-taupe">{i + 1}/{list.length}</span>{settlementProblem(r) && <span className={FLAG} title={settlementProblem(r)!}>!</span>}{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</p>
                         <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-taupe">
                           <span className={`rounded-full px-2 py-0.5 font-semibold ${STATUS_TONE[r.status]}`}>{courierLabel(r.nok_status, r.nok_location) ?? "Status not read yet"}</span>
                           <span>{r.zoneLabel}{r.size ? ` · ${r.size}` : ""} · COD {egp(r.cod)} · fees {egp(r.fee)}{r.prepaid > 0 ? ` · shipping ${egp(r.prepaid)} from bundle` : ""}{r.exact ? " · Bosta figures" : " · estimate"}</span>
