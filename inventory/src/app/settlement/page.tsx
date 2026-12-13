@@ -81,7 +81,9 @@ export default function SettlementPage() {
   const transfer = transferRaw !== 0 ? transferRaw - BOSTA_TRANSFER_FEE : 0;
   const onWay = sum(GROUPS[1].test, "net");
   // still with a shipping company: on the way, or delivered and waiting for the Wednesday transfer
-  const holding = rows.filter((r) => r.stage === "on_way" || r.stage === "transfer");
+  // deposited in the Bosta wallet and not paid out yet (delivered AND returned: a returned order adds the FlexShip 85 or takes its fees)
+  const inWallet = (r: Row) => r.exact && !!r.payDate && new Date(r.payDate).getTime() > Date.now() - 864e5 && r.stage !== "settled";
+  const holding = rows.filter((r) => r.stage === "on_way" || r.stage === "transfer" || inWallet(r));
   const withCompany = holding.reduce((t, r) => t + r.net, 0);
   const withCompanyCod = holding.reduce((t, r) => t + r.cod, 0);
   const couriers = [...new Set(rows.map((r) => courierName(r.courier)))].sort();
@@ -108,8 +110,8 @@ export default function SettlementPage() {
           {(() => {
             // upcoming Bosta transfers, one row per Wednesday (25 EGP taken from each)
             const byDay = new Map<string, Row[]>();
-            for (const r of rows) if (r.stage === "transfer" && r.payDate) {
-              const k = new Date(r.payDate).toDateString();
+            for (const r of rows) if (inWallet(r)) {
+              const k = new Date(r.payDate!).toDateString();
               byDay.set(k, [...(byDay.get(k) ?? []), r]);
             }
             const days = [...byDay.entries()].sort((x, y) => new Date(x[0]).getTime() - new Date(y[0]).getTime());
@@ -126,7 +128,12 @@ export default function SettlementPage() {
                   const d = new Date(k);
                   const first = d.getTime() === FIRST_PAYDAY.getTime();
                   const total = list.reduce((t, r) => t + r.net, 0) - BOSTA_TRANSFER_FEE;
-                  return <Line key={k} label={`${first ? "First transfer" : i === 0 ? "Next transfer" : "Following transfer"} · ${d.toDateString() === new Date().toDateString() ? "today" : day(d)}`} sub={`${n(list.length)} deposited by Bosta${first ? " · no transfer before this one" : ""}`} value={total} tone={i === 0 ? "text-success" : ""} />;
+                  // Bosta adds a day's deposits to the wallet balance after midnight (Cairo)
+                  const todayStr = new Date().toDateString();
+                  const now = list.filter((r) => new Date(r.depositedAt!).toDateString() !== todayStr).reduce((t, r) => t + r.net, 0);
+                  const tonight = list.reduce((t, r) => t + r.net, 0) - now;
+                  const sub = [`${n(list.length)} deposited by Bosta`, i === 0 ? `${egp(Math.round(now * 100) / 100)} in your Bosta wallet now${tonight ? ` + ${egp(Math.round(tonight * 100) / 100)} deposited today (added tonight)` : ""}` : "", `minus ${BOSTA_TRANSFER_FEE} transfer fee`, first ? "no transfer before this one" : ""].filter(Boolean).join(" · ");
+                  return <Line key={k} label={`${first ? "First transfer" : i === 0 ? "Next transfer" : "Following transfer"} · ${d.toDateString() === new Date().toDateString() ? "today" : day(d)}`} sub={sub} value={total} tone={i === 0 ? "text-success" : ""} />;
                 })}
                 {notDeposited.length > 0 && <Line label="Delivered, not deposited yet" sub={`${n(notDeposited.length)} · goes into a later transfer (estimate)`} value={notDeposited.reduce((t, r) => t + r.net, 0)} />}
                 {sum((r) => r.overdue, "net") !== 0 && <Line label="Late: delivered over 3 days ago" sub="Bosta has not deposited it yet" value={sum((r) => r.overdue, "net")} tone="text-danger" />}
