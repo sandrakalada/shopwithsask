@@ -1149,4 +1149,39 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-13 09:35 UTC check
 - Spend today: FB catalog 92.7 (0 ATC), IG catalog 56.5 (10 ATC, 1 purch). Total about 149.
 - Orders today: #1504 2,620 IG catalog. No new orders. Product set 177. Limit about 1,977 left. No ad issues.
-2026-12-13 daily report: Dec 12 Meta 980 EGP (FB catalog 658 / 23 ATC / Meta 5 pur 10,325; IG Stories+Reels 224 / 8 ATC / 0; Jackets 98 / 0). Shopify Dec 12: 6 orders 12,625 = 2 Meta-paid (4,375) + 4 with no tracking (8,250). Last 7 days Meta 6,505 EGP; Shopify tagged Meta-paid 14 (18,660, ROAS 2.87) vs 22 the week before (-36%), but untagged/direct orders rose to 6 (11,410): likely ad orders losing utm tags. 3 Meta orders cancelled. Nothing paused.
+
+## 2026-12-13 12:35 UTC check
+- Spending limit was RESET (not by this session, likely owner) since 09:35: amount_spent 302,345 -> 4,709 cents, cap still 5,000 EGP. About 4,953 left.
+- Spend today: FB catalog 150.9 (8 ATC), IG catalog 81.4 (10 ATC, 1 purch). Total about 232.
+- Orders today: #1504 2,620 IG catalog. Product set 178. Purple Polka Dot Sheer Maxi Skirt back in stock (updated 10:17), on channel. No ad issues.
+
+## 2026-12-13 15:35 UTC check
+- Spend today: FB catalog 190.8 (8 ATC), IG catalog 98.4 (10 ATC, 1 purch). Total about 289.
+- Orders today: #1504 2,620 IG catalog only. Product set 177. Limit about 4,898 left (reset Dec 13). No ad issues.
+- 2026-12-13 ~15:55 UTC owner "anything down or needs fixing": site 200; account active, limit reset; both catalog ads ACTIVE, no review issues, url_tags present. Catalog diagnostics: 164 "not shown" = sold-out items (expected); 19 unmatched ViewContent IDs were the products published Dec 11, now in catalog in stock (diagnostic lag). Only open item: owner's yes on catalog placement/age fix.
+
+## 2026-12-13 18:35 UTC check
+- Spend today: FB catalog 254.5 (9 ATC), IG catalog 125.1 (10 ATC, 1 purch; IG budget nearly used). Total about 380.
+- Orders today: #1504 2,620 IG catalog only. Product set 177. Limit about 4,808 left. No ad issues.
+
+## 2026-12-13 21:35 UTC check
+- Spend today: FB catalog 309.7 (9 ATC, 0 purch), IG catalog 144.8 (10 ATC, 1 purch). Total about 455.
+- Orders Sunday (Cairo): 1, #1504 2,620 IG catalog. Product set 177. Limit about 4,740 left. No ad issues. FB catalog had a weak day (0 orders on 310).
+
+## 2026-12-14 00:35 UTC check (account day Dec 13 final hours)
+- Account day Dec 13: FB catalog 356.5 (9 ATC, 0 purch), IG catalog 163.1 (10 ATC, 1 purch). Total about 520 (Meta may overspend a daily budget by up to 75%).
+- No orders since Cairo midnight Mon. Product set 177. Limit about 4,671 left. No ad issues.
+
+## 2026-12-14 03:35 UTC check
+- Account day Dec 14 (1.5h): FB catalog 6, IG catalog 3.3. No orders since Cairo midnight. Product set 177. Limit about 4,652 left. No ad issues.
+
+## 2026-12-14 06:35 UTC check
+- Delivery slow since 02:00 UTC-2: today FB catalog 6.2 (27 impr), IG catalog 3.8 (14 impr); hourly shows spend only 00:00-01:59 acct time. Yesterday same hour was about 76 EGP. Account status 1 (active), no ad issues, budgets intact, card on file, unbilled balance 1,427 EGP. Possibly reporting lag or a billing charge pending; recheck at 09:35.
+- No orders since Cairo midnight. Product set 177. Limit about 4,647 left.
+
+## Check 2026-12-14 09:35 UTC
+- Delivery still stalled: today FB catalog 6.2 EGP (27 impr), IG catalog 3.83 (14 impr), all in account hours 00-01, nothing since ~04:00 UTC. Yesterday final 529.64 (FB 361.17, IG 168.47).
+- No visible cause: account_status 1, disable_reason 0, ad sets/ads/campaigns ACTIVE, no issues_info, budget_remaining 31380/12117, spend_cap 5,000, amount_spent 380.30, postpaid Mastercard *3544, product set 177 in stock.
+- Shopify: 0 orders today. Latest in-stock products all published to FB & IG.
+- Told owner; asked them to look in Ads Manager / billing for a payment or delivery notice. No changes made.
+2026-12-14 daily report: Dec 13 Meta 530 EGP (half budgets from Sun 00:05; FB catalog 361 / 11 ATC / 0; IG Stories+Reels 168 / 10 ATC / 1 pur 2,620). Shopify 1 order (Meta-paid 2,620). Last 7 days Meta 6,119 EGP, Shopify Meta-paid 15 kept (21,280, ROAS 3.48) + 5 untagged (9,150); 2 cancelled; prior 7 days 19 tagged. DELIVERY STALLED today: 10 EGP / 41 impressions by 12:50 Cairo, nothing since ~06:00 Cairo, no visible API cause (likely billing/payment). Nothing paused.
