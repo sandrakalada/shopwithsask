@@ -85,6 +85,9 @@ export type Variant = {
   image_url?: string | null;
   /** pieces of this size counted in the product's storage bag (where it is, not stock); null = not counted */
   in_bag?: number | null;
+  /** this size's own storage bag when it is kept apart from the rest of the product (null = the product's bag) */
+  location?: string | null;
+  plastic_bag?: number | null;
 };
 
 export type Address = { name?: string; phone?: string; address1?: string; address2?: string; city?: string; province?: string } | null;

@@ -71,7 +71,7 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 - Shein selling price: average cost in SAR across all purchases of that product (table supplier_purchases, by supplier_sku) x 29, rounded to the nearest 10 EGP; one price for all sizes. The app cost of every variant = that same average. Recalculate both whenever a new purchase of the product is added.
 
 ## Storage bags
-- products.location ("Bag 1") + products.plastic_bag. Per size, variants.in_bag = pieces counted in that bag (location only, NEVER stock). When the owner counts a bag ("1 s same bag"), set in_bag and the location; never change quantity unless she says stock is wrong. The product page shows "N in the bag · M not in the bag" per size.
+- products.location ("Bag 1") + products.plastic_bag. Per size, variants.in_bag = pieces counted in that bag (location only, NEVER stock). When the owner counts a bag ("1 s same bag"), set in_bag and the location; never change quantity unless she says stock is wrong. The product page shows "N in the bag · M not in the bag" per size. A size kept in a different bag from the rest of the product has its own variants.location + variants.plastic_bag (null = the product's bag); bag lists use coalesce(variant, product).
 
 ## Inventory app hosting
 - Deploy the inventory app only with the Vercel CLI from inventory/ (`npx vercel deploy --prod --yes --scope shop-with-sask --token proxyinjected`). Never deploy it from git source: that builds the repo root (storefront) and the app goes 404.

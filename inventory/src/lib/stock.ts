@@ -92,7 +92,7 @@ export async function saveVariant(
     const { quantity: _q, updated_at: _u, ...rest } = row;
     void _q;
     void _u;
-    const allowed = ["id", "product_id", "title", "sku", "barcode", "price", "low_stock_at", "archived", "cost", "cost_currency", "cost_sar", "shopify_variant_id", "in_bag"];
+    const allowed = ["id", "product_id", "title", "sku", "barcode", "price", "low_stock_at", "archived", "cost", "cost_currency", "cost_sar", "shopify_variant_id", "in_bag", "location", "plastic_bag"];
     const send = Object.fromEntries(Object.entries(rest).filter(([k]) => allowed.includes(k)));
     await db.outbox.add({ table: "variants", row: send, created_at: row.updated_at });
   });

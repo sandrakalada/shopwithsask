@@ -91,7 +91,9 @@ function Storage({ product }: { product: Product }) {
 
 /** How many of this size are in the product's bag and how many are kept elsewhere. Only where it is; stock is untouched. */
 function BagCount({ product, v }: { product: Product; v: Variant }) {
-  const place = [product.location, product.plastic_bag ? `plastic bag ${product.plastic_bag}` : null].filter(Boolean).join(" · ");
+  const own = !!v.location;
+  const bag = v.location ?? product.location, pb = own ? v.plastic_bag : product.plastic_bag;
+  const place = [bag, pb ? `plastic bag ${pb}` : null].filter(Boolean).join(" · ");
   const qty = Math.max(0, v.quantity);
   async function set() {
     const raw = await askText(`How many ${variantLabel(v.title)} are in ${place}? (stock stays ${qty})`, String(v.in_bag ?? qty));
@@ -108,7 +110,7 @@ function BagCount({ product, v }: { product: Product; v: Variant }) {
         <span className="font-medium text-caramel">In the bag: not counted, tap to set</span>
       ) : (
         <>
-          <span className="font-medium text-success">{inBag} in the bag</span>
+          <span className="font-medium text-success">{inBag} in {own ? place : "the bag"}</span>
           {out > 0 && <span className="font-medium text-danger"> · {out} not in the bag</span>}
           {inBag > qty && <span className="font-medium text-danger"> · more than in stock</span>}
         </>
@@ -282,7 +284,7 @@ function Item() {
                       {v.price != null && ` · ${v.price} EGP`}
                     </p>
                   </button>
-                  {product.location && <BagCount product={product} v={v} />}
+                  {(product.location || v.location) && <BagCount product={product} v={v} />}
                 </div>
                 <Stepper value={v.quantity + pendingDelta(pend, v.id)} highlight={!!pendingDelta(pend, v.id)} label={variantLabel(v.title)} onChange={(d) => quick(v, d)} />
                 <button onClick={() => setSheet({ v, r: "count" })} className="-my-2 -mr-2 min-h-11 px-2 text-[13px] font-medium text-caramel" aria-label={`Count or record a reason for ${variantLabel(v.title)}`}>
