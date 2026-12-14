@@ -1192,3 +1192,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-14 15:35 UTC
 - Order #1505 1,705 EGP Cairo, Embroidered Denim Puff Sleeve Jacket, utm fb / FB catalog campaign.
 - Insights per ad set still lagging (FB 6.2, IG 3.83, IG 2 ATC); account amount_spent 626.23 (+63 since 12:35). Both ads ACTIVE, account status 1. Product set 178. Latest updated in-stock products on FB & IG. Limit left ~4,374.
+
+## Check 2026-12-14 18:35 UTC
+- Insights caught up. Today: FB catalog 137.08 (488 impr, 4 ATC, 1 purchase); IG catalog 153.21 (451 impr, 4 ATC). Total 290.29.
+- Orders today: #1505 1,705 Cairo, Embroidered Denim Puff Sleeve Jacket, FB catalog. Product set 179; latest updated in-stock products on FB & IG. amount_spent 725.49, limit left ~4,275.
