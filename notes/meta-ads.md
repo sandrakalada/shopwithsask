@@ -1188,3 +1188,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-14 12:35 UTC
 - Insights still frozen at 10.03 EGP today (hours 00-01 only), budget_remaining unchanged, BUT account amount_spent rose 380.30 -> 563.24 EGP since 09:35 (+183). Ads are delivering; Meta reporting is delayed. Earlier billing worry withdrawn, told owner.
 - Spending limit left about 4,437 EGP. Product set 176. Shopify 0 orders today. Latest updated in-stock products (velvet jacket, crochet vest, polka top, crochet vest top) all on FB & IG.
+
+## Check 2026-12-14 15:35 UTC
+- Order #1505 1,705 EGP Cairo, Embroidered Denim Puff Sleeve Jacket, utm fb / FB catalog campaign.
+- Insights per ad set still lagging (FB 6.2, IG 3.83, IG 2 ATC); account amount_spent 626.23 (+63 since 12:35). Both ads ACTIVE, account status 1. Product set 178. Latest updated in-stock products on FB & IG. Limit left ~4,374.
