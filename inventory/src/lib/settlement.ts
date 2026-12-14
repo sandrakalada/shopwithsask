@@ -122,7 +122,8 @@ export function settle(s: Shipment) {
   }
   // not deposited yet: Bosta's own COD on the delivery and Bosta's own fees (shipmentFees, shown with Bosta's 14% VAT as in its wallet)
   const bs = s.bosta_state;
-  const returned = st === "returned" || st === "lost";
+  // refused / cancelled and coming back (Bosta says returning): no cash will come from it
+  const returned = st === "returned" || st === "lost" || !!bs?.returning || !!bs?.canceled_at;
   const cod = returned ? 0 : Number(bs?.cod ?? bs?.cod_log ?? s.cod_amount ?? 0);
   const fee = bs?.shipment_fees != null ? Math.round(bs.shipment_fees * (1 + VAT) * 100) / 100 : 0;
   return { zone, zoneLabel, stage: st, cod, fee, shipping: 0, bundle: 0, net: Math.round((cod - fee) * 100) / 100, exact: false, size: w?.size ?? null, depositedAt: null as string | null, payDate: null as string | null };
