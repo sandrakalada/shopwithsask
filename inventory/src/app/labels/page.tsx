@@ -52,7 +52,7 @@ function loadLogo() {
 /** Product photo for the middle of the QR (Shopify CDN allows cross-origin canvas use); null if it can't load. */
 function loadPhoto(url: string | null | undefined) {
   if (!url) return Promise.resolve(null);
-  const src = url.includes("cdn.shopify.com") ? `${url}${url.includes("?") ? "&" : "?"}width=200` : url;
+  const src = url.includes("cdn.shopify.com") ? `${url}${url.includes("?") ? "&" : "?"}width=400` : url;
   return new Promise<HTMLImageElement | null>((res) => {
     const i = new Image();
     i.crossOrigin = "anonymous";
@@ -82,22 +82,26 @@ async function drawSticker(v: Variant, p: Product) {
   ctx.drawImage(qr, M, qy, qrSize, qrSize);
   const photo = await loadPhoto(v.image_url ?? p.image_url);
   if (photo) {
-    // square crop from the top of the photo (the garment), 26% of the QR width, on a white frame
-    const s = Math.round(qrSize * 0.26), pad = Math.round(0.5 * PX);
+    // tight square crop on the garment (middle of the photo), 28% of the QR width, on a white frame
+    const s = Math.round(qrSize * 0.28), pad = Math.round(0.5 * PX);
     const px = M + (qrSize - s) / 2, py = qy + (qrSize - s) / 2;
     ctx.fillStyle = "#fff";
     ctx.fillRect(px - pad, py - pad, s + 2 * pad, s + 2 * pad);
-    const side = Math.min(photo.width, photo.height);
-    const sy = Math.max(0, Math.min(photo.height - side, photo.height * 0.15));
+    const side = Math.round(Math.min(photo.width, photo.height) * 0.55);
+    const sx = (photo.width - side) / 2, sy = Math.max(0, Math.min(photo.height - side, photo.height * 0.48 - side / 2));
     // thermal printers print only black dots: lighten the photo and dither it at the printer's own 8 dots per mm,
     // so it prints as a clear picture instead of a dark blob
     const d = Math.round((s * 8) / PX), t = document.createElement("canvas");
     t.width = t.height = d;
     const tc = t.getContext("2d")!;
-    tc.drawImage(photo, (photo.width - side) / 2, sy, side, side, 0, 0, d, d);
+    tc.imageSmoothingQuality = "high";
+    tc.drawImage(photo, sx, sy, side, side, 0, 0, d, d);
     const im = tc.getImageData(0, 0, d, d), px8 = im.data, g = new Float32Array(d * d);
+    for (let i = 0; i < d * d; i++) g[i] = (0.299 * px8[i * 4] + 0.587 * px8[i * 4 + 1] + 0.114 * px8[i * 4 + 2]) / 255;
+    // stretch the contrast (3rd to 97th percentile) so the garment stands out from the background
+    const sorted = Array.from(g).sort((a, b) => a - b), lo = sorted[Math.floor(d * d * 0.03)], hi = sorted[Math.floor(d * d * 0.97)];
     for (let i = 0; i < d * d; i++) {
-      const l = (0.299 * px8[i * 4] + 0.587 * px8[i * 4 + 1] + 0.114 * px8[i * 4 + 2]) / 255;
+      const l = Math.min(1, Math.max(0, (g[i] - lo) / Math.max(0.001, hi - lo)));
       g[i] = 255 * Math.min(1, Math.pow(l, 0.6) * 1.15); // brighter mid-tones
     }
     for (let y = 0; y < d; y++) for (let x = 0; x < d; x++) {
