@@ -89,7 +89,28 @@ async function drawSticker(v: Variant, p: Product) {
     ctx.fillRect(px - pad, py - pad, s + 2 * pad, s + 2 * pad);
     const side = Math.min(photo.width, photo.height);
     const sy = Math.max(0, Math.min(photo.height - side, photo.height * 0.15));
-    ctx.drawImage(photo, (photo.width - side) / 2, sy, side, side, px, py, s, s);
+    // thermal printers print only black dots: lighten the photo and dither it at the printer's own 8 dots per mm,
+    // so it prints as a clear picture instead of a dark blob
+    const d = Math.round((s * 8) / PX), t = document.createElement("canvas");
+    t.width = t.height = d;
+    const tc = t.getContext("2d")!;
+    tc.drawImage(photo, (photo.width - side) / 2, sy, side, side, 0, 0, d, d);
+    const im = tc.getImageData(0, 0, d, d), px8 = im.data, g = new Float32Array(d * d);
+    for (let i = 0; i < d * d; i++) {
+      const l = (0.299 * px8[i * 4] + 0.587 * px8[i * 4 + 1] + 0.114 * px8[i * 4 + 2]) / 255;
+      g[i] = 255 * Math.min(1, Math.pow(l, 0.6) * 1.15); // brighter mid-tones
+    }
+    for (let y = 0; y < d; y++) for (let x = 0; x < d; x++) {
+      const i = y * d + x, o = g[i] < 128 ? 0 : 255, e = g[i] - o;
+      g[i] = o;
+      if (x + 1 < d) g[i + 1] += (e * 7) / 16;
+      if (y + 1 < d) { if (x > 0) g[i + d - 1] += (e * 3) / 16; g[i + d] += (e * 5) / 16; if (x + 1 < d) g[i + d + 1] += e / 16; }
+    }
+    for (let i = 0; i < d * d; i++) { px8[i * 4] = px8[i * 4 + 1] = px8[i * 4 + 2] = g[i]; px8[i * 4 + 3] = 255; }
+    tc.putImageData(im, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(t, px, py, s, s);
+    ctx.imageSmoothingEnabled = true;
   }
 
   const x = M + qrSize + 2 * PX, max = c.width - x - M;
