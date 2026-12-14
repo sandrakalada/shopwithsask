@@ -1184,3 +1184,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - No visible cause: account_status 1, disable_reason 0, ad sets/ads/campaigns ACTIVE, no issues_info, budget_remaining 31380/12117, spend_cap 5,000, amount_spent 380.30, postpaid Mastercard *3544, product set 177 in stock.
 - Shopify: 0 orders today. Latest in-stock products all published to FB & IG.
 - Told owner; asked them to look in Ads Manager / billing for a payment or delivery notice. No changes made.
+
+## Check 2026-12-14 12:35 UTC
+- Insights still frozen at 10.03 EGP today (hours 00-01 only), budget_remaining unchanged, BUT account amount_spent rose 380.30 -> 563.24 EGP since 09:35 (+183). Ads are delivering; Meta reporting is delayed. Earlier billing worry withdrawn, told owner.
+- Spending limit left about 4,437 EGP. Product set 176. Shopify 0 orders today. Latest updated in-stock products (velvet jacket, crochet vest, polka top, crochet vest top) all on FB & IG.
