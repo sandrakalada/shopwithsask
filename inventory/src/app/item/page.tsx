@@ -26,15 +26,22 @@ function Storage({ product }: { product: Product }) {
   const max = useLiveQuery(async () => ((await db.settings.get("plastic_bags"))?.value ?? {}) as Record<string, number>, [], {} as Record<string, number>);
   const bagCount = useLiveQuery(async () => (await db.settings.get("bag_count"))?.value, [], 8);
   const bag = product.location ?? "";
+  // other places already in use (e.g. "Grey Adidas backpack") are offered too
+  const places = useLiveQuery(async () => [...new Set((await db.products.toArray()).map((p) => p.location).filter(Boolean) as string[])], [], [] as string[]);
   const bags = bagList(bagCount);
-  if (bag && !bags.includes(bag)) bags.push(bag);
+  for (const b of [...places, bag]) if (b && !bags.includes(b)) bags.push(b);
   const count = Math.max(PLASTIC_BAGS, (bag && max[bag]) || 0, product.plastic_bag ?? 0);
 
   async function setBag(next: string) {
     if (next === bag) return;
+    if (next === "other") {
+      const name = (await askText("Name of the place (e.g. Grey Adidas backpack)", ""))?.trim();
+      if (name) await setBag(name);
+      return;
+    }
     if (next === "more") {
-      const extra = Number(await askText(`How many bags to add? (now Bag 1-${bags.length})`, "1"));
-      if (Number.isFinite(extra) && extra >= 1) await setSetting("bag_count", bags.length + Math.floor(extra));
+      const extra = Number(await askText(`How many bags to add? (now Bag 1-${bagList(bagCount).length})`, "1"));
+      if (Number.isFinite(extra) && extra >= 1) await setSetting("bag_count", bagList(bagCount).length + Math.floor(extra));
       return;
     }
     if (next && product.plastic_bag && !(await ask(`Move ${product.title} to ${next}? It will be unlinked from plastic bag ${product.plastic_bag} in ${bag}.`))) return;
@@ -68,6 +75,7 @@ function Storage({ product }: { product: Product }) {
           <option value="">Not set</option>
           {bags.map((b) => <option key={b}>{b}</option>)}
           <option value="more">+ Add more</option>
+          <option value="other">+ Other place</option>
         </select>
       </label>
       {bag && (
