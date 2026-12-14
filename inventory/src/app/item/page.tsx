@@ -41,6 +41,8 @@ function Storage({ product }: { product: Product }) {
     if (!next && !(await ask(`Unlink ${product.title} from ${bag}${product.plastic_bag ? ` (plastic bag ${product.plastic_bag})` : ""}?`))) return;
     // a plastic bag number belongs to its bag, so it is cleared when the bag changes
     void saveProduct({ ...product, location: next || null, plastic_bag: null });
+    // pieces counted in the old bag no longer say anything about the new one
+    for (const v of await db.variants.where("product_id").equals(product.id).toArray()) if (v.in_bag != null) await saveVariant({ ...v, in_bag: null });
   }
 
   async function setPlastic(value: string) {
@@ -84,6 +86,34 @@ function Storage({ product }: { product: Product }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** How many of this size are in the product's bag and how many are kept elsewhere. Only where it is; stock is untouched. */
+function BagCount({ product, v }: { product: Product; v: Variant }) {
+  const place = [product.location, product.plastic_bag ? `plastic bag ${product.plastic_bag}` : null].filter(Boolean).join(" · ");
+  const qty = Math.max(0, v.quantity);
+  async function set() {
+    const raw = await askText(`How many ${variantLabel(v.title)} are in ${place}? (stock stays ${qty})`, String(v.in_bag ?? qty));
+    if (raw == null || raw.trim() === "") return;
+    const n = Math.floor(Number(raw));
+    if (!Number.isFinite(n) || n < 0) return;
+    await saveVariant({ ...v, in_bag: n });
+  }
+  const inBag = v.in_bag;
+  const out = inBag == null ? 0 : Math.max(0, qty - inBag);
+  return (
+    <button onClick={() => void set()} className="mt-1 block text-left text-xs" aria-label={`Set how many ${variantLabel(v.title)} are in ${place}`}>
+      {inBag == null ? (
+        <span className="font-medium text-caramel">In the bag: not counted, tap to set</span>
+      ) : (
+        <>
+          <span className="font-medium text-success">{inBag} in the bag</span>
+          {out > 0 && <span className="font-medium text-danger"> · {out} not in the bag</span>}
+          {inBag > qty && <span className="font-medium text-danger"> · more than in stock</span>}
+        </>
+      )}
+    </button>
   );
 }
 
@@ -244,13 +274,16 @@ function Item() {
           <ul className="card divide-y divide-line">
             {live.map((v) => (
               <li key={v.id} className="flex items-center gap-3 px-4 py-3">
-                <button className="min-w-0 flex-1 text-left" onClick={() => setEdit(v)}>
-                  <p className="font-medium">{variantLabel(v.title)}</p>
-                  <p className="text-xs text-taupe">
-                    {v.sku ? `SKU ${v.sku}` : "No SKU"}
-                    {v.price != null && ` · ${v.price} EGP`}
-                  </p>
-                </button>
+                <div className="min-w-0 flex-1">
+                  <button className="block w-full text-left" onClick={() => setEdit(v)}>
+                    <p className="font-medium">{variantLabel(v.title)}</p>
+                    <p className="text-xs text-taupe">
+                      {v.sku ? `SKU ${v.sku}` : "No SKU"}
+                      {v.price != null && ` · ${v.price} EGP`}
+                    </p>
+                  </button>
+                  {product.location && <BagCount product={product} v={v} />}
+                </div>
                 <Stepper value={v.quantity + pendingDelta(pend, v.id)} highlight={!!pendingDelta(pend, v.id)} label={variantLabel(v.title)} onChange={(d) => quick(v, d)} />
                 <button onClick={() => setSheet({ v, r: "count" })} className="-my-2 -mr-2 min-h-11 px-2 text-[13px] font-medium text-caramel" aria-label={`Count or record a reason for ${variantLabel(v.title)}`}>
                   More

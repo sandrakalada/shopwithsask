@@ -83,6 +83,8 @@ export type Variant = {
   shopify_variant_id?: string | null;
   /** this size/colour's own photo from Shopify */
   image_url?: string | null;
+  /** pieces of this size counted in the product's storage bag (where it is, not stock); null = not counted */
+  in_bag?: number | null;
 };
 
 export type Address = { name?: string; phone?: string; address1?: string; address2?: string; city?: string; province?: string } | null;
