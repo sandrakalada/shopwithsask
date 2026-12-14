@@ -1171,3 +1171,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## 2026-12-14 00:35 UTC check (account day Dec 13 final hours)
 - Account day Dec 13: FB catalog 356.5 (9 ATC, 0 purch), IG catalog 163.1 (10 ATC, 1 purch). Total about 520 (Meta may overspend a daily budget by up to 75%).
 - No orders since Cairo midnight Mon. Product set 177. Limit about 4,671 left. No ad issues.
+
+## 2026-12-14 03:35 UTC check
+- Account day Dec 14 (1.5h): FB catalog 6, IG catalog 3.3. No orders since Cairo midnight. Product set 177. Limit about 4,652 left. No ad issues.
