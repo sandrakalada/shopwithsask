@@ -30,7 +30,6 @@ function Dates({ r }: { r: Shipment }) {
   const p = short(pickedAt(r)), d = short(deliveredAt(r)), b = short(returnedAt(r));
   return <p className="text-[11px] text-taupe">Picked up {p ?? "not yet"} · {b ? `Returned ${b}` : `Delivered ${d ?? "not yet"}`}</p>;
 }
-const egp2 = (n: number) => `${n < 0 ? "-" : ""}EGP ${Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
 const money = (n: number) => `${n < 0 ? "-" : ""}${egp(Math.abs(n))}`;
 
 const GROUPS: { key: string; title: string; note: string; test: (r: Row) => boolean }[] = [
@@ -121,26 +120,12 @@ export default function SettlementPage() {
                   const d = new Date(k);
                   const first = d.getTime() === FIRST_PAYDAY.getTime();
                   const total = list.reduce((t, r) => t + r.net, 0) - BOSTA_TRANSFER_FEE;
-                  // Bosta adds a day's deposits to the wallet balance after midnight (Cairo)
-                  const todayStr = new Date().toDateString();
-                  const now = list.filter((r) => new Date(r.depositedAt!).toDateString() !== todayStr).reduce((t, r) => t + r.net, 0);
-                  const tonight = list.reduce((t, r) => t + r.net, 0) - now;
-                  const r2 = (x: number) => Math.round(x * 100) / 100;
                   const label = `${first ? "First transfer" : i === 0 ? "Next transfer" : "Following transfer"} · ${d.toDateString() === new Date().toDateString() ? "today" : day(d)}`;
-                  if (i > 0) return <Line key={k} label={label} sub={[`${n(list.length)} deposited by Bosta`, `minus ${BOSTA_TRANSFER_FEE} transfer fee`].join(" · ")} value={total} />;
-                  // the same figure as "Total Balance" in the Bosta wallet, to the piaster
+                  if (i > 0) return <Line key={k} label={label} sub={`minus ${BOSTA_TRANSFER_FEE} transfer fee`} value={total} />;
                   return (
-                    <div key={k} className="py-2.5">
-                      <div className="flex items-start justify-between gap-3">
-                        <p className="text-sm font-semibold">{label}</p>
-                        <p className="shrink-0 text-sm font-semibold text-success">{money(total)}</p>
-                      </div>
-                      <div className="mt-1.5 space-y-1 rounded-lg bg-sand/60 p-2.5 text-xs text-taupe">
-                        <div className="flex justify-between gap-3"><span>Bosta wallet &quot;Total Balance&quot; now</span><span className="font-semibold text-ink tabular-nums">{egp2(r2(now))}</span></div>
-                        {tonight !== 0 && <div className="flex justify-between gap-3"><span>+ deposited today, Bosta adds it to the balance tonight</span><span className="tabular-nums">{egp2(r2(tonight))}</span></div>}
-                        <div className="flex justify-between gap-3"><span>- Bosta transfer fee</span><span className="tabular-nums">{egp2(BOSTA_TRANSFER_FEE)}</span></div>
-                        <div className="flex justify-between gap-3 border-t border-line pt-1"><span>{n(list.length)}{first ? " · no transfer before this one" : ""}</span><span className="font-semibold tabular-nums">{egp2(r2(total))}</span></div>
-                      </div>
+                    <div key={k} className="flex items-center justify-between gap-3 py-3">
+                      <p className="text-sm font-semibold">{label}</p>
+                      <p className="shrink-0 text-xl font-bold text-success">{money(total)}</p>
                     </div>
                   );
                 })}
