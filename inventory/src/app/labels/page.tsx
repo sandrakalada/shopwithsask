@@ -282,13 +282,14 @@ function Labels() {
                 ) : (
                   <div className="aspect-[5/3] w-full max-w-[220px] animate-pulse rounded-[6px] bg-sand" />
                 )}
+                {r.v.quantity <= 0 && <span className="mt-1 inline-block rounded-md bg-danger/10 px-1.5 py-0.5 text-[11px] font-semibold text-danger">Sold out · 0 in stock</span>}
               </button>
               <Stepper value={r.copies} label={`${r.p.title} copies`} onChange={(d) => set(r.key, { copies: Math.max(1, r.copies + d), selected: true })} />
             </li>
           ))}
           {!rows.length && <li className="p-4 text-sm text-taupe">Nothing to print here.</li>}
         </ul>
-        <p className="px-1 text-[12px] text-taupe">Photos are only shown here, they are not printed. Stickers are 50 x 30 mm.</p>
+        <p className="px-1 text-[12px] text-taupe">The photo on the left is only shown here; the small photo inside the QR is printed. Stickers are 50 x 30 mm.</p>
       </main>
 
       <div className="no-print fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+60px)] z-30 px-3 lg:bottom-6 lg:left-64">
