@@ -1196,3 +1196,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-14 18:35 UTC
 - Insights caught up. Today: FB catalog 137.08 (488 impr, 4 ATC, 1 purchase); IG catalog 153.21 (451 impr, 4 ATC). Total 290.29.
 - Orders today: #1505 1,705 Cairo, Embroidered Denim Puff Sleeve Jacket, FB catalog. Product set 179; latest updated in-stock products on FB & IG. amount_spent 725.49, limit left ~4,275.
+
+## Check 2026-12-14 21:35 UTC
+- Today: FB catalog 251.07 (965 impr, 11 ATC, 1 purchase); IG catalog 184.93 (559 impr, 4 ATC). Total 436.
+- Orders today (Cairo day ends 22:00 UTC): 1, #1505 1,705 Cairo, FB catalog. Product set 179; latest updated in-stock products on FB & IG. amount_spent 783.37, limit left ~4,217.
