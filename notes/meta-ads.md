@@ -1174,3 +1174,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## 2026-12-14 03:35 UTC check
 - Account day Dec 14 (1.5h): FB catalog 6, IG catalog 3.3. No orders since Cairo midnight. Product set 177. Limit about 4,652 left. No ad issues.
+
+## 2026-12-14 06:35 UTC check
+- Delivery slow since 02:00 UTC-2: today FB catalog 6.2 (27 impr), IG catalog 3.8 (14 impr); hourly shows spend only 00:00-01:59 acct time. Yesterday same hour was about 76 EGP. Account status 1 (active), no ad issues, budgets intact, card on file, unbilled balance 1,427 EGP. Possibly reporting lag or a billing charge pending; recheck at 09:35.
+- No orders since Cairo midnight. Product set 177. Limit about 4,647 left.
