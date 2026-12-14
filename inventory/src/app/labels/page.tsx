@@ -49,6 +49,19 @@ function loadLogo() {
   return logoImg;
 }
 
+/** Product photo for the middle of the QR (Shopify CDN allows cross-origin canvas use); null if it can't load. */
+function loadPhoto(url: string | null | undefined) {
+  if (!url) return Promise.resolve(null);
+  const src = url.includes("cdn.shopify.com") ? `${url}${url.includes("?") ? "&" : "?"}width=200` : url;
+  return new Promise<HTMLImageElement | null>((res) => {
+    const i = new Image();
+    i.crossOrigin = "anonymous";
+    i.onload = () => res(i);
+    i.onerror = () => res(null);
+    i.src = src;
+  });
+}
+
 async function drawSticker(v: Variant, p: Product) {
   const c = document.createElement("canvas");
   c.width = W * PX;
@@ -63,8 +76,21 @@ async function drawSticker(v: Variant, p: Product) {
   // QR on the left: opens the product on the website from any phone camera
   const qrSize = 23 * PX;
   const qr = document.createElement("canvas");
-  await QRCode.toCanvas(qr, stickerLink(v, p.handle), { margin: 0, width: qrSize, errorCorrectionLevel: "M" });
-  ctx.drawImage(qr, M, (c.height - qrSize) / 2, qrSize, qrSize);
+  // high error correction so the product photo in the middle does not stop it scanning
+  await QRCode.toCanvas(qr, stickerLink(v, p.handle), { margin: 0, width: qrSize, errorCorrectionLevel: "H" });
+  const qy = (c.height - qrSize) / 2;
+  ctx.drawImage(qr, M, qy, qrSize, qrSize);
+  const photo = await loadPhoto(v.image_url ?? p.image_url);
+  if (photo) {
+    // square crop from the top of the photo (the garment), 26% of the QR width, on a white frame
+    const s = Math.round(qrSize * 0.26), pad = Math.round(0.5 * PX);
+    const px = M + (qrSize - s) / 2, py = qy + (qrSize - s) / 2;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(px - pad, py - pad, s + 2 * pad, s + 2 * pad);
+    const side = Math.min(photo.width, photo.height);
+    const sy = Math.max(0, Math.min(photo.height - side, photo.height * 0.15));
+    ctx.drawImage(photo, (photo.width - side) / 2, sy, side, side, px, py, s, s);
+  }
 
   const x = M + qrSize + 2 * PX, max = c.width - x - M;
   ctx.fillStyle = "#000";
