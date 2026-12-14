@@ -138,21 +138,21 @@ export default function SettlementPage() {
 
         {rows.length > 0 && (() => {
           const paid = bostaPaidTotal(), total = bostaBundleOrders();
-          // Bosta counts one order from the bundle when it settles it (bundle_discount on its record)
-          const used = rows.filter((r) => r.prepaid > 0).length;
-          const coming = rows.filter((r) => !r.exact && (r.stage === "on_way" || r.stage === "transfer" || r.stage === "returned")).length;
-          const left = total - used, after = left - coming;
+          // Bosta takes one order from the bundle as soon as the shipment is created (matches the Bosta app)
+          const startB = BOSTA_PAYMENTS[0]?.date ?? "2000-01-01";
+          const used = rows.filter((r) => r.created_at.slice(0, 10) >= startB).length;
+          const left = total - used;
           return (
             <section className="card p-4">
               <p className="text-xs uppercase tracking-wide text-taupe">Bosta shipping bundle</p>
               <p className="mt-1 text-xs text-taupe">{BOSTA_PAYMENTS.length} bundle{BOSTA_PAYMENTS.length === 1 ? "" : "s"} bought ({egp(paid)}): {BOSTA_PAYMENTS.map((p) => `${new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${p.orders} orders`).join(" · ")}.</p>
               <div className="mt-2 grid grid-cols-3 gap-3 text-sm">
                 <div><p className="text-xs text-taupe">Orders bought</p><p className="font-semibold">{total}</p></div>
-                <div><p className="text-xs text-taupe">Used</p><p className="font-semibold">{used}</p><p className="text-[11px] text-faint">settled by Bosta</p></div>
+                <div><p className="text-xs text-taupe">Used</p><p className="font-semibold">{used}</p><p className="text-[11px] text-faint">shipments created</p></div>
                 <div><p className="text-xs text-taupe">Remaining</p><p className={`font-semibold ${left <= 0 ? "text-danger" : "text-success"}`}>{left}</p></div>
               </div>
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-sand"><div className={`h-full ${left <= 0 ? "bg-danger" : "bg-success"}`} style={{ width: `${Math.min(100, (used / total) * 100)}%` }} /></div>
-              <p className={`mt-2 text-xs ${after <= 0 ? "text-danger" : "text-taupe"}`}>{coming} order{coming === 1 ? "" : "s"} with Bosta now will use {coming === 1 ? "one" : "them"} when settled: {after > 0 ? `${after} left after that` : after === 0 ? "the bundle is then used up" : `${-after} more than the bundle covers, buy a new one`}.</p>
+              {left <= 3 && <p className="mt-2 text-xs text-danger">{left <= 0 ? "Bundle used up: new shipments are charged from the cash. Buy a new bundle." : `Only ${left} left: buy a new bundle soon.`}</p>}
             </section>
           );
         })()}
