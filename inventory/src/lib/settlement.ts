@@ -87,12 +87,11 @@ export function payDateFor(depositedAt: string) {
 }
 
 /**
- * Bosta's numbers only (no price list, no app math). What Bosta adds to the wallet for one order = cash collected - Bosta fees,
- * both from Bosta's own records. Collected = the wallet record's total_amount; when Bosta left it at 0 for a delivered order,
- * the last COD Bosta itself set on the delivery (bosta_state.cod_log). Not cashCycle.deposited_amt: it leaves out the 85 FlexShip fee.
+ * Bosta's numbers only (no price list, no app math). What Bosta adds to the wallet for one order = the wallet record's
+ * total_amount - Bosta fees. When Bosta's wallet record says 0 collected, 0 is what is in the wallet (checked against the
+ * Bosta Total Balance, 15 Dec 2026: #1483 delivered with COD 1125 but 0 in the wallet). Not cashCycle.deposited_amt: it leaves out the 85 FlexShip fee.
  */
-const bostaCollected = (s: Shipment, w: BostaWallet) =>
-  Number(w.total_amount ?? 0) > 0 ? Number(w.total_amount) : /delivered/i.test(s.nok_status ?? "") ? Number(s.bosta_state?.cod_log ?? 0) : 0;
+const bostaCollected = (_s: Shipment, w: BostaWallet) => Math.max(0, Number(w.total_amount ?? 0));
 export function walletNet(s: Shipment, w: BostaWallet) {
   return Math.round((bostaCollected(s, w) - Number(w.bosta_fees ?? 0)) * 100) / 100;
 }
