@@ -5,7 +5,7 @@ import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Fragment, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { bagList, db, isHidden, newestFirst, storedIn, WRITE_OFF, supplierLink, websiteLink, type Variant } from "@/lib/db";
 import { costInEgp, saveVariant, setSetting, variantLabel } from "@/lib/stock";
@@ -31,6 +31,9 @@ function Inventory() {
   const [filter, setFilter] = useSaved<Filter>("items-filter", "all", params.get("filter") as Filter | null);
   const [type, setType] = useSaved<string>("items-type", "all");
   const [bag, setBag] = useSaved<string>("items-bag", "all");
+  const [pbag, setPbag] = useSaved<string>("items-pbag", "all");
+  // group the list bag by bag, plastic bag by plastic bag
+  const [byBag, setByBag] = useSaved<boolean>("items-bybag", false);
   // sort order, remembered per view on this phone
   const [sort, setSortState] = useState<string>("newest");
   useEffect(() => {
@@ -75,12 +78,28 @@ function Inventory() {
     for (const { p } of data?.rows ?? []) if (p.location && !list.includes(p.location)) list.push(p.location);
     return list;
   }, [data, bagCount]);
+  // Bag 1, Bag 2 ... then other places, products with no bag last
+  const bagRank = useCallback((p: { location?: string | null }) => (p.location ? (bags.indexOf(p.location) + 1 || 900) : 999), [bags]);
+  const plastics = useMemo(() => {
+    if (bag === "all" || bag === "none") return [];
+    const set = new Set<number>();
+    for (const { p, vs } of data?.rows ?? []) {
+      if (p.location === bag && p.plastic_bag) set.add(p.plastic_bag);
+      for (const v of vs) if (v.location === bag && v.plastic_bag) set.add(v.plastic_bag);
+    }
+    return [...set].sort((a, b) => a - b);
+  }, [data, bag]);
 
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase();
     return (data?.rows ?? []).filter(({ p, vs }) => {
       if (type !== "all" && p.product_type !== type) return false;
-      if (bag !== "all" && (bag === "none" ? !!p.location : p.location !== bag)) return false;
+      if (bag !== "all" && (bag === "none" ? !!p.location || vs.some((v) => v.location) : p.location !== bag && !vs.some((v) => v.location === bag))) return false;
+      if (bag !== "all" && bag !== "none" && pbag !== "all") {
+        const n = pbag === "none" ? null : Number(pbag);
+        const inPb = (p.location === bag && (p.plastic_bag ?? null) === n) || vs.some((v) => v.location === bag && (v.plastic_bag ?? null) === n);
+        if (!inPb) return false;
+      }
       if (filter === "in" && !vs.some((v) => v.quantity > 0)) return false;
       if (filter === "out" && !vs.some((v) => v.quantity <= 0)) return false;
       if (filter === "low" && !vs.some((v) => v.quantity <= v.low_stock_at)) return false;
@@ -94,7 +113,7 @@ function Inventory() {
         vs.some((v) => v.barcode.toLowerCase().includes(term) || (v.sku ?? "").toLowerCase().includes(term))
       );
     });
-  }, [data, q, filter, type, bag]);
+  }, [data, q, filter, type, bag, pbag]);
 
   const sorted = useMemo(() => {
     const rate = data?.rate ?? 13;
@@ -121,8 +140,10 @@ function Inventory() {
       // products without a cost go last
       marginLow: (a, b) => (marginOf(a) ?? 9) - (marginOf(b) ?? 9),
     };
-    return list.sort((a, b) => (by[sort] ?? by.newest)(a, b) || newestFirst(a.p, b.p));
-  }, [rows, sort, data]);
+    const sorter = (a: (typeof rows)[number], b: (typeof rows)[number]) => (by[sort] ?? by.newest)(a, b) || newestFirst(a.p, b.p);
+    if (!byBag) return list.sort(sorter);
+    return list.sort((a, b) => bagRank(a.p) - bagRank(b.p) || (a.p.plastic_bag ?? 999) - (b.p.plastic_bag ?? 999) || sorter(a, b));
+  }, [rows, sort, data, byBag, bagRank]);
 
   // write-offs: damaged, defective and used pieces that left stock but still cost money
   const writeOffs = useLiveQuery(async () => {
@@ -137,7 +158,7 @@ function Inventory() {
     return { pieces, cost };
   }, []);
 
-  const { count, Sentinel } = useIncremental(rows.length, 40, `${q}|${filter}|${type}|${view}`);
+  const { count, Sentinel } = useIncremental(rows.length, 40, `${q}|${filter}|${type}|${view}|${bag}|${pbag}|${byBag}`);
 
   const totals = useMemo(() => {
     let units = 0, retail = 0, cost = 0, missing = 0;
@@ -217,16 +238,24 @@ function Inventory() {
             <option value="all">All types</option>
             {types.map((t) => <option key={t}>{t}</option>)}
           </select>
-          <select value={bag} onChange={(e) => setBag(e.target.value)} className="min-h-10 shrink-0 rounded-full border border-line bg-white px-3 text-[16px]" aria-label="Filter by bag">
+          <select value={bag} onChange={(e) => { setBag(e.target.value); setPbag("all"); }} className="min-h-10 shrink-0 rounded-full border border-line bg-white px-3 text-[16px]" aria-label="Filter by bag">
             <option value="all">All bags</option>
             {bags.map((b) => <option key={b}>{b}</option>)}
             <option value="none">No bag set</option>
           </select>
+          {plastics.length > 0 && (
+            <select value={pbag} onChange={(e) => setPbag(e.target.value)} className="min-h-10 shrink-0 rounded-full border border-line bg-white px-3 text-[16px]" aria-label={`Filter by plastic bag in ${bag}`}>
+              <option value="all">All plastic bags</option>
+              {plastics.map((n) => <option key={n} value={n}>Plastic bag {n}</option>)}
+              <option value="none">No plastic bag</option>
+            </select>
+          )}
         </div>
         <div className="mt-2 flex min-h-11 items-center justify-between gap-3">
           <p className="text-xs text-taupe">
-            {rows.length} products · {totals.units} pieces in stock
+            {rows.length} products · {rows.reduce((t, r) => t + r.vs.reduce((u, v) => u + Math.max(0, v.quantity), 0), 0)} pieces in stock
           </p>
+          <button onClick={() => setByBag(!byBag)} className={`chip shrink-0 ${byBag ? "chip-on" : ""}`} aria-pressed={byBag}>By bag</button>
           <label className="flex shrink-0 items-center gap-1.5 text-sm">
             <span className="text-taupe">Sort</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)} className="min-h-10 rounded-full border border-line bg-white px-3 text-[16px] font-semibold" aria-label="Sort products">
@@ -251,8 +280,19 @@ function Inventory() {
         </div>
 
         <ul className="mt-2 space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 2xl:grid-cols-3">
-          {sorted.slice(0, count).map(({ p, vs }) => (
-            <li key={p.id} className="card overflow-hidden">
+          {sorted.slice(0, count).map(({ p, vs }, i, arr) => {
+            const place = (x: typeof p) => (x.location ? storedIn(x) || x.location : "No bag set");
+            const head = byBag && (i === 0 || place(arr[i - 1].p) !== place(p));
+            const group = head ? sorted.filter((r) => place(r.p) === place(p)) : [];
+            return (
+            <Fragment key={p.id}>
+            {head && (
+              <li className="flex items-baseline justify-between px-1 pt-2 lg:col-span-full">
+                <p className="text-[15px] font-bold">{place(p)}</p>
+                <p className="text-xs text-taupe">{group.length} products · {group.reduce((t, r) => t + r.vs.reduce((u, v) => u + Math.max(0, v.quantity), 0), 0)} pieces</p>
+              </li>
+            )}
+            <li className="card overflow-hidden">
               <div className="flex items-center gap-2 pr-4 pt-3">
                 <Link href={assign ? "#" : `/item?id=${p.id}`} onClick={(e) => assign && e.preventDefault()} className="flex min-w-0 flex-1 items-center gap-3 pl-4 active:opacity-70">
                   <Thumb src={p.image_url} size={40} zoom={p.images?.length ? p.images : true} />
@@ -299,7 +339,9 @@ function Inventory() {
                 {vs.length === 0 && <p className="px-4 py-2 text-xs text-taupe">No sizes</p>}
               </div>
             </li>
-          ))}
+            </Fragment>
+            );
+          })}
           {data && rows.length === 0 && <li className="card p-4 text-sm text-taupe">No items match.</li>}
         </ul>
         {Sentinel}
