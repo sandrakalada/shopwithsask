@@ -1209,3 +1209,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Cairo Dec 15 orders: #1506 1,235 (Denim Peplum Top, FB catalog, city field garbled), #1507 405 Cairo Maadi (Hippie Van + Tram Enamel Earrings, utm ig / FB catalog campaign). Both from ads.
 - Account day Dec 14 final: FB catalog 299.97 (1151 impr, 15 ATC, 3 purchases); IG catalog 194.79 (607 impr, 4 ATC). Total 494.76.
 - Today so far FB 0.86, IG 13.22. Product set 176. amount_spent 857.06, limit left ~4,143.
+
+## Check 2026-12-15 06:35 UTC
+- No new orders since #1507. Cairo day so far: #1506 1,235 + #1507 405, both FB catalog campaign.
+- Today: FB catalog 26.33 (91 impr), IG catalog 29.97 (86 impr), delivering normally. Product set 176. amount_spent 899.86, limit left ~4,100.
