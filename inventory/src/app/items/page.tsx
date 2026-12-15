@@ -80,6 +80,16 @@ function Inventory() {
   }, [data, bagCount]);
   // Bag 1, Bag 2 ... then other places, products with no bag last
   const bagRank = useCallback((p: { location?: string | null }) => (p.location ? (bags.indexOf(p.location) + 1 || 900) : 999), [bags]);
+  // places in use, with how many products are kept there
+  const bagCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const { p, vs } of data?.rows ?? []) {
+      if (!vs.some((v) => v.quantity > 0) && !p.location) continue;
+      const k = p.location ?? (vs.some((v) => v.location) ? vs.find((v) => v.location)!.location! : "none");
+      m.set(k, (m.get(k) ?? 0) + 1);
+    }
+    return [...m.entries()].sort((a, b) => bagRank({ location: a[0] === "none" ? null : a[0] }) - bagRank({ location: b[0] === "none" ? null : b[0] }));
+  }, [data, bagRank]);
   const plastics = useMemo(() => {
     if (bag === "all" || bag === "none") return [];
     const set = new Set<number>();
@@ -141,9 +151,9 @@ function Inventory() {
       marginLow: (a, b) => (marginOf(a) ?? 9) - (marginOf(b) ?? 9),
     };
     const sorter = (a: (typeof rows)[number], b: (typeof rows)[number]) => (by[sort] ?? by.newest)(a, b) || newestFirst(a.p, b.p);
-    if (!byBag) return list.sort(sorter);
+    if (!(byBag || (bag !== "all" && bag !== "none"))) return list.sort(sorter);
     return list.sort((a, b) => bagRank(a.p) - bagRank(b.p) || (a.p.plastic_bag ?? 999) - (b.p.plastic_bag ?? 999) || sorter(a, b));
-  }, [rows, sort, data, byBag, bagRank]);
+  }, [rows, sort, data, byBag, bag, bagRank]);
 
   // write-offs: damaged, defective and used pieces that left stock but still cost money
   const writeOffs = useLiveQuery(async () => {
@@ -238,24 +248,32 @@ function Inventory() {
             <option value="all">All types</option>
             {types.map((t) => <option key={t}>{t}</option>)}
           </select>
-          <select value={bag} onChange={(e) => { setBag(e.target.value); setPbag("all"); }} className="min-h-10 shrink-0 rounded-full border border-line bg-white px-3 text-[16px]" aria-label="Filter by bag">
-            <option value="all">All bags</option>
-            {bags.map((b) => <option key={b}>{b}</option>)}
-            <option value="none">No bag set</option>
-          </select>
+        </div>
+        <div className="mt-3">
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-taupe">Where it is kept</p>
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
+            <button onClick={() => { setBag("all"); setPbag("all"); setByBag(false); }} className={`chip shrink-0 ${bag === "all" && !byBag ? "chip-on" : ""}`}>Everything</button>
+            <button onClick={() => { setBag("all"); setPbag("all"); setByBag(true); }} className={`chip shrink-0 ${bag === "all" && byBag ? "chip-on" : ""}`}>Group by bag</button>
+            {bagCounts.map(([b, n]) => (
+              <button key={b} onClick={() => { setBag(b); setPbag("all"); }} className={`chip shrink-0 ${bag === b ? "chip-on" : ""}`}>
+                {b === "none" ? "No bag set" : b} <span className="ml-1 opacity-60">{n}</span>
+              </button>
+            ))}
+          </div>
           {plastics.length > 0 && (
-            <select value={pbag} onChange={(e) => setPbag(e.target.value)} className="min-h-10 shrink-0 rounded-full border border-line bg-white px-3 text-[16px]" aria-label={`Filter by plastic bag in ${bag}`}>
-              <option value="all">All plastic bags</option>
-              {plastics.map((n) => <option key={n} value={n}>Plastic bag {n}</option>)}
-              <option value="none">No plastic bag</option>
-            </select>
+            <div className="no-scrollbar -mx-4 mt-2 flex items-center gap-2 overflow-x-auto px-4">
+              <span className="shrink-0 text-xs text-taupe">Plastic bag</span>
+              <button onClick={() => setPbag("all")} className={`chip shrink-0 ${pbag === "all" ? "chip-on" : ""}`}>All</button>
+              {plastics.map((n) => (
+                <button key={n} onClick={() => setPbag(String(n))} className={`chip min-w-11 shrink-0 justify-center ${pbag === String(n) ? "chip-on" : ""}`}>{n}</button>
+              ))}
+            </div>
           )}
         </div>
         <div className="mt-2 flex min-h-11 items-center justify-between gap-3">
           <p className="text-xs text-taupe">
             {rows.length} products · {rows.reduce((t, r) => t + r.vs.reduce((u, v) => u + Math.max(0, v.quantity), 0), 0)} pieces in stock
           </p>
-          <button onClick={() => setByBag(!byBag)} className={`chip shrink-0 ${byBag ? "chip-on" : ""}`} aria-pressed={byBag}>By bag</button>
           <label className="flex shrink-0 items-center gap-1.5 text-sm">
             <span className="text-taupe">Sort</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)} className="min-h-10 rounded-full border border-line bg-white px-3 text-[16px] font-semibold" aria-label="Sort products">
@@ -282,7 +300,7 @@ function Inventory() {
         <ul className="mt-2 space-y-3 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 2xl:grid-cols-3">
           {sorted.slice(0, count).map(({ p, vs }, i, arr) => {
             const place = (x: typeof p) => (x.location ? storedIn(x) || x.location : "No bag set");
-            const head = byBag && (i === 0 || place(arr[i - 1].p) !== place(p));
+            const head = (byBag || (bag !== "all" && bag !== "none")) && (i === 0 || place(arr[i - 1].p) !== place(p));
             const group = head ? sorted.filter((r) => place(r.p) === place(p)) : [];
             return (
             <Fragment key={p.id}>
