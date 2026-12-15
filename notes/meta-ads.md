@@ -1225,3 +1225,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-15 15:35 UTC
 - No new orders since #1507 (Cairo day: 2 orders, 1,640, both FB catalog campaign).
 - Today: FB catalog 177.76 (611 impr, 4 ATC); IG catalog 78.96 (229 impr, 2 ATC). Product set 176. amount_spent 1,098.95, limit left ~3,901.
+
+## 2026-12-15 ~16:00 UTC: owner "Stop all ads google and meta"
+- Meta: paused FB catalog 52565506125320 and IG catalog 52567105258520, then every other campaign still marked ACTIVE (156 total, mostly old boosts/ended sets). Verified 0 ACTIVE. Today's spend at stop: 291.51 EGP.
+- Google: no ENABLED campaigns in 3047908933 or 6284088654 (PMax already paused Dec 11). Nothing changed.
+- Day so far: 2 orders (#1506 1,235, #1507 405), both FB catalog. 3-hour task now only verifies everything stays off and reports orders.
