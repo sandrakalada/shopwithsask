@@ -1234,3 +1234,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-15 18:35 UTC (ads off)
 - Meta 0 active, spend frozen at 293.84 (2.33 trailing after stop). Google 0 enabled in both accounts.
 - New order #1508 935 Cairo, Brown Ruffled Skirt with Lace Trim, utm fb / FB catalog (click before the stop). Cairo day: 3 orders, 2,575.
+
+## Check 2026-12-15 21:35 UTC (ads off)
+- Meta 0 active (today 295.90, trailing billing only). Google 0 enabled. No new orders; Cairo day Dec 15 ends with 3 orders, 2,575, all FB catalog.
