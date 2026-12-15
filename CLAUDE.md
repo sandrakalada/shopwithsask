@@ -8,6 +8,7 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 - Currency EGP. Ships to Egypt only.
 - Delivery: 75 EGP Cairo/Giza, 100 EGP Express, 120 EGP Alexandria. Free in Cairo/Giza on orders over 1,999 EGP.
 - Payment: cash on delivery or Instapay.
+- Returns: 2 days after delivery; return fee = the delivery fee for the customer's area; refund within 5 days. Google Merchant Center return policy "Egypt returns v2" (2 days, customer pays actual fee) is correct. This overrides any older "1 day / 90 EGP" instruction.
 
 ## Always
 - Bilingual: everything customer-facing in English and Arabic (natural Egyptian-market Arabic; never use "حريمي", never repeat "للسيدات").
