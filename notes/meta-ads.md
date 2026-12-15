@@ -1217,3 +1217,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-15 09:35 UTC
 - No new orders since #1507 (Cairo day: 2 orders, 1,640, both FB catalog campaign).
 - Today: FB catalog 77.88 (251 impr), IG catalog 49.09 (137 impr), no ATC yet. Product set 176. Bulk product touch 07:57 UTC (handbag, necklaces, cardigan) all on FB & IG. amount_spent 971.50, limit left ~4,028.
+
+## Check 2026-12-15 12:35 UTC
+- No new orders since #1507 (Cairo day: 2 orders, 1,640, both FB catalog campaign).
+- Today: FB catalog 137.43 (485 impr, 4 ATC); IG catalog 71.90 (194 impr, 2 ATC). Product set 176. amount_spent 1,053.14, limit left ~3,947.
