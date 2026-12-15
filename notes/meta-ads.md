@@ -1184,4 +1184,37 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - No visible cause: account_status 1, disable_reason 0, ad sets/ads/campaigns ACTIVE, no issues_info, budget_remaining 31380/12117, spend_cap 5,000, amount_spent 380.30, postpaid Mastercard *3544, product set 177 in stock.
 - Shopify: 0 orders today. Latest in-stock products all published to FB & IG.
 - Told owner; asked them to look in Ads Manager / billing for a payment or delivery notice. No changes made.
-2026-12-14 daily report: Dec 13 Meta 530 EGP (half budgets from Sun 00:05; FB catalog 361 / 11 ATC / 0; IG Stories+Reels 168 / 10 ATC / 1 pur 2,620). Shopify 1 order (Meta-paid 2,620). Last 7 days Meta 6,119 EGP, Shopify Meta-paid 15 kept (21,280, ROAS 3.48) + 5 untagged (9,150); 2 cancelled; prior 7 days 19 tagged. DELIVERY STALLED today: 10 EGP / 41 impressions by 12:50 Cairo, nothing since ~06:00 Cairo, no visible API cause (likely billing/payment). Nothing paused.
+
+## Check 2026-12-14 12:35 UTC
+- Insights still frozen at 10.03 EGP today (hours 00-01 only), budget_remaining unchanged, BUT account amount_spent rose 380.30 -> 563.24 EGP since 09:35 (+183). Ads are delivering; Meta reporting is delayed. Earlier billing worry withdrawn, told owner.
+- Spending limit left about 4,437 EGP. Product set 176. Shopify 0 orders today. Latest updated in-stock products (velvet jacket, crochet vest, polka top, crochet vest top) all on FB & IG.
+
+## Check 2026-12-14 15:35 UTC
+- Order #1505 1,705 EGP Cairo, Embroidered Denim Puff Sleeve Jacket, utm fb / FB catalog campaign.
+- Insights per ad set still lagging (FB 6.2, IG 3.83, IG 2 ATC); account amount_spent 626.23 (+63 since 12:35). Both ads ACTIVE, account status 1. Product set 178. Latest updated in-stock products on FB & IG. Limit left ~4,374.
+
+## Check 2026-12-14 18:35 UTC
+- Insights caught up. Today: FB catalog 137.08 (488 impr, 4 ATC, 1 purchase); IG catalog 153.21 (451 impr, 4 ATC). Total 290.29.
+- Orders today: #1505 1,705 Cairo, Embroidered Denim Puff Sleeve Jacket, FB catalog. Product set 179; latest updated in-stock products on FB & IG. amount_spent 725.49, limit left ~4,275.
+
+## Check 2026-12-14 21:35 UTC
+- Today: FB catalog 251.07 (965 impr, 11 ATC, 1 purchase); IG catalog 184.93 (559 impr, 4 ATC). Total 436.
+- Orders today (Cairo day ends 22:00 UTC): 1, #1505 1,705 Cairo, FB catalog. Product set 179; latest updated in-stock products on FB & IG. amount_spent 783.37, limit left ~4,217.
+
+## Check 2026-12-15 00:35 UTC
+- New Cairo day: #1506 1,235 EGP Sleeveless Denim Peplum Top, utm fb / FB catalog. Shipping city field holds a random ID string instead of a city; told owner to confirm the address.
+- Account day Dec 14 so far: FB catalog 295.26 (1130 impr, 11 ATC, 1 purchase); IG catalog 192.73 (599 impr, 4 ATC). Product set 178. amount_spent 836.35, limit left ~4,164.
+
+## Check 2026-12-15 03:35 UTC
+- Cairo Dec 15 orders: #1506 1,235 (Denim Peplum Top, FB catalog, city field garbled), #1507 405 Cairo Maadi (Hippie Van + Tram Enamel Earrings, utm ig / FB catalog campaign). Both from ads.
+- Account day Dec 14 final: FB catalog 299.97 (1151 impr, 15 ATC, 3 purchases); IG catalog 194.79 (607 impr, 4 ATC). Total 494.76.
+- Today so far FB 0.86, IG 13.22. Product set 176. amount_spent 857.06, limit left ~4,143.
+
+## Check 2026-12-15 06:35 UTC
+- No new orders since #1507. Cairo day so far: #1506 1,235 + #1507 405, both FB catalog campaign.
+- Today: FB catalog 26.33 (91 impr), IG catalog 29.97 (86 impr), delivering normally. Product set 176. amount_spent 899.86, limit left ~4,100.
+
+## Check 2026-12-15 09:35 UTC
+- No new orders since #1507 (Cairo day: 2 orders, 1,640, both FB catalog campaign).
+- Today: FB catalog 77.88 (251 impr), IG catalog 49.09 (137 impr), no ATC yet. Product set 176. Bulk product touch 07:57 UTC (handbag, necklaces, cardigan) all on FB & IG. amount_spent 971.50, limit left ~4,028.
+2026-12-15 daily report: Dec 14 Meta 496 EGP (delivery stalled in the morning, recovered later; FB catalog 300 / 15 ATC / Meta 3 pur; IG 195 / 4 / 0). Shopify 1 Meta-paid (1,705); Meta counted 3. Last 7 days Meta 5,783 EGP: store orders 16 (26,555) vs 28 the week before (-43%); tagged Meta-paid 11 (17,405, ROAS 3.0) + 5 untagged (9,150); 4 Meta orders cancelled (27%). Half budgets since Dec 13. Nothing paused.
