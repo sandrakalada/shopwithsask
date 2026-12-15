@@ -1230,3 +1230,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Meta: paused FB catalog 52565506125320 and IG catalog 52567105258520, then every other campaign still marked ACTIVE (156 total, mostly old boosts/ended sets). Verified 0 ACTIVE. Today's spend at stop: 291.51 EGP.
 - Google: no ENABLED campaigns in 3047908933 or 6284088654 (PMax already paused Dec 11). Nothing changed.
 - Day so far: 2 orders (#1506 1,235, #1507 405), both FB catalog. 3-hour task now only verifies everything stays off and reports orders.
+
+## Check 2026-12-15 18:35 UTC (ads off)
+- Meta 0 active, spend frozen at 293.84 (2.33 trailing after stop). Google 0 enabled in both accounts.
+- New order #1508 935 Cairo, Brown Ruffled Skirt with Lace Trim, utm fb / FB catalog (click before the stop). Cairo day: 3 orders, 2,575.
