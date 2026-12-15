@@ -1204,3 +1204,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-15 00:35 UTC
 - New Cairo day: #1506 1,235 EGP Sleeveless Denim Peplum Top, utm fb / FB catalog. Shipping city field holds a random ID string instead of a city; told owner to confirm the address.
 - Account day Dec 14 so far: FB catalog 295.26 (1130 impr, 11 ATC, 1 purchase); IG catalog 192.73 (599 impr, 4 ATC). Product set 178. amount_spent 836.35, limit left ~4,164.
+
+## Check 2026-12-15 03:35 UTC
+- Cairo Dec 15 orders: #1506 1,235 (Denim Peplum Top, FB catalog, city field garbled), #1507 405 Cairo Maadi (Hippie Van + Tram Enamel Earrings, utm ig / FB catalog campaign). Both from ads.
+- Account day Dec 14 final: FB catalog 299.97 (1151 impr, 15 ATC, 3 purchases); IG catalog 194.79 (607 impr, 4 ATC). Total 494.76.
+- Today so far FB 0.86, IG 13.22. Product set 176. amount_spent 857.06, limit left ~4,143.
