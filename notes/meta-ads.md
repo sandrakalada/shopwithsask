@@ -1246,3 +1246,13 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## Check 2026-12-16 06:35 UTC (ads off)
 - Meta 0 active, 0 spend. Google 0 enabled. No orders yet Cairo Dec 16.
+
+## 2026-12-16 ~08:20 UTC: owner focus campaign until Jan 4 (350/day, FB vs IG test)
+- Owner sent a 113-product list. Product set 1177616334991692 "SWS Focus list Dec16-Jan4" in catalog 1647854970337416: in stock AND retailer_product_group_id in 109 matched Shopify product ids (125 variant items). Not included: Purple Colorblock Track Jacket, Indigo Denim Hoop Earrings, Red Handmade Pom Stud Earrings, Zebra Pearl Drop Earrings (Shopify DRAFT, not in catalog); Hippie Van and Tram Enamel Earrings sold out (#1507).
+- Campaign 52570608383720 "SWS | Catalog Focus | FB vs IG | Dec 16 - Jan 4", OUTCOME_SALES, ad set budgets (ABO).
+  - Ad set 52570608386120 FB only (feed, stories, reels), 175/day.
+  - Ad set 52570608396920 IG only (feed, stories, reels), 175/day.
+  - Both: Purchase on pixel 1632032541930768, targeting copied from FB catalog ad set (10 high-end circles, women, 20-45 suggestion, Advantage+ audience), end 2027-01-04T21:59Z.
+- Creative 29909606692002834 (catalog, EN+AR text, no emojis, SHOP_NOW, url_tags, page + IG account). Ads 52570608415920 (FB) / 52570608419120 (IG), in review at launch.
+- Jan 3 relaunch scheduled (trig_01GqVtQrjtjPKGrscHzanYQ7, 00:05 Cairo): FB catalog 320 + IG catalog 125 (end dates extended to Jan 31) and Google PMax 100/day.
+- Spending limit: 1,140 of 5,000 used; at ~350/day it runs out around Dec 27. Owner told.
