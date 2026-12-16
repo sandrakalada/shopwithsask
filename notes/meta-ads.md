@@ -1272,3 +1272,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Shopify: #1509 1,025 EGP, Heliopolis, Floral Print Sleeveless Vest, no utm data (journey not tracked).
 - Product set 125 items. Account amount_spent 1,422.31 EGP, about 3,578 left of 5,000 cap.
 - FB now has ATCs, so the pause rule no longer applies. Owner's 21-44 question still open; no changes made.
+
+### Dec 16 21:35 UTC check
+- Focus FB ad set: 208.48 EGP, 516 impr, 2 ATC, 0 purchases. IG ad set: 191.31 EGP, 498 impr, 7 ATC, 1 purchase. Both ACTIVE; only the focus campaign active.
+- Shopify: #1509 1,025 EGP, Heliopolis, Floral Print Sleeveless Vest, utm source ig, campaign Catalog Focus (now attributed).
+- Product set 125. amount_spent 1,536.83 EGP, about 3,463 left of 5,000.
+- Owner's 21-44 question still open; no changes.
