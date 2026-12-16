@@ -11,7 +11,7 @@ import { egp } from "@/lib/pdf";
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
-import { bostaPaidTotal, isBosta, BOSTA_PAYMENTS, bostaBundleOrders, FIRST_PAYDAY, lastPayday, nextPayday, settle } from "@/lib/settlement";
+import { bostaPaidTotal, isBosta, BOSTA_PAYMENTS, BOSTA_TRANSFER_FEE, receivedOn, bostaBundleOrders, FIRST_PAYDAY, lastPayday, nextPayday, settle } from "@/lib/settlement";
 
 type Row = Shipment & ReturnType<typeof settle> & { deducted: boolean; overdue: boolean; prepaid: number };
 
@@ -70,7 +70,7 @@ export default function SettlementPage() {
   const notDeposited = rows.filter((r) => r.stage === "transfer" && !r.exact);
   const laterDeposited = rows.filter((r) => r.stage === "transfer" && r.payDate && new Date(r.payDate).toDateString() !== next.toDateString());
   // Bosta takes 25 EGP for each weekly transfer
-  const transfer = transferRaw;
+  const transfer = transferRaw !== 0 ? transferRaw - BOSTA_TRANSFER_FEE : 0;
   // still with a shipping company: on the way, or delivered and waiting for the Wednesday transfer
   // deposited in the Bosta wallet and not paid out yet (delivered AND returned: a returned order adds the FlexShip 85 or takes its fees)
   const inWallet = (r: Row) => r.exact && !!r.payDate && new Date(r.payDate).getTime() > Date.now() - 864e5 && r.stage !== "settled";
@@ -99,7 +99,7 @@ export default function SettlementPage() {
             const pays = rows.filter(inWallet).map((r) => new Date(r.payDate!).getTime());
             if (!pays.length) return null;
             const d0 = Math.min(...pays);
-            const amt = rows.filter((r) => inWallet(r) && new Date(r.payDate!).getTime() === d0).reduce((t, r) => t + r.net, 0);
+            const amt = rows.filter((r) => inWallet(r) && new Date(r.payDate!).getTime() === d0).reduce((t, r) => t + r.net, 0) - BOSTA_TRANSFER_FEE;
             const d = new Date(d0);
             return (
               <div className="mb-4 rounded-xl bg-success/10 p-4">
@@ -131,16 +131,16 @@ export default function SettlementPage() {
                 {days.map(([k, list], i) => {
                   const d = new Date(k);
                   const first = d.getTime() === FIRST_PAYDAY.getTime();
-                  const total = list.reduce((t, r) => t + r.net, 0);
+                  const total = list.reduce((t, r) => t + r.net, 0) - BOSTA_TRANSFER_FEE;
                   const label = `${first ? "First transfer" : i === 0 ? "Next transfer" : "Following transfer"} · ${d.toDateString() === new Date().toDateString() ? "today" : day(d)}`;
-                  if (i > 0) return <Line key={k} label={label} sub="cash Bosta deposits in the week before (Saturday to Friday)" value={total} />;
+                  if (i > 0) return <Line key={k} label={label} sub={`deposits of the week before, minus ${BOSTA_TRANSFER_FEE} transfer fee`} value={total} />;
                   return null; // the next transfer is shown at the top of the card
                 })}
                 {notDeposited.length > 0 && <Line label="Delivered, not deposited yet" sub={`${n(notDeposited.length)} · Bosta COD minus Bosta fees · goes into the transfer after Bosta deposits it`} value={notDeposited.reduce((t, r) => t + r.net, 0)} />}
                 {sum((r) => r.overdue, "net") !== 0 && <Line label="Late: delivered over 3 days ago" sub="Bosta has not deposited it yet" value={sum((r) => r.overdue, "net")} tone="text-danger" />}
                 <Line label="On the way" sub={`${n(rows.filter((r) => r.stage === "on_way" && r.cod > 0).length)} · Bosta COD minus Bosta fees, if all are delivered`} value={rows.filter((r) => r.stage === "on_way" && r.cod > 0).reduce((t, r) => t + r.net, 0)} />
                 {rows.some((r) => r.stage === "on_way" && r.cod === 0) && <Line label="Coming back to you" sub={`${n(rows.filter((r) => r.stage === "on_way" && r.cod === 0).length)} · refused or cancelled · Bosta return fees`} value={rows.filter((r) => r.stage === "on_way" && r.cod === 0).reduce((t, r) => t + r.net, 0)} tone="text-danger" />}
-                <p className="pt-2.5 text-[11px] text-faint">All amounts are Bosta&apos;s own figures, re-read from Bosta every 15 minutes and fully re-checked every 3 hours, so any change in Bosta shows here. Bosta transfers every Wednesday the cash it deposited in the Saturday-to-Friday week before (e.g. Wednesday 16 Dec paid 5 to 11 Dec).</p>
+                <p className="pt-2.5 text-[11px] text-faint">All amounts are Bosta&apos;s own figures, re-read from Bosta every 15 minutes and fully re-checked every 3 hours, so any change in Bosta shows here. Bosta transfers every Wednesday the cash it deposited in the Saturday-to-Friday week before, minus {BOSTA_TRANSFER_FEE} EGP per transfer (e.g. 16 Dec: 15,207.23 for 5 to 11 Dec, 15,182.23 reached the bank).</p>
               </div>
             );
           })()}
@@ -176,7 +176,11 @@ export default function SettlementPage() {
             const k = new Date(r.payDate).getTime();
             byDay.set(k, [...(byDay.get(k) ?? []), r]);
           }
-          for (const [k, list] of byDay) tx.push({ date: new Date(k), kind: "transfer", amount: list.reduce((t, r) => t + r.net, 0), list: list.sort((a, b) => (a.order_name ?? "").localeCompare(b.order_name ?? "")), note: `${list.length} order${list.length === 1 ? "" : "s"}` });
+          for (const [k, list] of byDay) {
+            const gross = list.reduce((t, r) => t + r.net, 0), got = receivedOn(new Date(k));
+            tx.push({ date: new Date(k), kind: "transfer", amount: got ? got.amount : gross - BOSTA_TRANSFER_FEE, list: list.sort((a, b) => (a.order_name ?? "").localeCompare(b.order_name ?? "")),
+              note: `${list.length} order${list.length === 1 ? "" : "s"} · Bosta ${money(gross)} minus ${BOSTA_TRANSFER_FEE} fee · ${got ? `in your bank, ref ${got.ref}` : "not confirmed in the bank yet"}` });
+          }
           for (const b of BOSTA_PAYMENTS) tx.push({ date: new Date(b.date), kind: "bundle", amount: -b.amount, list: [], note: `Shipping bundle · ${b.orders} orders` });
           tx.sort((a, b) => b.date.getTime() - a.date.getTime());
           const received = tx.filter((t) => t.kind === "transfer").reduce((t, x) => t + x.amount, 0);

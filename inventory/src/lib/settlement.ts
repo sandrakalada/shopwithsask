@@ -104,7 +104,7 @@ export function walletNet(s: Shipment, w: BostaWallet) {
 export function stage(s: Shipment): Stage {
   const n = (s.nok_status ?? "").toLowerCase();
   const w = walletOf(s);
-  if (/settled/.test(n) || (w?.deposited_at && payDateFor(w.deposited_at).getTime() + 864e5 <= Date.now()) /* still in the Bosta balance on transfer day */) return "settled";
+  if (/settled/.test(n) || (w?.deposited_at && (payDateFor(w.deposited_at).getTime() + 864e5 <= Date.now() || !!receivedOn(payDateFor(w.deposited_at)))) /* in the Bosta balance until it reaches the bank */) return "settled";
   if (/lost|damage/.test(n)) return "lost";
   if (/undeliver|return|cancel|rto|refus/.test(n) || (!n && (s.status === "returned" || s.status === "cancelled"))) return "returned";
   if (isDelivered(n) || (!n && s.status === "delivered")) return "transfer";
@@ -133,6 +133,11 @@ export function settle(s: Shipment) {
   return { zone, zoneLabel, stage: st, cod, fee, shipping: 0, bundle: 0, net: Math.round((cod - fee) * 100) / 100, exact: false, size: w?.size ?? null, depositedAt: null as string | null, payDate: null as string | null };
 }
 
+/** Bosta transfers that reached the bank (owner's bank statement). Add a line for each new one. */
+export const BOSTA_TRANSFERS_RECEIVED: { date: string; amount: number; ref: string }[] = [
+  { date: "2026-12-16", amount: 15182.23, ref: "599ITEC263500FVM" }, // Bosta 15,207.23 minus 25 transfer fee
+];
+export const receivedOn = (d: Date) => BOSTA_TRANSFERS_RECEIVED.find((t) => t.date === d.toLocaleDateString("en-CA")) ?? null;
 /** Bosta pays out weekly on Wednesday (3), 25 EGP per transfer. */
 export const PAYDAY = 3;
 export const BOSTA_TRANSFER_FEE = 25;
