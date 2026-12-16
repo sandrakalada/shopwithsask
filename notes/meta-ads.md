@@ -1217,4 +1217,46 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-15 09:35 UTC
 - No new orders since #1507 (Cairo day: 2 orders, 1,640, both FB catalog campaign).
 - Today: FB catalog 77.88 (251 impr), IG catalog 49.09 (137 impr), no ATC yet. Product set 176. Bulk product touch 07:57 UTC (handbag, necklaces, cardigan) all on FB & IG. amount_spent 971.50, limit left ~4,028.
-2026-12-15 daily report: Dec 14 Meta 496 EGP (delivery stalled in the morning, recovered later; FB catalog 300 / 15 ATC / Meta 3 pur; IG 195 / 4 / 0). Shopify 1 Meta-paid (1,705); Meta counted 3. Last 7 days Meta 5,783 EGP: store orders 16 (26,555) vs 28 the week before (-43%); tagged Meta-paid 11 (17,405, ROAS 3.0) + 5 untagged (9,150); 4 Meta orders cancelled (27%). Half budgets since Dec 13. Nothing paused.
+
+## Check 2026-12-15 12:35 UTC
+- No new orders since #1507 (Cairo day: 2 orders, 1,640, both FB catalog campaign).
+- Today: FB catalog 137.43 (485 impr, 4 ATC); IG catalog 71.90 (194 impr, 2 ATC). Product set 176. amount_spent 1,053.14, limit left ~3,947.
+
+## Check 2026-12-15 15:35 UTC
+- No new orders since #1507 (Cairo day: 2 orders, 1,640, both FB catalog campaign).
+- Today: FB catalog 177.76 (611 impr, 4 ATC); IG catalog 78.96 (229 impr, 2 ATC). Product set 176. amount_spent 1,098.95, limit left ~3,901.
+
+## 2026-12-15 ~16:00 UTC: owner "Stop all ads google and meta"
+- Meta: paused FB catalog 52565506125320 and IG catalog 52567105258520, then every other campaign still marked ACTIVE (156 total, mostly old boosts/ended sets). Verified 0 ACTIVE. Today's spend at stop: 291.51 EGP.
+- Google: no ENABLED campaigns in 3047908933 or 6284088654 (PMax already paused Dec 11). Nothing changed.
+- Day so far: 2 orders (#1506 1,235, #1507 405), both FB catalog. 3-hour task now only verifies everything stays off and reports orders.
+
+## Check 2026-12-15 18:35 UTC (ads off)
+- Meta 0 active, spend frozen at 293.84 (2.33 trailing after stop). Google 0 enabled in both accounts.
+- New order #1508 935 Cairo, Brown Ruffled Skirt with Lace Trim, utm fb / FB catalog (click before the stop). Cairo day: 3 orders, 2,575.
+
+## Check 2026-12-15 21:35 UTC (ads off)
+- Meta 0 active (today 295.90, trailing billing only). Google 0 enabled. No new orders; Cairo day Dec 15 ends with 3 orders, 2,575, all FB catalog.
+
+## Check 2026-12-16 00:35 UTC (ads off)
+- Meta 0 active, Google 0 enabled. No orders yet Cairo Dec 16.
+
+## Check 2026-12-16 03:35 UTC (ads off)
+- Meta 0 active, 0 spend today. Google 0 enabled. No orders yet Cairo Dec 16.
+
+## Check 2026-12-16 06:35 UTC (ads off)
+- Meta 0 active, 0 spend. Google 0 enabled. No orders yet Cairo Dec 16.
+
+## 2026-12-16 ~08:20 UTC: owner focus campaign until Jan 4 (350/day, FB vs IG test)
+- Owner sent a 113-product list. Product set 1177616334991692 "SWS Focus list Dec16-Jan4" in catalog 1647854970337416: in stock AND retailer_product_group_id in 109 matched Shopify product ids (125 variant items). Not included: Purple Colorblock Track Jacket, Indigo Denim Hoop Earrings, Red Handmade Pom Stud Earrings, Zebra Pearl Drop Earrings (Shopify DRAFT, not in catalog); Hippie Van and Tram Enamel Earrings sold out (#1507).
+- Campaign 52570608383720 "SWS | Catalog Focus | FB vs IG | Dec 16 - Jan 4", OUTCOME_SALES, ad set budgets (ABO).
+  - Ad set 52570608386120 FB only (feed, stories, reels), 175/day.
+  - Ad set 52570608396920 IG only (feed, stories, reels), 175/day.
+  - Both: Purchase on pixel 1632032541930768, targeting copied from FB catalog ad set (10 high-end circles, women, 20-45 suggestion, Advantage+ audience), end 2027-01-04T21:59Z.
+- Creative 29909606692002834 (catalog, EN+AR text, no emojis, SHOP_NOW, url_tags, page + IG account). Ads 52570608415920 (FB) / 52570608419120 (IG), in review at launch.
+- Jan 3 relaunch scheduled (trig_01GqVtQrjtjPKGrscHzanYQ7, 00:05 Cairo): FB catalog 320 + IG catalog 125 (end dates extended to Jan 31) and Google PMax 100/day.
+- Spending limit: 1,140 of 5,000 used; at ~350/day it runs out around Dec 27. Owner told.
+
+## Check 2026-12-16 09:35 UTC
+- Focus ads approved, ACTIVE. FB 14.88 (28 impr), IG 10.59 (33 impr), no ATC yet. Only the focus campaign is active. Product set 125 items. amount_spent 1,165.48, limit left ~3,835. No orders yet Cairo Dec 16.
+2026-12-16 daily report: Dec 15 Meta 296 EGP (FB catalog 210 / 6 ATC / 1 pur; IG 87 / 4 / 0). Shopify 3 Meta-paid (2,575); Meta counted 1. Last 7 days Meta 5,239 EGP, store 17 orders 27,590 (vs 27 / 40,289 prior week, -37%); tagged Meta-paid 12 (18,440, ROAS 3.5) + 5 untagged; 3 Meta cancelled. New focus campaign 52570608383720 (350/day, FB vs IG, to Jan 4) is the only live campaign since this morning. Report script rebuilt after container change (scratchpad report.py).
