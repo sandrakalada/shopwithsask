@@ -78,11 +78,14 @@ export type BostaWallet = {
 };
 export const walletOf = (s: Shipment) => (s as Shipment & { bosta_wallet?: BostaWallet | null }).bosta_wallet ?? null;
 
-/** Bosta cashes out every Wednesday the whole wallet balance deposited before that day (weekly plan). */
+/**
+ * Bosta's weekly plan: each Wednesday it pays the cash deposited (Egypt time) in the Saturday-to-Friday week before.
+ * Checked against Bosta, 16 Dec 2026: transfer of 15,207.23 = every deposit from 5 to 11 Dec.
+ */
 export function payDateFor(depositedAt: string) {
   const d = new Date(depositedAt);
   d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 1 + ((PAYDAY - d.getDay() - 1 + 14) % 7));
+  d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7) + 5); // the Friday that ends its week, then the Wednesday after
   return d < FIRST_PAYDAY ? new Date(FIRST_PAYDAY) : d;
 }
 
