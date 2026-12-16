@@ -167,6 +167,59 @@ export default function SettlementPage() {
           );
         })()}
 
+        {rows.length > 0 && (() => {
+          // Bosta history: weekly transfers (Bosta's own per-order figures) and bundle purchases, newest first
+          type Tx = { date: Date; kind: "transfer" | "bundle"; amount: number; list: Row[]; note: string };
+          const tx: Tx[] = [];
+          const byDay = new Map<number, Row[]>();
+          for (const r of rows) if (r.exact && r.payDate && new Date(r.payDate).getTime() <= Date.now()) {
+            const k = new Date(r.payDate).getTime();
+            byDay.set(k, [...(byDay.get(k) ?? []), r]);
+          }
+          for (const [k, list] of byDay) tx.push({ date: new Date(k), kind: "transfer", amount: list.reduce((t, r) => t + r.net, 0) - BOSTA_TRANSFER_FEE, list: list.sort((a, b) => (a.order_name ?? "").localeCompare(b.order_name ?? "")), note: `${list.length} order${list.length === 1 ? "" : "s"} · minus ${BOSTA_TRANSFER_FEE} transfer fee` });
+          for (const b of BOSTA_PAYMENTS) tx.push({ date: new Date(b.date), kind: "bundle", amount: -b.amount, list: [], note: `Shipping bundle · ${b.orders} orders` });
+          tx.sort((a, b) => b.date.getTime() - a.date.getTime());
+          const received = tx.filter((t) => t.kind === "transfer").reduce((t, x) => t + x.amount, 0);
+          return (
+            <section className="card overflow-hidden">
+              <div className="p-4 pb-2">
+                <p className="text-xs uppercase tracking-wide text-taupe">Bosta history</p>
+                <p className="mt-1 text-sm text-taupe">Transfers to you {money(received)} · bundles bought {money(bostaPaidTotal())}</p>
+              </div>
+              <ul className="divide-y divide-line border-t border-line">
+                {tx.map((t, i) => t.kind === "bundle" ? (
+                  <li key={`b${i}`} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <div><p className="text-sm font-semibold">Bundle bought · {day(t.date)}</p><p className="text-xs text-taupe">{t.note}</p></div>
+                    <p className="shrink-0 text-sm font-semibold text-danger">{money(t.amount)}</p>
+                  </li>
+                ) : (
+                  <li key={`t${i}`}>
+                    <details className="group">
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                        <div><p className="text-sm font-semibold">Transfer to you · {t.date.toDateString() === new Date().toDateString() ? "today" : day(t.date)}</p><p className="text-xs text-taupe">{t.note} · tap for orders</p></div>
+                        <p className="shrink-0 text-sm font-semibold text-success">{money(t.amount)}</p>
+                      </summary>
+                      <ul className="divide-y divide-line border-t border-line bg-sand/40">
+                        {t.list.map((r) => (
+                          <li key={r.id}>
+                            <Link href={`/shipment?id=${r.id}`} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+                              <span className="min-w-0">
+                                <span className="block truncate font-medium">{r.order_name ?? r.tracking} · {r.recipient.name ?? "Customer"}</span>
+                                <span className="block text-xs text-taupe">{r.stage === "returned" || /return/i.test(r.nok_status ?? "") ? "Returned" : "Delivered"} · COD {egp(r.cod)} · Bosta fees {egp(r.fee)}</span>
+                              </span>
+                              <span className={`shrink-0 font-semibold ${r.net < 0 ? "text-danger" : ""}`}>{money(r.net)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })()}
+
         {couriers.map((c) => {
           const list = holding.filter((r) => courierName(r.courier) === c);
           return (
