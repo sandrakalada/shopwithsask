@@ -1256,3 +1256,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Creative 29909606692002834 (catalog, EN+AR text, no emojis, SHOP_NOW, url_tags, page + IG account). Ads 52570608415920 (FB) / 52570608419120 (IG), in review at launch.
 - Jan 3 relaunch scheduled (trig_01GqVtQrjtjPKGrscHzanYQ7, 00:05 Cairo): FB catalog 320 + IG catalog 125 (end dates extended to Jan 31) and Google PMax 100/day.
 - Spending limit: 1,140 of 5,000 used; at ~350/day it runs out around Dec 27. Owner told.
+
+## Check 2026-12-16 09:35 UTC
+- Focus ads approved, ACTIVE. FB 14.88 (28 impr), IG 10.59 (33 impr), no ATC yet. Only the focus campaign is active. Product set 125 items. amount_spent 1,165.48, limit left ~3,835. No orders yet Cairo Dec 16.
