@@ -1263,3 +1263,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ## Check 2026-12-16 12:35 UTC
 - Focus: FB 99.34 (173 impr, 0 ATC); IG 65.85 (157 impr, 2 ATC). Only focus campaign active. Owner: keep the 4 drafts as drafts. No orders yet Cairo Dec 16. amount_spent 1,303.30, limit left ~3,697.
 - 2026-12-16 ~13:00 UTC owner: added Embroidered Denim Puff Sleeve Jacket (group 10721590771896, back in stock after #1505 was voided) to focus product set 1177616334991692 (now 126 items).
+
+## Check 2026-12-16 15:35 UTC
+- Focus: FB 146.44 (264 impr, 0 ATC; ~half spend to 45+); IG 86.06 (217 impr, 2 ATC). FB meets the pause-loser rule (85+ spend, 0 results) but it is the owner's A/B test: asked owner (pause FB or limit to 21-44). No orders Cairo Dec 16. amount_spent 1,373.30, limit left ~3,627. Product set 126.
