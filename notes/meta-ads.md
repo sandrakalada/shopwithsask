@@ -1266,3 +1266,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## Check 2026-12-16 15:35 UTC
 - Focus: FB 146.44 (264 impr, 0 ATC; ~half spend to 45+); IG 86.06 (217 impr, 2 ATC). FB meets the pause-loser rule (85+ spend, 0 results) but it is the owner's A/B test: asked owner (pause FB or limit to 21-44). No orders Cairo Dec 16. amount_spent 1,373.30, limit left ~3,627. Product set 126.
+
+### Dec 16 18:35 UTC check
+- Focus FB ad set: 169.24 EGP, 334 impr, 2 ATC, 0 purchases. IG ad set: 118.03 EGP, 309 impr, 4 ATC, 0 purchases. Both ads ACTIVE. Only the focus campaign active.
+- Shopify: #1509 1,025 EGP, Heliopolis, Floral Print Sleeveless Vest, no utm data (journey not tracked).
+- Product set 125 items. Account amount_spent 1,422.31 EGP, about 3,578 left of 5,000 cap.
+- FB now has ATCs, so the pause rule no longer applies. Owner's 21-44 question still open; no changes made.
