@@ -1259,3 +1259,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## Check 2026-12-16 09:35 UTC
 - Focus ads approved, ACTIVE. FB 14.88 (28 impr), IG 10.59 (33 impr), no ATC yet. Only the focus campaign is active. Product set 125 items. amount_spent 1,165.48, limit left ~3,835. No orders yet Cairo Dec 16.
+
+## Check 2026-12-16 12:35 UTC
+- Focus: FB 99.34 (173 impr, 0 ATC); IG 65.85 (157 impr, 2 ATC). Only focus campaign active. Owner: keep the 4 drafts as drafts. No orders yet Cairo Dec 16. amount_spent 1,303.30, limit left ~3,697.
