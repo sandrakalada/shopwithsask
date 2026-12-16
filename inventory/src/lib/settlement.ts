@@ -104,7 +104,7 @@ export function walletNet(s: Shipment, w: BostaWallet) {
 export function stage(s: Shipment): Stage {
   const n = (s.nok_status ?? "").toLowerCase();
   const w = walletOf(s);
-  if (/settled/.test(n) || (w?.deposited_at && payDateFor(w.deposited_at).getTime() <= Date.now())) return "settled";
+  if (/settled/.test(n) || (w?.deposited_at && payDateFor(w.deposited_at).getTime() + 864e5 <= Date.now()) /* still in the Bosta balance on transfer day */) return "settled";
   if (/lost|damage/.test(n)) return "lost";
   if (/undeliver|return|cancel|rto|refus/.test(n) || (!n && (s.status === "returned" || s.status === "cancelled"))) return "returned";
   if (isDelivered(n) || (!n && s.status === "delivered")) return "transfer";
