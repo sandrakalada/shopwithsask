@@ -1314,3 +1314,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Shopify Cairo Dec 17: 0 orders so far.
 - Product set 125. amount_spent 1,774.92 EGP, about 3,225 left.
 - FB again over 85 EGP with 0 ATC today (pause rule); not paused, owner's decision. Strict women 21-44 question still open.
+
+### Dec 17 ~13:00 UTC: owner "what's wrong with the ads" diagnosis
+- Focus lifetime: FB 344 EGP, 64 clicks, 86 ViewContent, 2 ATC, 0 purchases (FB feed 302 EGP, 58 clicks, 0 ATC). IG 317 EGP, 49 clicks, 77 VC, 9 ATC, 2 IC, 1 purchase.
+- CPM ~353 vs 233 (old FB catalog) / 273 (old IG catalog) Dec 1-15. Old campaigns: ~39 EGP per ATC, ~220 per purchase (36 + 15 orders). Focus: ~60 per ATC, 661 per purchase.
+- Clicks/CTR fine (5.5-6.6%); visitors view products but don't add to cart, mostly FB feed. New campaign in learning with smaller budget and a narrower product list.
+- Recommended: pause FB ad set, move all 250 to IG. Awaiting owner yes.
