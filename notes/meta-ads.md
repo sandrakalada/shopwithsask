@@ -1320,3 +1320,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - CPM ~353 vs 233 (old FB catalog) / 273 (old IG catalog) Dec 1-15. Old campaigns: ~39 EGP per ATC, ~220 per purchase (36 + 15 orders). Focus: ~60 per ATC, 661 per purchase.
 - Clicks/CTR fine (5.5-6.6%); visitors view products but don't add to cart, mostly FB feed. New campaign in learning with smaller budget and a narrower product list.
 - Recommended: pause FB ad set, move all 250 to IG. Awaiting owner yes.
+
+### Dec 17 ~13:15 UTC: owner "do what is right"
+- Paused FB focus ad set 52570608386120 (344 EGP, 2 ATC, 0 purchases). IG focus ad set 52570608396920 raised to 250/day (25000 cents). Verified. Total Meta 250/day.
