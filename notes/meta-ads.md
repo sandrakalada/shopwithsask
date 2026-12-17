@@ -1278,3 +1278,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Shopify: #1509 1,025 EGP, Heliopolis, Floral Print Sleeveless Vest, utm source ig, campaign Catalog Focus (now attributed).
 - Product set 125. amount_spent 1,536.83 EGP, about 3,463 left of 5,000.
 - Owner's 21-44 question still open; no changes.
+
+### Dec 17 00:35 UTC check
+- Focus Dec 16 account day so far: FB 223.11 EGP, 576 impr, 2 ATC, 0 purchases. IG 206.69 EGP, 564 impr, 7 ATC, 1 purchase (#1509). Both ACTIVE; only the focus campaign active.
+- Shopify Cairo Dec 17: 0 orders so far. Cairo Dec 16 total: 1 order (#1509, 1,025, IG focus).
+- Product set 125. amount_spent 1,570.02 EGP, about 3,430 left of 5,000.
+- Owner's 21-44 question still open; no changes.
