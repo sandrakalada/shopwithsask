@@ -1297,3 +1297,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Shopify Cairo Dec 17: 0 orders so far.
 - Product set 125. amount_spent 1,647.54 EGP, about 3,352 left.
 - Owner's 21-44 question still open; no changes.
+
+### Dec 17 09:35 UTC check
+- Focus Dec 17 so far: FB 69.52 EGP, 221 impr, 0 ATC. IG 67.52 EGP, 195 impr, 2 ATC. Both ACTIVE; only the focus campaign active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,710.84 EGP, about 3,289 left.
+- Owner's 21-44 question still open; no changes.
