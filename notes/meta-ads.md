@@ -1259,4 +1259,53 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ## Check 2026-12-16 09:35 UTC
 - Focus ads approved, ACTIVE. FB 14.88 (28 impr), IG 10.59 (33 impr), no ATC yet. Only the focus campaign is active. Product set 125 items. amount_spent 1,165.48, limit left ~3,835. No orders yet Cairo Dec 16.
-2026-12-16 daily report: Dec 15 Meta 296 EGP (FB catalog 210 / 6 ATC / 1 pur; IG 87 / 4 / 0). Shopify 3 Meta-paid (2,575); Meta counted 1. Last 7 days Meta 5,239 EGP, store 17 orders 27,590 (vs 27 / 40,289 prior week, -37%); tagged Meta-paid 12 (18,440, ROAS 3.5) + 5 untagged; 3 Meta cancelled. New focus campaign 52570608383720 (350/day, FB vs IG, to Jan 4) is the only live campaign since this morning. Report script rebuilt after container change (scratchpad report.py).
+
+## Check 2026-12-16 12:35 UTC
+- Focus: FB 99.34 (173 impr, 0 ATC); IG 65.85 (157 impr, 2 ATC). Only focus campaign active. Owner: keep the 4 drafts as drafts. No orders yet Cairo Dec 16. amount_spent 1,303.30, limit left ~3,697.
+- 2026-12-16 ~13:00 UTC owner: added Embroidered Denim Puff Sleeve Jacket (group 10721590771896, back in stock after #1505 was voided) to focus product set 1177616334991692 (now 126 items).
+
+## Check 2026-12-16 15:35 UTC
+- Focus: FB 146.44 (264 impr, 0 ATC; ~half spend to 45+); IG 86.06 (217 impr, 2 ATC). FB meets the pause-loser rule (85+ spend, 0 results) but it is the owner's A/B test: asked owner (pause FB or limit to 21-44). No orders Cairo Dec 16. amount_spent 1,373.30, limit left ~3,627. Product set 126.
+
+### Dec 16 18:35 UTC check
+- Focus FB ad set: 169.24 EGP, 334 impr, 2 ATC, 0 purchases. IG ad set: 118.03 EGP, 309 impr, 4 ATC, 0 purchases. Both ads ACTIVE. Only the focus campaign active.
+- Shopify: #1509 1,025 EGP, Heliopolis, Floral Print Sleeveless Vest, no utm data (journey not tracked).
+- Product set 125 items. Account amount_spent 1,422.31 EGP, about 3,578 left of 5,000 cap.
+- FB now has ATCs, so the pause rule no longer applies. Owner's 21-44 question still open; no changes made.
+
+### Dec 16 21:35 UTC check
+- Focus FB ad set: 208.48 EGP, 516 impr, 2 ATC, 0 purchases. IG ad set: 191.31 EGP, 498 impr, 7 ATC, 1 purchase. Both ACTIVE; only the focus campaign active.
+- Shopify: #1509 1,025 EGP, Heliopolis, Floral Print Sleeveless Vest, utm source ig, campaign Catalog Focus (now attributed).
+- Product set 125. amount_spent 1,536.83 EGP, about 3,463 left of 5,000.
+- Owner's 21-44 question still open; no changes.
+
+### Dec 17 00:35 UTC check
+- Focus Dec 16 account day so far: FB 223.11 EGP, 576 impr, 2 ATC, 0 purchases. IG 206.69 EGP, 564 impr, 7 ATC, 1 purchase (#1509). Both ACTIVE; only the focus campaign active.
+- Shopify Cairo Dec 17: 0 orders so far. Cairo Dec 16 total: 1 order (#1509, 1,025, IG focus).
+- Product set 125. amount_spent 1,570.02 EGP, about 3,430 left of 5,000.
+- Owner's 21-44 question still open; no changes.
+
+### Dec 17 03:35 UTC check
+- Focus day 1 final (account day Dec 16): FB 224.87 EGP, 590 impr, 2 ATC, 0 purchases. IG 208.63 EGP, 575 impr, 7 ATC, 1 purchase (#1509).
+- Dec 17 so far: FB 7.12, IG 7.78. Both ads ACTIVE; only the focus campaign active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,588.62 EGP, about 3,411 left.
+- Owner's 21-44 question still open; no changes.
+
+### Dec 17 06:35 UTC check
+- Focus Dec 17 so far: FB 36.30 EGP, 114 impr, 0 ATC. IG 36.41 EGP, 102 impr, 2 ATC. Both ACTIVE; only the focus campaign active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,647.54 EGP, about 3,352 left.
+- Owner's 21-44 question still open; no changes.
+
+### Dec 17 09:35 UTC check
+- Focus Dec 17 so far: FB 69.52 EGP, 221 impr, 0 ATC. IG 67.52 EGP, 195 impr, 2 ATC. Both ACTIVE; only the focus campaign active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,710.84 EGP, about 3,289 left.
+- Owner's 21-44 question still open; no changes.
+
+### Dec 17 ~10:00 UTC: owner "decrease it to 250"
+- Focus ad sets 52570608386120 (FB) and 52570608396920 (IG) set to 125/day each (12500 cents), total 250/day. Verified.
+- Owner asked if delivery is women only: targeting genders [2] (women) but Advantage+ audience is on, so a little leaks: lifetime FB female 282.33 / male 8.55 / unknown 5.61; IG female 275.40 / male 1.38 / unknown 2.24 (about 97% women). Offered to turn Advantage+ off for strict women only (would also make age strict).
+- Dec 16 spent 433.98 vs 350 budget (Meta daily overspend up to 75%, evened out weekly).
+2026-12-17 daily report: Dec 16 Meta 434 EGP (focus FB 225 / 2 ATC / 0; focus IG 209 / 7 ATC / 1 pur 1,025). Shopify 1 Meta-paid (1,025). Last 7 days Meta 4,732 EGP, store 15 orders 24,150 (vs 24 / 36,964 prior, -38%); tagged Meta-paid 10 (15,000, ROAS 3.2) vs 20 prior (-50%) + 5 untagged; 3 Meta cancelled. Focus now 250/day. Nothing paused.
