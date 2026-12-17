@@ -1303,3 +1303,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Shopify Cairo Dec 17: 0 orders so far.
 - Product set 125. amount_spent 1,710.84 EGP, about 3,289 left.
 - Owner's 21-44 question still open; no changes.
+
+### Dec 17 ~10:00 UTC: owner "decrease it to 250"
+- Focus ad sets 52570608386120 (FB) and 52570608396920 (IG) set to 125/day each (12500 cents), total 250/day. Verified.
+- Owner asked if delivery is women only: targeting genders [2] (women) but Advantage+ audience is on, so a little leaks: lifetime FB female 282.33 / male 8.55 / unknown 5.61; IG female 275.40 / male 1.38 / unknown 2.24 (about 97% women). Offered to turn Advantage+ off for strict women only (would also make age strict).
+- Dec 16 spent 433.98 vs 350 budget (Meta daily overspend up to 75%, evened out weekly).
