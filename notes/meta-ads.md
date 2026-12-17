@@ -1323,3 +1323,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 ### Dec 17 ~13:15 UTC: owner "do what is right"
 - Paused FB focus ad set 52570608386120 (344 EGP, 2 ATC, 0 purchases). IG focus ad set 52570608396920 raised to 250/day (25000 cents). Verified. Total Meta 250/day.
+
+### Dec 17 15:35 UTC check
+- FB ad set paused (127.41 EGP today before pause, 0 ATC). IG ad set ACTIVE at 250/day: 122.80 EGP today, 360 impr, 2 ATC, 0 purchases. Only 1 campaign and 1 ad set active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,824.31 EGP, about 3,176 left.
