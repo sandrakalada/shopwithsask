@@ -1343,3 +1343,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG ad set (250/day) account day Dec 17: 235.85 EGP, 897 impr, 4 ATC (purchase not yet reported). FB paused. Only 1 campaign, 1 ad set active.
 - Shopify Cairo Dec 18: #1510 315 EGP, New Cairo, Turquoise Leopard Drop Earrings, utm ig / Catalog Focus.
 - Product set 124 (one item sold out). amount_spent 1,938.50 EGP, about 3,061 left.
+
+### Dec 18 03:35 UTC check
+- IG ad set account day Dec 17 final: 250.42 EGP, 958 impr, 5 ATC, 1 purchase (#1510). Dec 18 so far 4.23. Ad ACTIVE; only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 18: #1510 315 EGP New Cairo (IG focus). No new orders.
+- Product set 124. amount_spent 1,957.30 EGP, about 3,043 left.
