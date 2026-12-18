@@ -1353,3 +1353,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG ad set Dec 18 so far: 19.12 EGP, 94 impr, 0 ATC. Ad ACTIVE; only 1 campaign, 1 ad set active.
 - Shopify Cairo Dec 18: #1510 only (315, IG focus).
 - Product set 124. amount_spent 1,972.32 EGP, about 3,028 left.
+
+### Dec 18 09:35 UTC check
+- IG ad set Dec 18 so far: 66.80 EGP, 257 impr, 0 ATC reported, 1 purchase. Ad ACTIVE; only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 18: #1510 315 (IG focus) and #1511 915, 5th Settlement, Floral Summer Sundress, utm source ig, campaign empty (Meta reports 1 purchase today, so likely the ad).
+- Product set 124. amount_spent 2,019.64 EGP, about 2,980 left.
