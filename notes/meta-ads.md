@@ -1308,4 +1308,54 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Focus ad sets 52570608386120 (FB) and 52570608396920 (IG) set to 125/day each (12500 cents), total 250/day. Verified.
 - Owner asked if delivery is women only: targeting genders [2] (women) but Advantage+ audience is on, so a little leaks: lifetime FB female 282.33 / male 8.55 / unknown 5.61; IG female 275.40 / male 1.38 / unknown 2.24 (about 97% women). Offered to turn Advantage+ off for strict women only (would also make age strict).
 - Dec 16 spent 433.98 vs 350 budget (Meta daily overspend up to 75%, evened out weekly).
-2026-12-17 daily report: Dec 16 Meta 434 EGP (focus FB 225 / 2 ATC / 0; focus IG 209 / 7 ATC / 1 pur 1,025). Shopify 1 Meta-paid (1,025). Last 7 days Meta 4,732 EGP, store 15 orders 24,150 (vs 24 / 36,964 prior, -38%); tagged Meta-paid 10 (15,000, ROAS 3.2) vs 20 prior (-50%) + 5 untagged; 3 Meta cancelled. Focus now 250/day. Nothing paused.
+
+### Dec 17 12:35 UTC check
+- Focus Dec 17 so far (budgets 125/125): FB 105.90 EGP, 332 impr, 0 ATC. IG 95.66 EGP, 276 impr, 2 ATC. Both ACTIVE; only the focus campaign active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,774.92 EGP, about 3,225 left.
+- FB again over 85 EGP with 0 ATC today (pause rule); not paused, owner's decision. Strict women 21-44 question still open.
+
+### Dec 17 ~13:00 UTC: owner "what's wrong with the ads" diagnosis
+- Focus lifetime: FB 344 EGP, 64 clicks, 86 ViewContent, 2 ATC, 0 purchases (FB feed 302 EGP, 58 clicks, 0 ATC). IG 317 EGP, 49 clicks, 77 VC, 9 ATC, 2 IC, 1 purchase.
+- CPM ~353 vs 233 (old FB catalog) / 273 (old IG catalog) Dec 1-15. Old campaigns: ~39 EGP per ATC, ~220 per purchase (36 + 15 orders). Focus: ~60 per ATC, 661 per purchase.
+- Clicks/CTR fine (5.5-6.6%); visitors view products but don't add to cart, mostly FB feed. New campaign in learning with smaller budget and a narrower product list.
+- Recommended: pause FB ad set, move all 250 to IG. Awaiting owner yes.
+
+### Dec 17 ~13:15 UTC: owner "do what is right"
+- Paused FB focus ad set 52570608386120 (344 EGP, 2 ATC, 0 purchases). IG focus ad set 52570608396920 raised to 250/day (25000 cents). Verified. Total Meta 250/day.
+
+### Dec 17 15:35 UTC check
+- FB ad set paused (127.41 EGP today before pause, 0 ATC). IG ad set ACTIVE at 250/day: 122.80 EGP today, 360 impr, 2 ATC, 0 purchases. Only 1 campaign and 1 ad set active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,824.31 EGP, about 3,176 left.
+
+### Dec 17 18:35 UTC check
+- IG ad set ACTIVE (250/day): 161.99 EGP today, 518 impr, 2 ATC, 0 purchases. FB paused (127.71 today before pause). Only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 17: 0 orders so far.
+- Product set 125. amount_spent 1,863.93 EGP, about 3,136 left.
+
+### Dec 17 21:35 UTC check
+- IG ad set ACTIVE (250/day): 200.13 EGP today, 723 impr, 2 ATC, 0 purchases. FB paused. Only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 17: 0 orders (day closes 22:00 UTC).
+- Product set 125. amount_spent 1,902.46 EGP, about 3,098 left.
+
+### Dec 18 00:35 UTC check
+- IG ad set (250/day) account day Dec 17: 235.85 EGP, 897 impr, 4 ATC (purchase not yet reported). FB paused. Only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 18: #1510 315 EGP, New Cairo, Turquoise Leopard Drop Earrings, utm ig / Catalog Focus.
+- Product set 124 (one item sold out). amount_spent 1,938.50 EGP, about 3,061 left.
+
+### Dec 18 03:35 UTC check
+- IG ad set account day Dec 17 final: 250.42 EGP, 958 impr, 5 ATC, 1 purchase (#1510). Dec 18 so far 4.23. Ad ACTIVE; only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 18: #1510 315 EGP New Cairo (IG focus). No new orders.
+- Product set 124. amount_spent 1,957.30 EGP, about 3,043 left.
+
+### Dec 18 06:35 UTC check
+- IG ad set Dec 18 so far: 19.12 EGP, 94 impr, 0 ATC. Ad ACTIVE; only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 18: #1510 only (315, IG focus).
+- Product set 124. amount_spent 1,972.32 EGP, about 3,028 left.
+
+### Dec 18 09:35 UTC check
+- IG ad set Dec 18 so far: 66.80 EGP, 257 impr, 0 ATC reported, 1 purchase. Ad ACTIVE; only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 18: #1510 315 (IG focus) and #1511 915, 5th Settlement, Floral Summer Sundress, utm source ig, campaign empty (Meta reports 1 purchase today, so likely the ad).
+- Product set 124. amount_spent 2,019.64 EGP, about 2,980 left.
+2026-12-18 daily report: Dec 17 Meta 379 EGP (focus FB 129 / 0 ATC; IG 250 / 5 ATC / Meta 1 pur = #1510 315 placed after midnight Cairo). Shopify Dec 17: 0 orders. Last 7 days Meta 4,308 EGP, store 13 orders 22,025 (vs 24 / 35,189, -46%); tagged Meta-paid 9 (13,775, ROAS 3.2) + 4 untagged; 2 Meta cancelled. FB focus ad set now off (only IG live). Nothing paused by this report.
