@@ -7,7 +7,11 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Shipment } from "@/lib/db";
-import { egp } from "@/lib/pdf";
+/** exact to the piastre, as Bosta shows it (13.68 EGP, not 14) */
+const egp = (n: number | null | undefined) => {
+  const v = Math.round(Number(n ?? 0) * 100) / 100;
+  return `${v.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })} EGP`;
+};
 import { Header } from "@/components/ui";
 import { FLAG, settlementProblem } from "@/lib/problems";
 import { STATUS_TONE } from "@/lib/shipments";
