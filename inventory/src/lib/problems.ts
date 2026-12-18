@@ -4,7 +4,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useSyncExternalStore } from "react";
 import { db, type Shipment } from "./db";
 import { alertStore } from "./alerts";
-import { lastPayday, stage } from "./settlement";
+import { stage, walletOf } from "./settlement";
 import { isFailedAttempt, isRefused } from "./courierStatus";
 
 const isCourier = (s: Shipment) => /bosta/i.test(s.courier) && !!s.tracking;
@@ -50,7 +50,8 @@ export function settlementProblem(s: Shipment): string | null {
   if (!isCourier(s) || s.status === "cancelled") return null;
   const st = stage(s);
   if (st === "lost") return "Lost or damaged: follow up with Bosta";
-  if (st === "transfer" && new Date(s.updated_at).getTime() < lastPayday().getTime()) return "Delivered but not paid yet";
+  // delivered and Bosta has not deposited the cash 3 days later (deposited orders wait for their Wednesday, no alarm)
+  if (st === "transfer" && !walletOf(s)?.deposited_at && Date.now() - new Date(s.updated_at).getTime() > 3 * 864e5) return "Delivered 3+ days ago, Bosta has not deposited the cash yet";
   return null;
 }
 
