@@ -1398,3 +1398,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG ad set Dec 19 so far: 83.36 EGP, 327 impr, 7 ATC, 1 purchase. Ad ACTIVE; only 1 campaign, 1 ad set active.
 - Shopify Cairo Dec 19: #1512 735 only.
 - Product set 120. amount_spent 2,304.93 EGP, about 2,695 left.
+
+### Dec 19 12:35 UTC check
+- IG ad set Dec 19 so far: 134.54 EGP, 474 impr, 11 ATC, 1 purchase. Ad ACTIVE; only 1 campaign, 1 ad set active.
+- Shopify Cairo Dec 19: #1512 735 (focus ad) and #1513 1,025, Cairo, Lace Button-Up Sleeveless Top (no journey data yet).
+- Product set 119. amount_spent 2,357.37 EGP, about 2,643 left.
