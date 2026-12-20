@@ -1453,3 +1453,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG focus ad set 52570608396920: Dec 20 so far 190.59 EGP, 931 impr, 5 ATC, 1 purchase. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
 - Cairo Dec 20: still 1 order, #1515 1,025 (focus campaign).
 - Account amount_spent 263143 cents, about 2,369 EGP left of 5,000 cap. Product set 120. No changes made.
+
+### Dec 20 21:35 UTC check
+- IG focus ad set 52570608396920: Dec 20 so far 245.58 EGP, 1,322 impr, 6 ATC, 3 purchases (Meta attributed). Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 20 final: 2 orders, 2,960 EGP. #1515 1,025 Obour (focus campaign); #1516 1,935 Cairo, Navy Pinstripe Shirt & Bubble Skirt Set, utm source ig, no campaign (Instagram organic / profile).
+- Account amount_spent 268677 cents, about 2,313 EGP left of 5,000 cap. Product set 119. No changes made.
