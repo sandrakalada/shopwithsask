@@ -1438,3 +1438,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG focus ad set 52570608396920: Dec 20 so far 52.75 EGP, 272 impr, 1 ATC, 1 purchase. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
 - Cairo Dec 20: #1515 1,025 EGP, Obour, Floral Print Sleeveless Vest, utm fb, focus campaign (IG ad set; fb tag as with #1512).
 - Account amount_spent 249465 cents, about 2,505 EGP left of 5,000 cap. Product set 119 (was 118). No changes made.
+
+### Dec 20 12:35 UTC check
+- IG focus ad set 52570608396920: Dec 20 so far 112.50 EGP, 461 impr, 1 ATC, 1 purchase. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 20: still 1 order, #1515 1,025 (focus campaign).
+- Account amount_spent 255365 cents, about 2,446 EGP left of 5,000 cap. Product set 120. No changes made.
