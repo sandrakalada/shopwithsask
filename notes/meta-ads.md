@@ -1423,3 +1423,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG focus ad set 52570608396920: account day Dec 19 (UTC-2) 217.10 EGP, 905 impr, 15 ATC, 3 purchases. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
 - Cairo Dec 20 (from 22:00 UTC): 0 orders so far.
 - Account amount_spent 244026 cents, about 2,560 EGP left of 5,000 cap. Product set 118. No changes made.
+
+### Dec 20 03:35 UTC check
+- IG focus ad set 52570608396920: Dec 19 final 217.10 EGP, 905 impr, 15 ATC, 3 purchases. Dec 20 so far 3.33 EGP, 25 impr. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 20: 0 orders so far (night).
+- Account amount_spent 244359 cents, about 2,556 EGP left of 5,000 cap. Product set 118. No changes made.
