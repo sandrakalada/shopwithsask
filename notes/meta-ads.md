@@ -1478,3 +1478,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Paused focus campaign 52570608383720 and IG ad set 52570608396920 (FB ad set already paused). Verified 0 active campaigns, 0 active ad sets. Google: nothing enabled.
 - Focus campaign result Dec 16 to 21: orders #1509 1,025, #1510 315, #1511 915, #1512 735, #1513 1,025, #1514 885, #1515 1,025.
 - 3-hour check prompt updated to "everything paused". Jan 3 relaunch trigger trig_01GqVtQrjtjPKGrscHzanYQ7 still scheduled; asked owner whether to keep it.
+
+### Dec 21 09:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 21: #1517 12,140 EGP, offline sale via sask-app (tags offline, sask-app), 7 items, paid and fulfilled. Not from ads.
+- Account amount_spent 276620 cents, about 2,234 EGP left of 5,000 cap.
