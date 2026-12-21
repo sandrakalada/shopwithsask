@@ -1493,3 +1493,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
 - Cairo Dec 21: only #1517 12,140 (offline, sask-app). No website orders.
 - Account amount_spent 276740 cents (small trailing billing), about 2,233 EGP left.
+
+### Dec 21 18:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 21: only #1517 12,140 (offline, sask-app). No website orders.
+- Account amount_spent 276740 cents, unchanged.
