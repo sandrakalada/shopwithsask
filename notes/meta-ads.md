@@ -1438,4 +1438,49 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG focus ad set 52570608396920: Dec 20 so far 52.75 EGP, 272 impr, 1 ATC, 1 purchase. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
 - Cairo Dec 20: #1515 1,025 EGP, Obour, Floral Print Sleeveless Vest, utm fb, focus campaign (IG ad set; fb tag as with #1512).
 - Account amount_spent 249465 cents, about 2,505 EGP left of 5,000 cap. Product set 119 (was 118). No changes made.
-2026-12-20 daily report: Dec 19 Meta 218 EGP (IG focus 15 ATC, 3 pur) = Shopify 3 Meta-paid (2,645). Last 7 days Meta 2,631 EGP, store 8 orders 8,865 (vs 19 / 27,905, -58%), all Meta-paid (ROAS 3.37); 2 cancelled (#1505, #1510). Spending limit ~2,470 left. Nothing paused.
+
+### Dec 20 12:35 UTC check
+- IG focus ad set 52570608396920: Dec 20 so far 112.50 EGP, 461 impr, 1 ATC, 1 purchase. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 20: still 1 order, #1515 1,025 (focus campaign).
+- Account amount_spent 255365 cents, about 2,446 EGP left of 5,000 cap. Product set 120. No changes made.
+
+### Dec 20 15:35 UTC check
+- IG focus ad set 52570608396920: Dec 20 so far 141.78 EGP, 613 impr, 3 ATC, 1 purchase. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 20: still 1 order, #1515 1,025 (focus campaign).
+- Account amount_spent 258262 cents, about 2,417 EGP left of 5,000 cap. Product set 120. No changes made.
+
+### Dec 20 18:35 UTC check
+- IG focus ad set 52570608396920: Dec 20 so far 190.59 EGP, 931 impr, 5 ATC, 1 purchase. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 20: still 1 order, #1515 1,025 (focus campaign).
+- Account amount_spent 263143 cents, about 2,369 EGP left of 5,000 cap. Product set 120. No changes made.
+
+### Dec 20 21:35 UTC check
+- IG focus ad set 52570608396920: Dec 20 so far 245.58 EGP, 1,322 impr, 6 ATC, 3 purchases (Meta attributed). Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 20 final: 2 orders, 2,960 EGP. #1515 1,025 Obour (focus campaign); #1516 1,935 Cairo, Navy Pinstripe Shirt & Bubble Skirt Set, utm source ig, no campaign (Instagram organic / profile).
+- Account amount_spent 268677 cents, about 2,313 EGP left of 5,000 cap. Product set 119. No changes made.
+
+### Dec 21 00:35 UTC check
+- IG focus ad set 52570608396920: account day Dec 20 (UTC-2) 272.97 EGP, 1,479 impr, 8 ATC, 3 purchases. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 21 (from 22:00 UTC): 0 orders so far.
+- Account amount_spent 271364 cents, about 2,286 EGP left of 5,000 cap. Product set 119. No changes made.
+
+### Dec 21 03:35 UTC check
+- IG focus ad set 52570608396920: Dec 20 final 285.13 EGP, 1,516 impr, 8 ATC, 3 purchases. Dec 21 so far 6.11 EGP. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 21: 0 orders so far (night).
+- Account amount_spent 273206 cents, about 2,268 EGP left of 5,000 cap. Product set 119. No changes made.
+
+### Dec 21 06:35 UTC check
+- IG focus ad set 52570608396920: Dec 21 so far 33.33 EGP, 201 impr, 0 ATC. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
+- Cairo Dec 21: 0 orders so far.
+- Account amount_spent 275929 cents, about 2,241 EGP left of 5,000 cap. Product set 119. No changes made.
+
+### Dec 21 06:50 UTC: owner "Stop ads"
+- Paused focus campaign 52570608383720 and IG ad set 52570608396920 (FB ad set already paused). Verified 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Focus campaign result Dec 16 to 21: orders #1509 1,025, #1510 315, #1511 915, #1512 735, #1513 1,025, #1514 885, #1515 1,025.
+- 3-hour check prompt updated to "everything paused". Jan 3 relaunch trigger trig_01GqVtQrjtjPKGrscHzanYQ7 still scheduled; asked owner whether to keep it.
+
+### Dec 21 09:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 21: #1517 12,140 EGP, offline sale via sask-app (tags offline, sask-app), 7 items, paid and fulfilled. Not from ads.
+- Account amount_spent 276620 cents, about 2,234 EGP left of 5,000 cap.
+2026-12-21 daily report: Dec 20 Meta 287 EGP (IG focus 8 ATC, Meta 3 pur 2,960). Shopify Dec 20: 2 orders 2,960 (1 Meta-paid 1,025, 1 IG untagged 1,935). Last 7 days Meta 2,379 EGP, store 8 orders 8,270 (vs 18 / 28,000); 3 Meta cancelled. Owner stopped all ads this morning (06:50 UTC). Today: offline sale #1517 12,140. Nothing paused by this report.
