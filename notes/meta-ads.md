@@ -1473,3 +1473,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG focus ad set 52570608396920: Dec 21 so far 33.33 EGP, 201 impr, 0 ATC. Ad ACTIVE. FB paused. 1 campaign, 1 ad set active.
 - Cairo Dec 21: 0 orders so far.
 - Account amount_spent 275929 cents, about 2,241 EGP left of 5,000 cap. Product set 119. No changes made.
+
+### Dec 21 06:50 UTC: owner "Stop ads"
+- Paused focus campaign 52570608383720 and IG ad set 52570608396920 (FB ad set already paused). Verified 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Focus campaign result Dec 16 to 21: orders #1509 1,025, #1510 315, #1511 915, #1512 735, #1513 1,025, #1514 885, #1515 1,025.
+- 3-hour check prompt updated to "everything paused". Jan 3 relaunch trigger trig_01GqVtQrjtjPKGrscHzanYQ7 still scheduled; asked owner whether to keep it.
