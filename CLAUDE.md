@@ -45,6 +45,9 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 - To mark such an order paid or fulfilled use the same route with {"action":"mark-paid","orderId"} or {"action":"fulfill-order","orderId"}.
 - If the item is out of stock and the owner says she has another piece, first set stock +1, then create the order (stock goes back to 0, product shows sold out).
 
+## Invoices
+- Every invoice (app "Invoice PDF" and any invoice made by hand) is exactly one A4 page (210 x 297 mm): no blank band at the top, never split over two pages. A long invoice is laid out wider and scaled down to fit (src/app/invoice/page.tsx). Bill-to shows the customer's name, never "Customer"; a discount given on the order appears on the invoice.
+
 ## Reporting
 - Real revenue = orders that are fulfilled AND paid. ShopifyQL filter: `WHERE order_fulfillment_status = 'fulfilled' AND order_payment_status = 'paid'`.
 

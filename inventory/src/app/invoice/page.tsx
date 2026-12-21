@@ -122,11 +122,23 @@ function InvoiceView({ id }: { id: string }) {
     setReady(null);
     (async () => {
       await document.fonts?.ready;
-      const img = await elementToImage(docRef.current!);
-      const pdf = await imagesToPdf([img], 210);
+      // always exactly one A4 page (210 x 297 mm): a long invoice is laid out wider, so it scales
+      // down to fit the page height while still filling the full width (no blank band, no 2nd page)
+      const el = docRef.current!;
+      const A4 = 297 / 210;
+      el.style.minHeight = "0";
+      let w = 794;
+      for (let i = 0; i < 4; i++) {
+        el.style.width = `${w}px`;
+        w = Math.max(794, Math.ceil(el.scrollHeight / A4));
+      }
+      el.style.width = `${w}px`;
+      el.style.minHeight = `${Math.ceil(w * A4)}px`;
+      const img = await elementToImage(el);
+      const pdf = await imagesToPdf([img], 210, 297);
       if (!cancelled) {
         setReady({ img, pdf });
-        preparePrint([img.url], 210, Math.round(210 * img.ratio), pdf);
+        preparePrint([img.url], 210, 297, pdf);
       }
     })();
     return () => {
