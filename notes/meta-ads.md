@@ -1533,3 +1533,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
 - Cairo Dec 22: 0 orders so far.
 - Account amount_spent 276740 cents, unchanged.
+
+### Dec 22 18:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 22: #1518 2,090 EGP, offline via sask-app (Black Lace Sleeve Baseball Jacket, Green Corduroy Shirt). No website orders.
+- Account amount_spent 276740 cents, unchanged.
