@@ -1483,4 +1483,44 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
 - Cairo Dec 21: #1517 12,140 EGP, offline sale via sask-app (tags offline, sask-app), 7 items, paid and fulfilled. Not from ads.
 - Account amount_spent 276620 cents, about 2,234 EGP left of 5,000 cap.
-2026-12-21 daily report: Dec 20 Meta 287 EGP (IG focus 8 ATC, Meta 3 pur 2,960). Shopify Dec 20: 2 orders 2,960 (1 Meta-paid 1,025, 1 IG untagged 1,935). Last 7 days Meta 2,379 EGP, store 8 orders 8,270 (vs 18 / 28,000); 3 Meta cancelled. Owner stopped all ads this morning (06:50 UTC). Today: offline sale #1517 12,140. Nothing paused by this report.
+
+### Dec 21 12:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 21: only #1517 12,140 (offline, sask-app). No website orders.
+- Account amount_spent 276680 cents, about 2,233 EGP left of 5,000 cap.
+
+### Dec 21 15:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 21: only #1517 12,140 (offline, sask-app). No website orders.
+- Account amount_spent 276740 cents (small trailing billing), about 2,233 EGP left.
+
+### Dec 21 18:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 21: only #1517 12,140 (offline, sask-app). No website orders.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 21 21:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 21 final: 1 order, #1517 12,140 (offline, sask-app). No website orders.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 22 00:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 22: 0 orders so far.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 22 03:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 22: 0 orders so far.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 22 06:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 22: 0 orders so far.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 22 09:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 22: 0 orders so far.
+- Account amount_spent 276740 cents, unchanged.
+2026-12-22 daily report: all ads paused since Dec 21 06:50 UTC (Dec 21 Meta 40 EGP before the stop). Shopify Dec 21: 1 order, offline sale #1517 12,140. Last 7 days store 9 orders 20,410. No ads running, nothing to pause.
