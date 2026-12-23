@@ -1578,3 +1578,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
 - Cairo Dec 23: 0 orders so far.
 - Account amount_spent 276740 cents, unchanged.
+
+### Dec 23 18:45 UTC: owner "Relaunch the focus ad now as we had"
+- Set campaign 52570608383720 and IG ad set 52570608396920 ACTIVE (250/day, end 2027-01-04 21:59 UTC). FB ad set stays PAUSED. Ad 52570608419120 ACTIVE. 1 active ad set.
+- Account amount_spent 276740 of 500000 cap, about 2,233 EGP left: at 250/day this runs out around Jan 1. Product set 116.
+- 3-hour check prompt updated back to the IG focus setup. Jan 3 relaunch trigger still pending owner decision.
