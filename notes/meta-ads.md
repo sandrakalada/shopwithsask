@@ -1583,3 +1583,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Set campaign 52570608383720 and IG ad set 52570608396920 ACTIVE (250/day, end 2027-01-04 21:59 UTC). FB ad set stays PAUSED. Ad 52570608419120 ACTIVE. 1 active ad set.
 - Account amount_spent 276740 of 500000 cap, about 2,233 EGP left: at 250/day this runs out around Jan 1. Product set 116.
 - 3-hour check prompt updated back to the IG focus setup. Jan 3 relaunch trigger still pending owner decision.
+
+### Dec 23 ~21:00 UTC: owner "Launch facebook for 100 a day"
+- FB ad set 52570608386120 set ACTIVE at 10000 cents (100/day), ad 52570608415920 ACTIVE. IG ad set stays 250/day. Total 350/day, 2 active ad sets, end 2027-01-04 21:59 UTC.
+- About 2,233 EGP left on the 5,000 cap: at 350/day it runs out around Dec 29-30.
+- 3-hour check prompt updated.
