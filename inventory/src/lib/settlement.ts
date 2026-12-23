@@ -136,6 +136,7 @@ export function settle(s: Shipment) {
 /** Bosta transfers that reached the bank (owner's bank statement). Add a line for each new one. */
 export const BOSTA_TRANSFERS_RECEIVED: { date: string; amount: number; ref: string }[] = [
   { date: "2026-12-16", amount: 15182.23, ref: "599ITEC263500FVM" }, // Bosta 15,207.23 minus 25 transfer fee
+  { date: "2026-12-23", amount: 13790.55, ref: "599ITEC263570IF6" }, // Bosta 13,815.55 minus 25 transfer fee
 ];
 export const receivedOn = (d: Date) => BOSTA_TRANSFERS_RECEIVED.find((t) => t.date === d.toLocaleDateString("en-CA")) ?? null;
 /** Bosta pays out weekly on Wednesday (3), 25 EGP per transfer. */
