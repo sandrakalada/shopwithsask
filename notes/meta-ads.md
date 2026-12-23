@@ -1588,3 +1588,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - FB ad set 52570608386120 set ACTIVE at 10000 cents (100/day), ad 52570608415920 ACTIVE. IG ad set stays 250/day. Total 350/day, 2 active ad sets, end 2027-01-04 21:59 UTC.
 - About 2,233 EGP left on the 5,000 cap: at 350/day it runs out around Dec 29-30.
 - 3-hour check prompt updated.
+
+### Dec 23 21:35 UTC check
+- IG ad set: today 22.59 EGP, 137 impr, 0 ATC. FB ad set: 2.02 EGP, 23 impr. Both ads ACTIVE. 1 campaign, 2 ad sets active. Google: nothing enabled.
+- Cairo Dec 23 final: 0 orders.
+- Account amount_spent 278993 cents, about 2,210 EGP left. Product set 116.
