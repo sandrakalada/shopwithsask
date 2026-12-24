@@ -1609,3 +1609,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG: Dec 24 so far 18.71 EGP, 102 impr, 0 ATC. FB: 0 spend today (only 2.22 EGP since relaunch). FB ad set and ad ACTIVE, no issues, lowest cost bid, audience estimate 3.5-4.2M; likely slow pacing after restart at 100/day. Watch at next checks.
 - Cairo Dec 24: 0 orders so far.
 - Account amount_spent 287315 cents, about 2,127 EGP left. Product set 115.
+
+### Dec 24 09:35 UTC check
+- IG: Dec 24 so far 78.94 EGP, 427 impr, 0 ATC. FB: 0 spend today; only 2.66 EGP since relaunch. FB ad set/ad ACTIVE, no issues_info, budget 100/day, budget_remaining 100, FB feed/story/reels, women, Advantage+ audience. Likely losing delivery to the IG ad set (same campaign, same catalog and audience) or slow after the long pause. No change made; told owner.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 293365 cents, about 2,066 EGP left. Product set 115.
