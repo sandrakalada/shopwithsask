@@ -1563,4 +1563,55 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
 - Cairo Dec 23: 0 orders so far.
 - Account amount_spent 276740 cents, unchanged.
-2026-12-23 daily report: all ads paused (0 spend Dec 22). Shopify Dec 22: 1 order 2,090 (direct, no ad). Last 7 days store 6 orders 17,900 (incl. offline 12,140). No ads running.
+
+### Dec 23 12:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 23: 0 orders so far.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 23 15:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 23: 0 orders so far.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 23 18:35 UTC check (all ads paused)
+- Meta: 0 active campaigns, 0 active ad sets. Google: nothing enabled.
+- Cairo Dec 23: 0 orders so far.
+- Account amount_spent 276740 cents, unchanged.
+
+### Dec 23 18:45 UTC: owner "Relaunch the focus ad now as we had"
+- Set campaign 52570608383720 and IG ad set 52570608396920 ACTIVE (250/day, end 2027-01-04 21:59 UTC). FB ad set stays PAUSED. Ad 52570608419120 ACTIVE. 1 active ad set.
+- Account amount_spent 276740 of 500000 cap, about 2,233 EGP left: at 250/day this runs out around Jan 1. Product set 116.
+- 3-hour check prompt updated back to the IG focus setup. Jan 3 relaunch trigger still pending owner decision.
+
+### Dec 23 ~21:00 UTC: owner "Launch facebook for 100 a day"
+- FB ad set 52570608386120 set ACTIVE at 10000 cents (100/day), ad 52570608415920 ACTIVE. IG ad set stays 250/day. Total 350/day, 2 active ad sets, end 2027-01-04 21:59 UTC.
+- About 2,233 EGP left on the 5,000 cap: at 350/day it runs out around Dec 29-30.
+- 3-hour check prompt updated.
+
+### Dec 23 21:35 UTC check
+- IG ad set: today 22.59 EGP, 137 impr, 0 ATC. FB ad set: 2.02 EGP, 23 impr. Both ads ACTIVE. 1 campaign, 2 ad sets active. Google: nothing enabled.
+- Cairo Dec 23 final: 0 orders.
+- Account amount_spent 278993 cents, about 2,210 EGP left. Product set 116.
+
+### Dec 24 00:35 UTC check
+- Account day Dec 23 (UTC-2): IG 72.24 EGP, 463 impr, 13 ATC, 2 purchases. FB 2.22 EGP, 25 impr (slow start). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- New order #1519 1,935 EGP, Cairo, Navy Pinstripe Shirt & Bubble Skirt Set, 2026-12-23 21:49 UTC (Cairo Dec 23 23:49), utm fb, focus campaign. Came 3 hours after relaunch.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 284146 cents, about 2,159 EGP left. Product set 115.
+
+### Dec 24 03:35 UTC check
+- IG: Dec 23 final 85.26 EGP, 532 impr, 13 ATC, 2 purchases; Dec 24 so far 4.18. FB: Dec 23 2.22 EGP, 25 impr; Dec 24 nothing yet (night, slow restart). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 285906 cents, about 2,141 EGP left. Product set 115.
+
+### Dec 24 06:35 UTC check
+- IG: Dec 24 so far 18.71 EGP, 102 impr, 0 ATC. FB: 0 spend today (only 2.22 EGP since relaunch). FB ad set and ad ACTIVE, no issues, lowest cost bid, audience estimate 3.5-4.2M; likely slow pacing after restart at 100/day. Watch at next checks.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 287315 cents, about 2,127 EGP left. Product set 115.
+
+### Dec 24 09:35 UTC check
+- IG: Dec 24 so far 78.94 EGP, 427 impr, 0 ATC. FB: 0 spend today; only 2.66 EGP since relaunch. FB ad set/ad ACTIVE, no issues_info, budget 100/day, budget_remaining 100, FB feed/story/reels, women, Advantage+ audience. Likely losing delivery to the IG ad set (same campaign, same catalog and audience) or slow after the long pause. No change made; told owner.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 293365 cents, about 2,066 EGP left. Product set 115.
+2026-12-24 daily report: Meta relaunched Dec 23 (IG 250/day, FB 100/day). Dec 23 Meta 88 EGP (IG 85, FB 3), 13 ATC, 2 Meta purchases; Shopify 1 Meta-paid order #1519 1,935. L7 Meta 1,281 EGP -> 4 Shopify Meta orders 4,580 (3.6x), cancelled #1510 #1515. Cap: about 2,027 EGP left. FB ad set barely delivering; no pause (too little data). Google all paused.
