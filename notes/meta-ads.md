@@ -1630,3 +1630,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG: Dec 24 so far 265.77 EGP, 1,688 impr, 2 ATC, 0 purchases. FB: 67.15 EGP, 316 impr, 2 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 24: 0 orders so far.
 - Account amount_spent 318861 cents, about 1,811 EGP left. Product set 117.
+
+### Dec 24 20:30 UTC: owner "What's wrong" diagnosis
+- Since relaunch (Dec 23-24): IG 398 EGP, CPM 161, 111 link clicks, 100 LPV, 17 ATC, 3 checkouts, 2 Meta purchases (1 real Shopify order #1519). FB 81 EGP, CPM 185, 18 clicks, 3 ATC, 0 checkouts.
+- Dec 16-20 IG for comparison: 1,233 EGP, CPM 246, 274 clicks, 35 ATC, 15 checkouts, 9 purchases.
+- Conclusion: ads deliver fine and traffic is cheaper; the drop is between add to cart and checkout (17 ATC to 3 checkouts vs 35 to 15 before). Only ~1 day of data. 1 abandoned checkout today (2,005 EGP, 3 accessories).
+- Shipping rates in Shopify now: Cairo/Giza Standard 85, Express 125, Alexandria 120 (CLAUDE.md says 75/100/120). Told owner as a fact only.
