@@ -6,7 +6,7 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 
 ## Store facts
 - Currency EGP. Ships to Egypt only.
-- Delivery: 75 EGP Cairo/Giza, 100 EGP Express, 120 EGP Alexandria. Free in Cairo/Giza on orders over 1,999 EGP.
+- Delivery (Shopify rates, checked 2026-12-24): Cairo/Giza Standard 85 EGP, Express 125 EGP; Alexandria 120; Delta & Canal 100; North Coast 165; Upper Egypt & Red Sea 199. Free Standard in Cairo/Giza on orders of 1,999 EGP or more. Always read live rates from Shopify before quoting.
 - Payment: cash on delivery or Instapay.
 - WhatsApp chat button on the site (class sask-wa) goes to the owner's own number +966 50 524 6570. Keep it; do not suggest changing it.
 

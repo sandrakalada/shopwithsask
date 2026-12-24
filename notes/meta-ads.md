@@ -1635,4 +1635,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Since relaunch (Dec 23-24): IG 398 EGP, CPM 161, 111 link clicks, 100 LPV, 17 ATC, 3 checkouts, 2 Meta purchases (1 real Shopify order #1519). FB 81 EGP, CPM 185, 18 clicks, 3 ATC, 0 checkouts.
 - Dec 16-20 IG for comparison: 1,233 EGP, CPM 246, 274 clicks, 35 ATC, 15 checkouts, 9 purchases.
 - Conclusion: ads deliver fine and traffic is cheaper; the drop is between add to cart and checkout (17 ATC to 3 checkouts vs 35 to 15 before). Only ~1 day of data. 1 abandoned checkout today (2,005 EGP, 3 accessories).
-- Shipping rates in Shopify now: Cairo/Giza Standard 85, Express 125, Alexandria 120 (CLAUDE.md says 75/100/120). Told owner as a fact only.
+- Shipping rates in Shopify now: Cairo/Giza Standard 85, Express 125, Alexandria 120 Owner: notes were wrong; CLAUDE.md updated to these live rates.
