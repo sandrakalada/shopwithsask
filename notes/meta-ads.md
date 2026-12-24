@@ -1599,3 +1599,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - New order #1519 1,935 EGP, Cairo, Navy Pinstripe Shirt & Bubble Skirt Set, 2026-12-23 21:49 UTC (Cairo Dec 23 23:49), utm fb, focus campaign. Came 3 hours after relaunch.
 - Cairo Dec 24: 0 orders so far.
 - Account amount_spent 284146 cents, about 2,159 EGP left. Product set 115.
+
+### Dec 24 03:35 UTC check
+- IG: Dec 23 final 85.26 EGP, 532 impr, 13 ATC, 2 purchases; Dec 24 so far 4.18. FB: Dec 23 2.22 EGP, 25 impr; Dec 24 nothing yet (night, slow restart). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 285906 cents, about 2,141 EGP left. Product set 115.
