@@ -1636,3 +1636,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 16-20 IG for comparison: 1,233 EGP, CPM 246, 274 clicks, 35 ATC, 15 checkouts, 9 purchases.
 - Conclusion: ads deliver fine and traffic is cheaper; the drop is between add to cart and checkout (17 ATC to 3 checkouts vs 35 to 15 before). Only ~1 day of data. 1 abandoned checkout today (2,005 EGP, 3 accessories).
 - Shipping rates in Shopify now: Cairo/Giza Standard 85, Express 125, Alexandria 120 Owner: notes were wrong; CLAUDE.md updated to these live rates.
+
+### Dec 24 21:35 UTC check
+- IG: Dec 24 338.97 EGP, 2,106 impr, 7 ATC, 2 purchases. FB: 84.39 EGP, 447 impr, 3 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 24 final: #1520 4,380 EGP, Maadi, Black Embroidered Faux Leather Frog Jacket + Toucan Print Puffer Jacket, utm ig, focus campaign (21:00 UTC).
+- Since relaunch Dec 23 18:45: 2 focus orders, 6,315 EGP, on ~512 EGP spend.
+- Account amount_spent 327859 cents, about 1,721 EGP left. Product set 115.
