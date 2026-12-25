@@ -1673,3 +1673,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Since relaunch: 3 focus orders, 6,770 EGP.
 - Account amount_spent 348838 cents, about 1,512 EGP left. Product set 114.
 - FB 31 EGP, 0 ATC today; under 85 EGP threshold.
+
+### Dec 25 15:35 UTC check
+- Dec 25 so far: IG 180.29 EGP, 945 impr, 12 ATC, 2 purchases; FB 45.03 EGP, 206 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: #1521 455 EGP (focus, ig). No new orders.
+- Account amount_spent 358921 cents, about 1,411 EGP left: under 1,500, owner reminded to top up (runs out ~Dec 29).
+- Product set 114. FB 45 EGP 0 ATC today, under 85 threshold.
