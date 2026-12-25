@@ -1614,4 +1614,56 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - IG: Dec 24 so far 78.94 EGP, 427 impr, 0 ATC. FB: 0 spend today; only 2.66 EGP since relaunch. FB ad set/ad ACTIVE, no issues_info, budget 100/day, budget_remaining 100, FB feed/story/reels, women, Advantage+ audience. Likely losing delivery to the IG ad set (same campaign, same catalog and audience) or slow after the long pause. No change made; told owner.
 - Cairo Dec 24: 0 orders so far.
 - Account amount_spent 293365 cents, about 2,066 EGP left. Product set 115.
-2026-12-24 daily report: Meta relaunched Dec 23 (IG 250/day, FB 100/day). Dec 23 Meta 88 EGP (IG 85, FB 3), 13 ATC, 2 Meta purchases; Shopify 1 Meta-paid order #1519 1,935. L7 Meta 1,281 EGP -> 4 Shopify Meta orders 4,580 (3.6x), cancelled #1510 #1515. Cap: about 2,027 EGP left. FB ad set barely delivering; no pause (too little data). Google all paused.
+
+### Dec 24 12:35 UTC check
+- IG: Dec 24 so far 159.06 EGP, 892 impr, 2 ATC, 0 purchases. FB: started delivering, 23.36 EGP, 99 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active. No restart needed for now.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 303972 cents, about 1,960 EGP left. Product set 117.
+
+### Dec 24 15:35 UTC check
+- IG: Dec 24 so far 208.21 EGP, 1,261 impr, 2 ATC, 0 purchases. FB: 49.97 EGP, 205 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 311196 cents, about 1,888 EGP left. Product set 117.
+- Pause-loser rule: FB at 50 EGP with 0 results, under the 85 EGP threshold; IG has 2 ATC. Recheck next time.
+
+### Dec 24 18:35 UTC check
+- IG: Dec 24 so far 265.77 EGP, 1,688 impr, 2 ATC, 0 purchases. FB: 67.15 EGP, 316 impr, 2 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 24: 0 orders so far.
+- Account amount_spent 318861 cents, about 1,811 EGP left. Product set 117.
+
+### Dec 24 20:30 UTC: owner "What's wrong" diagnosis
+- Since relaunch (Dec 23-24): IG 398 EGP, CPM 161, 111 link clicks, 100 LPV, 17 ATC, 3 checkouts, 2 Meta purchases (1 real Shopify order #1519). FB 81 EGP, CPM 185, 18 clicks, 3 ATC, 0 checkouts.
+- Dec 16-20 IG for comparison: 1,233 EGP, CPM 246, 274 clicks, 35 ATC, 15 checkouts, 9 purchases.
+- Conclusion: ads deliver fine and traffic is cheaper; the drop is between add to cart and checkout (17 ATC to 3 checkouts vs 35 to 15 before). Only ~1 day of data. 1 abandoned checkout today (2,005 EGP, 3 accessories).
+- Shipping rates in Shopify now: Cairo/Giza Standard 85, Express 125, Alexandria 120 Owner: notes were wrong; CLAUDE.md updated to these live rates.
+
+### Dec 24 21:35 UTC check
+- IG: Dec 24 338.97 EGP, 2,106 impr, 7 ATC, 2 purchases. FB: 84.39 EGP, 447 impr, 3 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 24 final: #1520 4,380 EGP, Maadi, Black Embroidered Faux Leather Frog Jacket + Toucan Print Puffer Jacket, utm ig, focus campaign (21:00 UTC).
+- Since relaunch Dec 23 18:45: 2 focus orders, 6,315 EGP, on ~512 EGP spend.
+- Account amount_spent 327859 cents, about 1,721 EGP left. Product set 115.
+
+### Dec 25 00:35 UTC check
+- Account day Dec 24 (UTC-2): IG 385.39 EGP, 2,418 impr, 7 ATC, 2 purchases. FB 91.33 EGP, 501 impr, 3 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: 0 orders so far.
+- Account amount_spent 333149 cents, about 1,669 EGP left (near the 1,500 reminder point; ~4-5 days at current pace). Product set 115.
+
+### Dec 25 03:35 UTC check
+- Dec 25 so far: IG 1.75 EGP, FB 0.92 EGP (night). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: 0 orders so far.
+- Account amount_spent 334705 cents, about 1,653 EGP left. Product set 115.
+
+### Dec 25 06:35 UTC check
+- Dec 25 so far: IG 17.50 EGP, 77 impr; FB 1.93 EGP, 13 impr. 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: 0 orders so far.
+- Account amount_spent 336401 cents, about 1,636 EGP left. Product set 115.
+
+### Dec 25 07:45 UTC owner "Anything needs fixing?"
+- Both ads ACTIVE, no issues or review feedback; ad sets ACTIVE, budgets 250/100, end Jan 4. Only the focus campaign active. Account status 1 (active), no disable reason.
+- amount_spent 337501 of 500000 cap, about 1,625 EGP left. Nothing broken; reminded owner of top-up and the open Jan 3 relaunch decision.
+
+### Dec 25 09:35 UTC check
+- Dec 25 so far: IG 54.61 EGP, 237 impr, 2 ATC; FB 17.15 EGP, 47 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: 0 orders so far.
+- Account amount_spent 341748 cents, about 1,583 EGP left. Product set 115.
+2026-12-25 daily report: Dec 24 Meta 490 EGP (IG 397, 7 ATC, 2 pur; FB 93, 3 ATC, 0 pur) -> 1 Shopify Meta order #1520 4,380. L7 Meta 1,393 -> 5 Shopify Meta orders 8,960 (6.4x). Cap about 1,550 EGP left, ~3 days at current pace. FB has ATCs, not paused. Google all paused.
