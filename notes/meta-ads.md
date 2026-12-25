@@ -1642,3 +1642,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Cairo Dec 24 final: #1520 4,380 EGP, Maadi, Black Embroidered Faux Leather Frog Jacket + Toucan Print Puffer Jacket, utm ig, focus campaign (21:00 UTC).
 - Since relaunch Dec 23 18:45: 2 focus orders, 6,315 EGP, on ~512 EGP spend.
 - Account amount_spent 327859 cents, about 1,721 EGP left. Product set 115.
+
+### Dec 25 00:35 UTC check
+- Account day Dec 24 (UTC-2): IG 385.39 EGP, 2,418 impr, 7 ATC, 2 purchases. FB 91.33 EGP, 501 impr, 3 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: 0 orders so far.
+- Account amount_spent 333149 cents, about 1,669 EGP left (near the 1,500 reminder point; ~4-5 days at current pace). Product set 115.
