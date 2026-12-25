@@ -1666,3 +1666,10 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 25 so far: IG 54.61 EGP, 237 impr, 2 ATC; FB 17.15 EGP, 47 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 25: 0 orders so far.
 - Account amount_spent 341748 cents, about 1,583 EGP left. Product set 115.
+
+### Dec 25 12:35 UTC check
+- Dec 25 so far: IG 112.43 EGP, 557 impr, 8 ATC, 2 purchases; FB 31.44 EGP, 125 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: #1521 455 EGP, New Cairo, Layered Celestial Charms Necklace, utm ig, focus campaign (11:11 UTC).
+- Since relaunch: 3 focus orders, 6,770 EGP.
+- Account amount_spent 348838 cents, about 1,512 EGP left. Product set 114.
+- FB 31 EGP, 0 ATC today; under 85 EGP threshold.
