@@ -1728,3 +1728,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 26 so far: IG 254.56 EGP, 1,107 impr, 12 ATC, 4 purchases; FB 65.45 EGP, 238 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 26: #1523 1,535 (focus, ig); #1524 1,705 EGP Heliopolis, Embroidered Denim Puff Sleeve Jacket (focus IG ad, utm ig, 14:27 UTC); #1525 855 EGP, 3 accessories, direct visit no utm, address city "Jeddah" but country EG (check address with customer).
 - amount_spent 27127 of 500000 (about 4,729 EGP left). Product set 109.
+
+### Dec 26 18:35 UTC check
+- Dec 26 so far: IG 334.37 EGP, 1,528 impr, 14 ATC, 4 purchases; FB 81.31 EGP, 311 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 (focus ig), #1524 1,705 (focus ig), #1525 855 (direct; IP Cairo EG, Egyptian phone, address is a plus code with city Jeddah, ~362 km from IP per Shopify risk; owner told to confirm address). No new orders since 15:35.
+- amount_spent 36432 of 500000 (about 4,636 EGP left). Product set 109.
