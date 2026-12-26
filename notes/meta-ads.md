@@ -1695,3 +1695,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Account day Dec 25 (UTC-2): IG 417.22 EGP (Meta daily overspend allowance, within 1.75x), 2,233 impr, 14 ATC, 4 purchases; FB 121.52 EGP, 588 impr, 12 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 26: 0 orders so far.
 - Account amount_spent 388454 cents, about 1,115 EGP left (owner reminded; ~3 days). Product set 113.
+
+### Dec 26 03:35 UTC check
+- Dec 26 so far: IG 14.28 EGP, 49 impr, 5 ATC, 2 purchases; FB 0.38 EGP. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 EGP, Cairo Alex Road, Cream Polka Dot Sleeveless Top, utm ig, focus campaign (02:17 UTC).
+- Since relaunch Dec 23: 5 focus orders, 8,943.50 EGP.
+- Account amount_spent 391228 cents, about 1,088 EGP left (owner reminded). Product set 112.
