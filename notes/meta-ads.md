@@ -1733,3 +1733,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 26 so far: IG 334.37 EGP, 1,528 impr, 14 ATC, 4 purchases; FB 81.31 EGP, 311 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 26: #1523 1,535 (focus ig), #1524 1,705 (focus ig), #1525 855 (direct; IP Cairo EG, Egyptian phone, address is a plus code with city Jeddah, ~362 km from IP per Shopify risk; owner told to confirm address). No new orders since 15:35.
 - amount_spent 36432 of 500000 (about 4,636 EGP left). Product set 109.
+
+### Dec 26 21:35 UTC check
+- Dec 26: IG 401.01 EGP, 1,946 impr, 14 ATC, 4 purchases; FB 97.33 EGP, 366 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26 final: 3 orders, 4,095 EGP (#1523, #1524 focus ig; #1525 direct). 
+- amount_spent 44752 of 500000 (about 4,552 EGP left). Product set 109.
