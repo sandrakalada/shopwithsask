@@ -1713,3 +1713,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
 - Spending limit RESET by owner: amount_spent 0 of spend_cap 500000 (full 5,000 EGP available, ~14 days at 350/day). Account status 1.
 - Product set 112. Still awaiting owner answer on pausing the separate FB ad set.
+
+### Dec 26 09:35 UTC check
+- Dec 26 so far: IG 115.43 EGP, 510 impr, 7 ATC, 2 purchases; FB 22.13 EGP, 93 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
+- amount_spent 8403 of 500000 (about 4,916 EGP left). Product set 112. Owner has not answered on pausing FB set.
