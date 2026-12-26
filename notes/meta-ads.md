@@ -1723,3 +1723,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 26 so far: IG 193.94 EGP, 814 impr, 8 ATC, 2 purchases; FB 40.54 EGP, 153 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
 - amount_spent 18418 of 500000 (about 4,816 EGP left). Product set 112. FB 0 ATC at 40 EGP, under 85 threshold.
+
+### Dec 26 15:35 UTC check
+- Dec 26 so far: IG 254.56 EGP, 1,107 impr, 12 ATC, 4 purchases; FB 65.45 EGP, 238 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 (focus, ig); #1524 1,705 EGP Heliopolis, Embroidered Denim Puff Sleeve Jacket (focus IG ad, utm ig, 14:27 UTC); #1525 855 EGP, 3 accessories, direct visit no utm, address city "Jeddah" but country EG (check address with customer).
+- amount_spent 27127 of 500000 (about 4,729 EGP left). Product set 109.
