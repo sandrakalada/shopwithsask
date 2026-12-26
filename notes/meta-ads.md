@@ -1666,4 +1666,56 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 25 so far: IG 54.61 EGP, 237 impr, 2 ATC; FB 17.15 EGP, 47 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 25: 0 orders so far.
 - Account amount_spent 341748 cents, about 1,583 EGP left. Product set 115.
-2026-12-25 daily report: Dec 24 Meta 490 EGP (IG 397, 7 ATC, 2 pur; FB 93, 3 ATC, 0 pur) -> 1 Shopify Meta order #1520 4,380. L7 Meta 1,393 -> 5 Shopify Meta orders 8,960 (6.4x). Cap about 1,550 EGP left, ~3 days at current pace. FB has ATCs, not paused. Google all paused.
+
+### Dec 25 12:35 UTC check
+- Dec 25 so far: IG 112.43 EGP, 557 impr, 8 ATC, 2 purchases; FB 31.44 EGP, 125 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: #1521 455 EGP, New Cairo, Layered Celestial Charms Necklace, utm ig, focus campaign (11:11 UTC).
+- Since relaunch: 3 focus orders, 6,770 EGP.
+- Account amount_spent 348838 cents, about 1,512 EGP left. Product set 114.
+- FB 31 EGP, 0 ATC today; under 85 EGP threshold.
+
+### Dec 25 15:35 UTC check
+- Dec 25 so far: IG 180.29 EGP, 945 impr, 12 ATC, 2 purchases; FB 45.03 EGP, 206 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: #1521 455 EGP (focus, ig). No new orders.
+- Account amount_spent 358921 cents, about 1,411 EGP left: under 1,500, owner reminded to top up (runs out ~Dec 29).
+- Product set 114. FB 45 EGP 0 ATC today, under 85 threshold.
+
+### Dec 25 18:35 UTC check
+- Dec 25 so far: IG 270.51 EGP, 1,347 impr, 12 ATC, 2 purchases; FB 65.84 EGP, 325 impr, 8 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25: #1521 455 EGP (focus, ig). No new orders.
+- Account amount_spent 368129 cents, about 1,319 EGP left (owner reminded). Product set 114.
+
+### Dec 25 21:35 UTC check
+- Dec 25: IG 363.70 EGP, 1,969 impr, 12 ATC, 4 purchases; FB 98.12 EGP, 486 impr, 8 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 25 final: #1521 455 EGP New Cairo (focus, ig); #1522 638.50 EGP Dokki, Amber Blue Pendant Necklace (focus, utm fb, 20:25 UTC). 2 orders, 1,093.50 EGP.
+- Since relaunch Dec 23: 4 focus orders, 7,408.50 EGP.
+- Account amount_spent 380478 cents, about 1,195 EGP left (owner reminded). Product set 113.
+
+### Dec 26 00:35 UTC check
+- Account day Dec 25 (UTC-2): IG 417.22 EGP (Meta daily overspend allowance, within 1.75x), 2,233 impr, 14 ATC, 4 purchases; FB 121.52 EGP, 588 impr, 12 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: 0 orders so far.
+- Account amount_spent 388454 cents, about 1,115 EGP left (owner reminded; ~3 days). Product set 113.
+
+### Dec 26 03:35 UTC check
+- Dec 26 so far: IG 14.28 EGP, 49 impr, 5 ATC, 2 purchases; FB 0.38 EGP. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 EGP, Cairo Alex Road, Cream Polka Dot Sleeveless Top, utm ig, focus campaign (02:17 UTC).
+- Since relaunch Dec 23: 5 focus orders, 8,943.50 EGP.
+- Account amount_spent 391228 cents, about 1,088 EGP left (owner reminded). Product set 112.
+
+### Dec 26 06:30 UTC owner "Has Facebook brought any orders?"
+- FINDING: "IG" ad set 52570608396920 has NO placement restriction (Advantage+ placements: facebook, instagram, threads, whatsapp). Only the FB ad set restricts placements (facebook feed/story/reels). Notes describing the IG set as IG-only are wrong.
+- Dec 23-26: IG set 942 EGP = instagram 519 (6 Meta purchases) + facebook 423 (4) + threads 1. FB set 228 EGP, 15 ATC, 0 purchases.
+- Shopify since relaunch, all utm_content "Focus catalog | IG": #1519 1,935 (fb), #1520 4,380 (ig), #1521 455 (ig), #1522 638.50 (fb), #1523 1,535 (ig). So Facebook placements brought 2 orders (2,573.50) via the IG set; dedicated FB set brought 0.
+- No change made. Asked owner whether to keep as is (recommended, FB placements in that set are converting) or restrict it to Instagram only.
+
+### Dec 26 06:35 UTC check
+- Dec 26 so far: IG 38.18 EGP, 163 impr, 5 ATC, 2 purchases; FB 7.42 EGP, 37 impr. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
+- Spending limit RESET by owner: amount_spent 0 of spend_cap 500000 (full 5,000 EGP available, ~14 days at 350/day). Account status 1.
+- Product set 112. Still awaiting owner answer on pausing the separate FB ad set.
+
+### Dec 26 09:35 UTC check
+- Dec 26 so far: IG 115.43 EGP, 510 impr, 7 ATC, 2 purchases; FB 22.13 EGP, 93 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
+- amount_spent 8403 of 500000 (about 4,916 EGP left). Product set 112. Owner has not answered on pausing FB set.
+2026-12-26 daily report: Dec 25 Meta 559 EGP (IG set 426, 19 ATC, 4 pur; FB set 133, 12 ATC, 0 pur) -> 2 Shopify Meta orders 1,094 (#1521, #1522). L7 Meta 1,682 -> 7 Shopify Meta orders 10,054 (6.0x), cancelled #1515. Cap reset, about 4,888 EGP left. FB set has ATCs so not paused; awaiting owner on it. Google all paused.
