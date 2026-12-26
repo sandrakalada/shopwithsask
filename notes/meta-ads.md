@@ -1701,3 +1701,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Cairo Dec 26: #1523 1,535 EGP, Cairo Alex Road, Cream Polka Dot Sleeveless Top, utm ig, focus campaign (02:17 UTC).
 - Since relaunch Dec 23: 5 focus orders, 8,943.50 EGP.
 - Account amount_spent 391228 cents, about 1,088 EGP left (owner reminded). Product set 112.
+
+### Dec 26 06:30 UTC owner "Has Facebook brought any orders?"
+- FINDING: "IG" ad set 52570608396920 has NO placement restriction (Advantage+ placements: facebook, instagram, threads, whatsapp). Only the FB ad set restricts placements (facebook feed/story/reels). Notes describing the IG set as IG-only are wrong.
+- Dec 23-26: IG set 942 EGP = instagram 519 (6 Meta purchases) + facebook 423 (4) + threads 1. FB set 228 EGP, 15 ATC, 0 purchases.
+- Shopify since relaunch, all utm_content "Focus catalog | IG": #1519 1,935 (fb), #1520 4,380 (ig), #1521 455 (ig), #1522 638.50 (fb), #1523 1,535 (ig). So Facebook placements brought 2 orders (2,573.50) via the IG set; dedicated FB set brought 0.
+- No change made. Asked owner whether to keep as is (recommended, FB placements in that set are converting) or restrict it to Instagram only.
