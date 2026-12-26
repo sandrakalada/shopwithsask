@@ -1690,3 +1690,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Cairo Dec 25 final: #1521 455 EGP New Cairo (focus, ig); #1522 638.50 EGP Dokki, Amber Blue Pendant Necklace (focus, utm fb, 20:25 UTC). 2 orders, 1,093.50 EGP.
 - Since relaunch Dec 23: 4 focus orders, 7,408.50 EGP.
 - Account amount_spent 380478 cents, about 1,195 EGP left (owner reminded). Product set 113.
+
+### Dec 26 00:35 UTC check
+- Account day Dec 25 (UTC-2): IG 417.22 EGP (Meta daily overspend allowance, within 1.75x), 2,233 impr, 14 ATC, 4 purchases; FB 121.52 EGP, 588 impr, 12 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: 0 orders so far.
+- Account amount_spent 388454 cents, about 1,115 EGP left (owner reminded; ~3 days). Product set 113.
