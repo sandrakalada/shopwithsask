@@ -1707,3 +1707,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 23-26: IG set 942 EGP = instagram 519 (6 Meta purchases) + facebook 423 (4) + threads 1. FB set 228 EGP, 15 ATC, 0 purchases.
 - Shopify since relaunch, all utm_content "Focus catalog | IG": #1519 1,935 (fb), #1520 4,380 (ig), #1521 455 (ig), #1522 638.50 (fb), #1523 1,535 (ig). So Facebook placements brought 2 orders (2,573.50) via the IG set; dedicated FB set brought 0.
 - No change made. Asked owner whether to keep as is (recommended, FB placements in that set are converting) or restrict it to Instagram only.
+
+### Dec 26 06:35 UTC check
+- Dec 26 so far: IG 38.18 EGP, 163 impr, 5 ATC, 2 purchases; FB 7.42 EGP, 37 impr. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
+- Spending limit RESET by owner: amount_spent 0 of spend_cap 500000 (full 5,000 EGP available, ~14 days at 350/day). Account status 1.
+- Product set 112. Still awaiting owner answer on pausing the separate FB ad set.
