@@ -1778,3 +1778,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - PAUSE-LOSERS RULE applied: FB ad set 52570608386120 PAUSED 18:40 UTC (98 EGP, 0 ATC today while IG set has ATC). Budget not moved. IG set (Advantage+ placements, also delivers on FB) stays active at 250/day. Trigger prompt updated.
 - Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
 - amount_spent 74807 of 500000 (about 4,252 EGP left). Product set 109.
+
+### Dec 27 ~19:00 UTC: new product Black Olive Zip Panel Sweatshirt (10875557904568)
+- Owner added it (1,350 EGP, XS 1/S 6/M 6/L 2). Checked: EN+AR, SEO, alts, images 1086x1448 front first/back last, category Sweatshirts aa-1-13-14, Google metafields, taxable false, Cairo DENY, published Online Store + Google + FB/IG, top of New Collection.
+- Fixed: vendor "Shop With Säsk" -> "Shop With Sask"; moved to top of Shop All.
+- Owner: "Add it to the focus ad". Added group id 10875557904568 to focus product set 1177616334991692 filter (111 groups): product_count 109 -> 113 (4 in-stock variants). Synced in catalog, in stock.
