@@ -1771,3 +1771,10 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Campaign today: 43 link clicks, 42 LPV, 66 ViewContent, 0 ATC. Pixel stats: last AddToCart 2026-12-26 22:00 UTC; InitiateCheckout still firing (1 each at 11:00, 13:00, 14:00 UTC; 0 Shopify abandoned checkouts today). Main theme unchanged since Dec 7. Could be a slow day or Buy Now checkouts; watch at 18:35 and test ATC tracking if still 0.
 - Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
 - amount_spent 69011 of 500000 (about 4,310 EGP left). Product set 108. Pause rule not triggered (no set has results today).
+
+### Dec 27 18:35 UTC check
+- Dec 27 so far: IG 176.26 EGP, 918 impr, 45 clicks, 2 ATC; FB 98.11 EGP, 384 impr, 21 clicks, 0 ATC.
+- Pixel AddToCart firing again (3 at 17:00 UTC): tracking OK, morning was just slow.
+- PAUSE-LOSERS RULE applied: FB ad set 52570608386120 PAUSED 18:40 UTC (98 EGP, 0 ATC today while IG set has ATC). Budget not moved. IG set (Advantage+ placements, also delivers on FB) stays active at 250/day. Trigger prompt updated.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 74807 of 500000 (about 4,252 EGP left). Product set 109.
