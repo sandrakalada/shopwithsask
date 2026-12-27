@@ -1749,3 +1749,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 27 so far (night): IG 2.49 EGP, FB 4.64 EGP. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
 - amount_spent 48071 of 500000 (about 4,519 EGP left). Product set 108.
+
+### Dec 27 06:35 UTC check
+- Dec 27 so far: IG 9.79 EGP, 87 impr; FB 30.02 EGP, 112 impr. 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 51304 of 500000 (about 4,487 EGP left). Product set 108.
