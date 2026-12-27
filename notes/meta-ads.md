@@ -1718,4 +1718,45 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 26 so far: IG 115.43 EGP, 510 impr, 7 ATC, 2 purchases; FB 22.13 EGP, 93 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
 - amount_spent 8403 of 500000 (about 4,916 EGP left). Product set 112. Owner has not answered on pausing FB set.
-2026-12-26 daily report: Dec 25 Meta 559 EGP (IG set 426, 19 ATC, 4 pur; FB set 133, 12 ATC, 0 pur) -> 2 Shopify Meta orders 1,094 (#1521, #1522). L7 Meta 1,682 -> 7 Shopify Meta orders 10,054 (6.0x), cancelled #1515. Cap reset, about 4,888 EGP left. FB set has ATCs so not paused; awaiting owner on it. Google all paused.
+
+### Dec 26 12:35 UTC check
+- Dec 26 so far: IG 193.94 EGP, 814 impr, 8 ATC, 2 purchases; FB 40.54 EGP, 153 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 EGP (focus, ig). No new orders.
+- amount_spent 18418 of 500000 (about 4,816 EGP left). Product set 112. FB 0 ATC at 40 EGP, under 85 threshold.
+
+### Dec 26 15:35 UTC check
+- Dec 26 so far: IG 254.56 EGP, 1,107 impr, 12 ATC, 4 purchases; FB 65.45 EGP, 238 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 (focus, ig); #1524 1,705 EGP Heliopolis, Embroidered Denim Puff Sleeve Jacket (focus IG ad, utm ig, 14:27 UTC); #1525 855 EGP, 3 accessories, direct visit no utm, address city "Jeddah" but country EG (check address with customer).
+- amount_spent 27127 of 500000 (about 4,729 EGP left). Product set 109.
+
+### Dec 26 18:35 UTC check
+- Dec 26 so far: IG 334.37 EGP, 1,528 impr, 14 ATC, 4 purchases; FB 81.31 EGP, 311 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26: #1523 1,535 (focus ig), #1524 1,705 (focus ig), #1525 855 (direct; IP Cairo EG, Egyptian phone, address is a plus code with city Jeddah, ~362 km from IP per Shopify risk; owner told to confirm address). No new orders since 15:35.
+- amount_spent 36432 of 500000 (about 4,636 EGP left). Product set 109.
+
+### Dec 26 21:35 UTC check
+- Dec 26: IG 401.01 EGP, 1,946 impr, 14 ATC, 4 purchases; FB 97.33 EGP, 366 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 26 final: 3 orders, 4,095 EGP (#1523, #1524 focus ig; #1525 direct). 
+- amount_spent 44752 of 500000 (about 4,552 EGP left). Product set 109.
+
+### Dec 27 00:35 UTC check
+- Account day Dec 26 final: IG 418.71 EGP, 2,066 impr, 17 ATC, 6 purchases; FB 99.57 EGP, 379 impr, 5 ATC, 2 purchases. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 27: #1526 855 EGP Cairo, Floral Embroidered Corset Top, focus IG ad (utm ig), 22:27 UTC.
+- Since relaunch Dec 23: 7 focus orders, 12,503.50 EGP.
+- amount_spent 46731 of 500000 (about 4,533 EGP left). Product set 108.
+
+### Dec 27 03:35 UTC check
+- Dec 27 so far (night): IG 2.49 EGP, FB 4.64 EGP. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 48071 of 500000 (about 4,519 EGP left). Product set 108.
+
+### Dec 27 06:35 UTC check
+- Dec 27 so far: IG 9.79 EGP, 87 impr; FB 30.02 EGP, 112 impr. 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 51304 of 500000 (about 4,487 EGP left). Product set 108.
+
+### Dec 27 09:35 UTC check
+- Dec 27 so far: IG 58.94 EGP, 302 impr, 0 ATC; FB 52.19 EGP, 192 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 58481 of 500000 (about 4,415 EGP left). Product set 108. Nothing at 85 EGP yet.
+2026-12-27 daily report: Dec 26 Meta 524 EGP (IG set 425, 17 ATC, 6 pur; FB set 100, 5 ATC, 2 pur) -> 2 Shopify Meta orders 3,240 (#1523, #1524) plus #1525 855 direct. L7 Meta 1,989 -> 6 Shopify Meta orders 10,648 (5.4x), cancelled #1515. Cap about 4,394 EGP left. Nothing paused. Google all paused.
