@@ -1744,3 +1744,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Cairo Dec 27: #1526 855 EGP Cairo, Floral Embroidered Corset Top, focus IG ad (utm ig), 22:27 UTC.
 - Since relaunch Dec 23: 7 focus orders, 12,503.50 EGP.
 - amount_spent 46731 of 500000 (about 4,533 EGP left). Product set 108.
+
+### Dec 27 03:35 UTC check
+- Dec 27 so far (night): IG 2.49 EGP, FB 4.64 EGP. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 48071 of 500000 (about 4,519 EGP left). Product set 108.
