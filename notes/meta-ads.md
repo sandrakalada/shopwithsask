@@ -1783,3 +1783,12 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Owner added it (1,350 EGP, XS 1/S 6/M 6/L 2). Checked: EN+AR, SEO, alts, images 1086x1448 front first/back last, category Sweatshirts aa-1-13-14, Google metafields, taxable false, Cairo DENY, published Online Store + Google + FB/IG, top of New Collection.
 - Fixed: vendor "Shop With Säsk" -> "Shop With Sask"; moved to top of Shop All.
 - Owner: "Add it to the focus ad". Added group id 10875557904568 to focus product set 1177616334991692 filter (111 groups): product_count 109 -> 113 (4 in-stock variants). Synced in catalog, in stock.
+
+### Dec 27 ~19:15 UTC: owner "Säsk is correct" + dedicated 70 EGP for the sweatshirt
+- Owner: vendor "Shop With Säsk" is correct. Reverted product 10875557904568 vendor to "Shop With Säsk". (Other products still "Shop With Sask"; owner not asked to change them yet.)
+- Owner asked for an additional 70 EGP/day for the sweatshirt. Created in focus campaign 52570608383720:
+  - Product set 2272672496931567 "SWS Black Olive Zip Panel Sweatshirt (in stock)" (4 variants).
+  - Ad set 52572909732920 "Sweatshirt | Black Olive Zip Panel | 70/day": daily_budget 7000, PURCHASE on pixel, same targeting as main set (women, Advantage+ audience with 20-45 suggestion, same high-end circles, Advantage+ placements), ends 2027-01-04 21:59 UTC.
+  - Creative 1241924188787423: catalog template, page 519356447933571 + IG user, SHOP_NOW, link to product page, url_tags, EN+AR text, catalog images 1086x1448.
+  - Ad 52572909744720 ACTIVE (IN_PROCESS review).
+- Active now: main set 250 + sweatshirt 70 = 320/day (FB set paused).
