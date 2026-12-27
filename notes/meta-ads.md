@@ -1792,3 +1792,5 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
   - Creative 1241924188787423: catalog template, page 519356447933571 + IG user, SHOP_NOW, link to product page, url_tags, EN+AR text, catalog images 1086x1448.
   - Ad 52572909744720 ACTIVE (IN_PROCESS review).
 - Active now: main set 250 + sweatshirt 70 = 320/day (FB set paused).
+
+- Owner (Dec 27): keep other products as "Shop With Sask"; only the sweatshirt uses "Shop With Säsk". No bulk change.
