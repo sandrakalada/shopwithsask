@@ -1738,3 +1738,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 26: IG 401.01 EGP, 1,946 impr, 14 ATC, 4 purchases; FB 97.33 EGP, 366 impr, 5 ATC, 2 purchases (Meta-reported). Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 26 final: 3 orders, 4,095 EGP (#1523, #1524 focus ig; #1525 direct). 
 - amount_spent 44752 of 500000 (about 4,552 EGP left). Product set 109.
+
+### Dec 27 00:35 UTC check
+- Account day Dec 26 final: IG 418.71 EGP, 2,066 impr, 17 ATC, 6 purchases; FB 99.57 EGP, 379 impr, 5 ATC, 2 purchases. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Cairo Dec 27: #1526 855 EGP Cairo, Floral Embroidered Corset Top, focus IG ad (utm ig), 22:27 UTC.
+- Since relaunch Dec 23: 7 focus orders, 12,503.50 EGP.
+- amount_spent 46731 of 500000 (about 4,533 EGP left). Product set 108.
