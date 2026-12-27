@@ -1765,3 +1765,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Pause rule not triggered (neither set has results today; IG over 85 but no other set getting results; multi-day IG strong).
 - Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
 - amount_spent 64635 of 500000 (about 4,354 EGP left). Product set 108.
+
+### Dec 27 15:35 UTC check
+- Dec 27 so far: IG 141.31 EGP, 670 impr, 0 ATC; FB 75.28 EGP, 307 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Campaign today: 43 link clicks, 42 LPV, 66 ViewContent, 0 ATC. Pixel stats: last AddToCart 2026-12-26 22:00 UTC; InitiateCheckout still firing (1 each at 11:00, 13:00, 14:00 UTC; 0 Shopify abandoned checkouts today). Main theme unchanged since Dec 7. Could be a slow day or Buy Now checkouts; watch at 18:35 and test ATC tracking if still 0.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 69011 of 500000 (about 4,310 EGP left). Product set 108. Pause rule not triggered (no set has results today).
