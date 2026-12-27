@@ -1794,3 +1794,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Active now: main set 250 + sweatshirt 70 = 320/day (FB set paused).
 
 - Owner (Dec 27): keep other products as "Shop With Sask"; only the sweatshirt uses "Shop With Säsk". No bulk change.
+
+### Dec 27 21:35 UTC check
+- Main set: Dec 27 215.50 EGP, 1,190 impr, 2 ATC, 0 purchases. Sweatshirt set: approved and ACTIVE, no delivery yet (created ~19:15 UTC). FB set paused. 2 ad sets active.
+- Cairo Dec 27 final: 1 order, #1526 855 EGP (focus, ig).
+- amount_spent 78740 of 500000 (about 4,213 EGP left). Focus set 113, sweatshirt set 4.
