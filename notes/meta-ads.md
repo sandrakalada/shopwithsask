@@ -1759,4 +1759,65 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 27 so far: IG 58.94 EGP, 302 impr, 0 ATC; FB 52.19 EGP, 192 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
 - Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
 - amount_spent 58481 of 500000 (about 4,415 EGP left). Product set 108. Nothing at 85 EGP yet.
-2026-12-27 daily report: Dec 26 Meta 524 EGP (IG set 425, 17 ATC, 6 pur; FB set 100, 5 ATC, 2 pur) -> 2 Shopify Meta orders 3,240 (#1523, #1524) plus #1525 855 direct. L7 Meta 1,989 -> 6 Shopify Meta orders 10,648 (5.4x), cancelled #1515. Cap about 4,394 EGP left. Nothing paused. Google all paused.
+
+### Dec 27 12:35 UTC check
+- Dec 27 so far: IG 108.35 EGP, 509 impr, 0 ATC; FB 64.43 EGP, 244 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Pause rule not triggered (neither set has results today; IG over 85 but no other set getting results; multi-day IG strong).
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 64635 of 500000 (about 4,354 EGP left). Product set 108.
+
+### Dec 27 15:35 UTC check
+- Dec 27 so far: IG 141.31 EGP, 670 impr, 0 ATC; FB 75.28 EGP, 307 impr, 0 ATC. Both ads ACTIVE. 1 campaign, 2 ad sets active.
+- Campaign today: 43 link clicks, 42 LPV, 66 ViewContent, 0 ATC. Pixel stats: last AddToCart 2026-12-26 22:00 UTC; InitiateCheckout still firing (1 each at 11:00, 13:00, 14:00 UTC; 0 Shopify abandoned checkouts today). Main theme unchanged since Dec 7. Could be a slow day or Buy Now checkouts; watch at 18:35 and test ATC tracking if still 0.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 69011 of 500000 (about 4,310 EGP left). Product set 108. Pause rule not triggered (no set has results today).
+
+### Dec 27 18:35 UTC check
+- Dec 27 so far: IG 176.26 EGP, 918 impr, 45 clicks, 2 ATC; FB 98.11 EGP, 384 impr, 21 clicks, 0 ATC.
+- Pixel AddToCart firing again (3 at 17:00 UTC): tracking OK, morning was just slow.
+- PAUSE-LOSERS RULE applied: FB ad set 52570608386120 PAUSED 18:40 UTC (98 EGP, 0 ATC today while IG set has ATC). Budget not moved. IG set (Advantage+ placements, also delivers on FB) stays active at 250/day. Trigger prompt updated.
+- Cairo Dec 27: #1526 855 EGP (focus, ig). No new orders.
+- amount_spent 74807 of 500000 (about 4,252 EGP left). Product set 109.
+
+### Dec 27 ~19:00 UTC: new product Black Olive Zip Panel Sweatshirt (10875557904568)
+- Owner added it (1,350 EGP, XS 1/S 6/M 6/L 2). Checked: EN+AR, SEO, alts, images 1086x1448 front first/back last, category Sweatshirts aa-1-13-14, Google metafields, taxable false, Cairo DENY, published Online Store + Google + FB/IG, top of New Collection.
+- Fixed: vendor "Shop With Säsk" -> "Shop With Sask"; moved to top of Shop All.
+- Owner: "Add it to the focus ad". Added group id 10875557904568 to focus product set 1177616334991692 filter (111 groups): product_count 109 -> 113 (4 in-stock variants). Synced in catalog, in stock.
+
+### Dec 27 ~19:15 UTC: owner "Säsk is correct" + dedicated 70 EGP for the sweatshirt
+- Owner: vendor "Shop With Säsk" is correct. Reverted product 10875557904568 vendor to "Shop With Säsk". (Other products still "Shop With Sask"; owner not asked to change them yet.)
+- Owner asked for an additional 70 EGP/day for the sweatshirt. Created in focus campaign 52570608383720:
+  - Product set 2272672496931567 "SWS Black Olive Zip Panel Sweatshirt (in stock)" (4 variants).
+  - Ad set 52572909732920 "Sweatshirt | Black Olive Zip Panel | 70/day": daily_budget 7000, PURCHASE on pixel, same targeting as main set (women, Advantage+ audience with 20-45 suggestion, same high-end circles, Advantage+ placements), ends 2027-01-04 21:59 UTC.
+  - Creative 1241924188787423: catalog template, page 519356447933571 + IG user, SHOP_NOW, link to product page, url_tags, EN+AR text, catalog images 1086x1448.
+  - Ad 52572909744720 ACTIVE (IN_PROCESS review).
+- Active now: main set 250 + sweatshirt 70 = 320/day (FB set paused).
+
+- Owner (Dec 27): keep other products as "Shop With Sask"; only the sweatshirt uses "Shop With Säsk". No bulk change.
+
+### Dec 27 21:35 UTC check
+- Main set: Dec 27 215.50 EGP, 1,190 impr, 2 ATC, 0 purchases. Sweatshirt set: approved and ACTIVE, no delivery yet (created ~19:15 UTC). FB set paused. 2 ad sets active.
+- Cairo Dec 27 final: 1 order, #1526 855 EGP (focus, ig).
+- amount_spent 78740 of 500000 (about 4,213 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 00:35 UTC check
+- Account day Dec 27 final: main set 250.39 EGP, 1,420 impr, 6 ATC, 0 Meta purchases. Sweatshirt set: ACTIVE, start 20:36 UTC, no issues, no delivery yet (night, 4h). Recheck next run.
+- Cairo Dec 28: 0 orders so far.
+- amount_spent 82232 of 500000 (about 4,178 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 03:35 UTC check
+- Dec 28 so far (night): main 3.12 EGP; sweatshirt set still no delivery (ACTIVE, 7h since start). If still 0 at 09:35, rebuild it.
+- Cairo Dec 28: 0 orders. amount_spent 83935 (about 4,161 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 06:35 UTC: owner "Rebuild it now"
+- Sweatshirt set 52572909732920 (PURCHASE) had 0 impressions in 10h (likely overlap with the main set + no purchase history for a new product). PAUSED.
+- New ad set 52572955011520 "Sweatshirt v2 | ATC | 70/day": optimizes ADD_TO_CART (per CLAUDE.md rule for website ads), same targeting, product set 2272672496931567, budget 7000, ends Jan 4. Ad 52572955016520 reuses creative 1241924188787423 (catalog, page+IG, SHOP_NOW, EN+AR, url_tags). In review.
+
+### Dec 28 06:35 UTC check
+- Main 8.06 EGP, 52 impr. Sweatshirt v2 approved (ACTIVE) 4 min after creation, no delivery yet. 2 ad sets active.
+- Cairo Dec 28: 0 orders. amount_spent 84607 (about 4,154 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 09:35 UTC check
+- Main: 41.72 EGP, 200 impr, 7 clicks, 2 ATC. Sweatshirt v2: DELIVERING, 27.29 EGP, 164 impr, 5 clicks, 0 ATC yet. 2 ad sets active.
+- Cairo Dec 28: 0 orders. amount_spent 90573 (about 4,094 EGP left). Focus set 113, sweatshirt set 4.
+2026-12-28 daily report: Dec 27 Meta 365 EGP (main 267, 7 ATC, 0 pur; FB set 98, 0 ATC, paused 18:40) -> 1 Shopify Meta order #1526 855. L7 Meta 2,068 -> 6 Shopify Meta orders 10,865 (5.3x); #1522 now cancelled. Live: main 250 + sweatshirt v2 70 = 320/day. Cap about 4,074 EGP left. Google all paused.
