@@ -1828,3 +1828,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### Dec 28 15:35 UTC check
 - Main: 124.08 EGP, 568 impr, 26 clicks, 8 ATC. Sweatshirt v2: 44.79 EGP, 278 impr, 9 clicks, 2 ATC. 2 ad sets active.
 - Cairo Dec 28: 0 orders so far (8+2 ATC, no checkout completed). amount_spent 100608 (about 3,994 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 ~18:40 UTC: owner "Why are people not completing checkout"
+- Pixel today (21h): 427 PageView, 218 ViewContent, 35 AddToCart, 3 InitiateCheckout, 0 Purchase. Drop is cart -> checkout (Dec 16-20 was 35 ATC -> 15 IC).
+- Tested live on iPhone 13 emulation: product page, add to cart, /cart, Check out -> Shopify checkout loads fine (Egypt, contact/delivery form). Nothing broken.
+- Found: on phones the green WhatsApp button (sask-wa) sits over the right end of the cart "Check out" button. Offered owner a layout fix on a theme copy (button kept as is, only spacing). No change made.
