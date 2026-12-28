@@ -1812,3 +1812,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### Dec 28 06:35 UTC: owner "Rebuild it now"
 - Sweatshirt set 52572909732920 (PURCHASE) had 0 impressions in 10h (likely overlap with the main set + no purchase history for a new product). PAUSED.
 - New ad set 52572955011520 "Sweatshirt v2 | ATC | 70/day": optimizes ADD_TO_CART (per CLAUDE.md rule for website ads), same targeting, product set 2272672496931567, budget 7000, ends Jan 4. Ad 52572955016520 reuses creative 1241924188787423 (catalog, page+IG, SHOP_NOW, EN+AR, url_tags). In review.
+
+### Dec 28 06:35 UTC check
+- Main 8.06 EGP, 52 impr. Sweatshirt v2 approved (ACTIVE) 4 min after creation, no delivery yet. 2 ad sets active.
+- Cairo Dec 28: 0 orders. amount_spent 84607 (about 4,154 EGP left). Focus set 113, sweatshirt set 4.
