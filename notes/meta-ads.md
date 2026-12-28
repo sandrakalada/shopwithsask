@@ -1816,3 +1816,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### Dec 28 06:35 UTC check
 - Main 8.06 EGP, 52 impr. Sweatshirt v2 approved (ACTIVE) 4 min after creation, no delivery yet. 2 ad sets active.
 - Cairo Dec 28: 0 orders. amount_spent 84607 (about 4,154 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 09:35 UTC check
+- Main: 41.72 EGP, 200 impr, 7 clicks, 2 ATC. Sweatshirt v2: DELIVERING, 27.29 EGP, 164 impr, 5 clicks, 0 ATC yet. 2 ad sets active.
+- Cairo Dec 28: 0 orders. amount_spent 90573 (about 4,094 EGP left). Focus set 113, sweatshirt set 4.
