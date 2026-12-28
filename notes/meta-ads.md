@@ -1837,3 +1837,6 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### Dec 28 18:35 UTC check
 - Main: 157.20 EGP, 785 impr, 8 ATC. Sweatshirt v2: 50.26 EGP, 312 impr, 6 ATC. 2 ad sets active. Awaiting owner on WhatsApp/checkout overlap fix.
 - Cairo Dec 28: 0 orders. amount_spent 104613 (about 3,954 EGP left). Focus set 113, sweatshirt set 4.
+
+- Owner (Dec 28): leave the WhatsApp/checkout overlap as is. Do not raise it again.
+- Owner (Dec 28): "Briefly" again. Keep reports to 1-2 short lines.
