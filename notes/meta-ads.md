@@ -1840,3 +1840,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 - Owner (Dec 28): leave the WhatsApp/checkout overlap as is. Do not raise it again.
 - Owner (Dec 28): "Briefly" again. Keep reports to 1-2 short lines.
+- 2026-12-28: Owner: "Stop ads". Paused the only active Meta campaign 52570608383720 "SWS | Catalog Focus | FB vs IG | Dec 16 - Jan 4". No Meta campaign active now. Google Campaign #1 already paused since 2026-12-11.
