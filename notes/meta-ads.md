@@ -1833,3 +1833,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Pixel today (21h): 427 PageView, 218 ViewContent, 35 AddToCart, 3 InitiateCheckout, 0 Purchase. Drop is cart -> checkout (Dec 16-20 was 35 ATC -> 15 IC).
 - Tested live on iPhone 13 emulation: product page, add to cart, /cart, Check out -> Shopify checkout loads fine (Egypt, contact/delivery form). Nothing broken.
 - Found: on phones the green WhatsApp button (sask-wa) sits over the right end of the cart "Check out" button. Offered owner a layout fix on a theme copy (button kept as is, only spacing). No change made.
+
+### Dec 28 18:35 UTC check
+- Main: 157.20 EGP, 785 impr, 8 ATC. Sweatshirt v2: 50.26 EGP, 312 impr, 6 ATC. 2 ad sets active. Awaiting owner on WhatsApp/checkout overlap fix.
+- Cairo Dec 28: 0 orders. amount_spent 104613 (about 3,954 EGP left). Focus set 113, sweatshirt set 4.
