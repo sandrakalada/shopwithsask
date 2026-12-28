@@ -1840,3 +1840,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 
 - Owner (Dec 28): leave the WhatsApp/checkout overlap as is. Do not raise it again.
 - Owner (Dec 28): "Briefly" again. Keep reports to 1-2 short lines.
+
+### Dec 28 21:35 UTC check
+- Focus campaign 52570608383720 PAUSED at 20:59:50 UTC (activity log: update_campaign_run_status by the owner's account; not made by this session, whose last change was 06:31). 0 ad sets delivering now.
+- Dec 28 final before pause: main 184.66 EGP, 1,002 impr, 8 ATC; sweatshirt v2 59.24 EGP, 386 impr, 6 ATC. 0 orders on Cairo Dec 28.
+- amount_spent 108250 (about 3,918 EGP left). Asked owner if the pause was intentional; not restarting without owner.
