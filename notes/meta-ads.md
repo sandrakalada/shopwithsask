@@ -1804,3 +1804,7 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Account day Dec 27 final: main set 250.39 EGP, 1,420 impr, 6 ATC, 0 Meta purchases. Sweatshirt set: ACTIVE, start 20:36 UTC, no issues, no delivery yet (night, 4h). Recheck next run.
 - Cairo Dec 28: 0 orders so far.
 - amount_spent 82232 of 500000 (about 4,178 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 03:35 UTC check
+- Dec 28 so far (night): main 3.12 EGP; sweatshirt set still no delivery (ACTIVE, 7h since start). If still 0 at 09:35, rebuild it.
+- Cairo Dec 28: 0 orders. amount_spent 83935 (about 4,161 EGP left). Focus set 113, sweatshirt set 4.
