@@ -1857,3 +1857,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Campaign 52570608383720 ACTIVE. Main set 52570608396920 daily_budget 25000 -> 35000. Sweatshirt v2 set 52572955011520 7000 -> 10000, renamed "Sweatshirt v2 | ATC | 100/day". Both ads ACTIVE, no issues, end 2027-01-04T21:59Z.
 - FB set 52570608386120 and sweatshirt v1 52572909732920 stay PAUSED. Google stays paused. Jan 3 relaunch task stays disabled.
 - amount_spent 108317 of 500000 (about 3,917 EGP left; 450/day to Jan 4 is about 2,900).
+- Dec 29 15:35 UTC: main 50.38 EGP, 246 impr, 2 ATC; sweatshirt v2 12.26 EGP, 85 impr, 3 ATC. 2 sets active. Cairo Dec 29: 0 orders. amount_spent 114602 (about 3,854 left). Focus set 114, sweatshirt set 4.
