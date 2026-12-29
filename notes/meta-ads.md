@@ -1848,3 +1848,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - amount_spent 108250 (about 3,918 EGP left). Jan 3 relaunch trigger trig_01GqVtQrjtjPKGrscHzanYQ7 disabled (would restart ads against the owner's stop). 3-hour check now orders only.
 
 - Dec 29 00:35 UTC: 0 Meta campaigns/ad sets active (Google paused since Dec 11, not re-queried). Cairo Dec 29: 0 orders. Sweatshirt stock 15.
+- Dec 29 03:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
