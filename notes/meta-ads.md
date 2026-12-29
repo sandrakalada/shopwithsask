@@ -1820,4 +1820,35 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 ### Dec 28 09:35 UTC check
 - Main: 41.72 EGP, 200 impr, 7 clicks, 2 ATC. Sweatshirt v2: DELIVERING, 27.29 EGP, 164 impr, 5 clicks, 0 ATC yet. 2 ad sets active.
 - Cairo Dec 28: 0 orders. amount_spent 90573 (about 4,094 EGP left). Focus set 113, sweatshirt set 4.
-2026-12-28 daily report: Dec 27 Meta 365 EGP (main 267, 7 ATC, 0 pur; FB set 98, 0 ATC, paused 18:40) -> 1 Shopify Meta order #1526 855. L7 Meta 2,068 -> 6 Shopify Meta orders 10,865 (5.3x); #1522 now cancelled. Live: main 250 + sweatshirt v2 70 = 320/day. Cap about 4,074 EGP left. Google all paused.
+
+### Dec 28 12:35 UTC check
+- Main: 78.93 EGP, 387 impr, 17 clicks, 5 ATC. Sweatshirt v2: 39.14 EGP, 240 impr, 8 clicks, 2 ATC. 2 ad sets active.
+- Cairo Dec 28: 0 orders. amount_spent 95271 (about 4,047 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 15:35 UTC check
+- Main: 124.08 EGP, 568 impr, 26 clicks, 8 ATC. Sweatshirt v2: 44.79 EGP, 278 impr, 9 clicks, 2 ATC. 2 ad sets active.
+- Cairo Dec 28: 0 orders so far (8+2 ATC, no checkout completed). amount_spent 100608 (about 3,994 EGP left). Focus set 113, sweatshirt set 4.
+
+### Dec 28 ~18:40 UTC: owner "Why are people not completing checkout"
+- Pixel today (21h): 427 PageView, 218 ViewContent, 35 AddToCart, 3 InitiateCheckout, 0 Purchase. Drop is cart -> checkout (Dec 16-20 was 35 ATC -> 15 IC).
+- Tested live on iPhone 13 emulation: product page, add to cart, /cart, Check out -> Shopify checkout loads fine (Egypt, contact/delivery form). Nothing broken.
+- Found: on phones the green WhatsApp button (sask-wa) sits over the right end of the cart "Check out" button. Offered owner a layout fix on a theme copy (button kept as is, only spacing). No change made.
+
+### Dec 28 18:35 UTC check
+- Main: 157.20 EGP, 785 impr, 8 ATC. Sweatshirt v2: 50.26 EGP, 312 impr, 6 ATC. 2 ad sets active. Awaiting owner on WhatsApp/checkout overlap fix.
+- Cairo Dec 28: 0 orders. amount_spent 104613 (about 3,954 EGP left). Focus set 113, sweatshirt set 4.
+
+- Owner (Dec 28): leave the WhatsApp/checkout overlap as is. Do not raise it again.
+- Owner (Dec 28): "Briefly" again. Keep reports to 1-2 short lines.
+- 2026-12-28: Owner: "Stop ads". Paused the only active Meta campaign 52570608383720 "SWS | Catalog Focus | FB vs IG | Dec 16 - Jan 4". No Meta campaign active now. Google Campaign #1 already paused since 2026-12-11.
+
+### Dec 28 21:35 UTC check
+- Focus campaign 52570608383720 PAUSED at 20:59:50 UTC by another session at the owner's request ("Stop ads"). 0 ad sets delivering.
+- Dec 28 final: main 184.66 EGP, 1,002 impr, 8 ATC; sweatshirt v2 59.24 EGP, 386 impr, 6 ATC. 0 orders on Cairo Dec 28.
+- amount_spent 108250 (about 3,918 EGP left). Jan 3 relaunch trigger trig_01GqVtQrjtjPKGrscHzanYQ7 disabled (would restart ads against the owner's stop). 3-hour check now orders only.
+
+- Dec 29 00:35 UTC: 0 Meta campaigns/ad sets active (Google paused since Dec 11, not re-queried). Cairo Dec 29: 0 orders. Sweatshirt stock 15.
+- Dec 29 03:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
+- Dec 29 06:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
+- Dec 29 09:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
+2026-12-29 daily report: Dec 28 Meta 244 EGP (main 185, 10 ATC; sweatshirt 60, 6 ATC), 0 orders. Owner stopped ads Dec 28 ~21:00 UTC; 0 live. L7 Meta 2,272 -> 6 Shopify Meta orders 10,865 (4.8x), #1522 cancelled. Google all paused.
