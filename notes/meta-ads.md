@@ -1851,3 +1851,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 29 03:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
 - Dec 29 06:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
 - Dec 29 09:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
+- Dec 29 12:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
