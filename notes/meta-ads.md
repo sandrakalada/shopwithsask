@@ -1859,3 +1859,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - amount_spent 108317 of 500000 (about 3,917 EGP left; 450/day to Jan 4 is about 2,900).
 - Dec 29 15:35 UTC: main 50.38 EGP, 246 impr, 2 ATC; sweatshirt v2 12.26 EGP, 85 impr, 3 ATC. 2 sets active. Cairo Dec 29: 0 orders. amount_spent 114602 (about 3,854 left). Focus set 114, sweatshirt set 4.
 - Dec 29 18:35 UTC: main 98.28 EGP, 524 impr, 4 ATC; sweatshirt v2 28.38 EGP, 258 impr, 3 ATC. Cairo Dec 29: 0 orders. amount_spent 120932 (about 3,791 left). Focus set 114, sweatshirt set 4.
+- Dec 29 21:35 UTC: ORDER #1527 19:06 UTC 2,050 EGP, Zahraa El Maadi, Floral One-Shoulder Beach Dress + Floral Print Sleeveless Vest + Crab Stud Earrings, utm ig / Focus catalog | IG. Main 150.28 EGP, 878 impr, 8 ATC, 2 purchases (pixel); sweatshirt v2 45.79 EGP, 399 impr, 3 ATC. amount_spent 127855 (about 3,721 left). Focus set 113, sweatshirt set 4.
