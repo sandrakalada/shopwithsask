@@ -1851,4 +1851,23 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 29 03:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
 - Dec 29 06:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
 - Dec 29 09:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
-2026-12-29 daily report: Dec 28 Meta 244 EGP (main 185, 10 ATC; sweatshirt 60, 6 ATC), 0 orders. Owner stopped ads Dec 28 ~21:00 UTC; 0 live. L7 Meta 2,272 -> 6 Shopify Meta orders 10,865 (4.8x), #1522 cancelled. Google all paused.
+- Dec 29 12:35 UTC: 0 Meta active. Cairo Dec 29: 0 orders. Sweatshirt stock 15.
+
+### Dec 29 ~13:00 UTC: owner relaunch "350 a day for the focus ad and 100 a day for the sweater"
+- Campaign 52570608383720 ACTIVE. Main set 52570608396920 daily_budget 25000 -> 35000. Sweatshirt v2 set 52572955011520 7000 -> 10000, renamed "Sweatshirt v2 | ATC | 100/day". Both ads ACTIVE, no issues, end 2027-01-04T21:59Z.
+- FB set 52570608386120 and sweatshirt v1 52572909732920 stay PAUSED. Google stays paused. Jan 3 relaunch task stays disabled.
+- amount_spent 108317 of 500000 (about 3,917 EGP left; 450/day to Jan 4 is about 2,900).
+- Dec 29 15:35 UTC: main 50.38 EGP, 246 impr, 2 ATC; sweatshirt v2 12.26 EGP, 85 impr, 3 ATC. 2 sets active. Cairo Dec 29: 0 orders. amount_spent 114602 (about 3,854 left). Focus set 114, sweatshirt set 4.
+- Dec 29 18:35 UTC: main 98.28 EGP, 524 impr, 4 ATC; sweatshirt v2 28.38 EGP, 258 impr, 3 ATC. Cairo Dec 29: 0 orders. amount_spent 120932 (about 3,791 left). Focus set 114, sweatshirt set 4.
+- Dec 29 21:35 UTC: ORDER #1527 19:06 UTC 2,050 EGP, Zahraa El Maadi, Floral One-Shoulder Beach Dress + Floral Print Sleeveless Vest + Crab Stud Earrings, utm ig / Focus catalog | IG. Main 150.28 EGP, 878 impr, 8 ATC, 2 purchases (pixel); sweatshirt v2 45.79 EGP, 399 impr, 3 ATC. amount_spent 127855 (about 3,721 left). Focus set 113, sweatshirt set 4.
+- Dec 30 00:35 UTC: account-day Dec 29 so far main 188.87 EGP, 8 ATC, 2 purchases; sweatshirt v2 52.48 EGP, 3 ATC. Cairo Dec 29 total: 1 order (#1527, 2,050, ad). Cairo Dec 30: 0 orders yet. amount_spent 132351 (about 3,676 left).
+- Dec 30 03:35 UTC: new account day just started (main 0.16, sweatshirt 2.41). Cairo Dec 30: 0 orders. amount_spent 134111 (about 3,659 left).
+- Dec 30 06:35 UTC: main 7.42 EGP, 54 impr; sweatshirt v2 9.83 EGP, 47 impr; 0 ATC. Cairo Dec 30: 0 orders. amount_spent 135616 (about 3,644 left).
+
+### Dec 30 ~07:00 UTC: owner "I am not getting orders whats wrong"
+- Web orders by period: Dec 1-12 about 5/day (Meta catalog FB 540 + IG 250 + retargeting 100 + Google PMax 100, about 990/day). Dec 13-15 about 1.5/day. Since Dec 16 (focus campaign 250-350 + 70-100 only, gaps Dec 21-23 and Dec 28-29) about 0.7/day: 17 orders in 14 days.
+- Focus campaign Dec 16-30: 4,179 EGP, 20.4k impr, 969 clicks, 150 ATC, 41 IC, 27 pixel purchases (pixel counts over-attribute). Site and checkout tested OK Dec 28.
+- Read: orders fell when spend fell to about a third and the retargeting and Google campaigns stopped. Proposed to owner: relaunch retargeting (cart/checkout no purchase, about 100/day). No change made.
+- Dec 30 ~07:15 UTC: owner "Lets launch the full catalog ad for 750 a day". Campaign 52565506125320 daily_budget 32000 -> 75000, ACTIVE; ad set 52565506125520 end_time 2026-12-31 -> 2027-01-31T21:59Z; ad 52565506125720 (creative 1130677866486407, page+IG, SHOP_NOW, EN+AR, url_tags, in-stock set 1646945297477460, 165 products) IN_PROCESS. Focus campaign kept running (350+100). Total Meta 1,200/day. amount_spent 136297: about 3,637 EGP left = about 3 days. Told owner.
+- Dec 30 09:35 UTC: catalog relaunch already 2 orders: #1528 08:05 665 EGP Cairo (Lavender Beaded Apple Cluster Necklace + Brown Teddy Bear Stud Earrings, ig) and #1529 09:18 885 EGP Cairo (Black Polka Dot Maxi Skirt with Sheer Lace Panel, fb). Catalog 111 EGP, 316 impr, 1 pixel purchase; main 48.76, 305 impr; sweatshirt 15.87, 115 impr; 0 ATC each so far. 3 sets active. amount_spent 151315 (about 3,487 left). Sets: in-stock 162, focus 111, sweatshirt 4.
+2026-12-30 daily report: Dec 29 Meta 256 EGP (main 199, 8 ATC, 2 pur; sweatshirt 57, 3 ATC) -> 1 Shopify Meta order #1527 2,050. L7 Meta 2,528 -> 6 Shopify Meta orders 10,980 (4.3x); #1519 and #1522 cancelled. Live 1,200/day (catalog 750 + focus 350 + sweatshirt 100). Cap about 3,427 EGP left, about 3 days (runs out ~Jan 2). Google all paused.
