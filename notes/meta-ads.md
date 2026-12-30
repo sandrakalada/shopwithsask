@@ -1863,3 +1863,8 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 30 00:35 UTC: account-day Dec 29 so far main 188.87 EGP, 8 ATC, 2 purchases; sweatshirt v2 52.48 EGP, 3 ATC. Cairo Dec 29 total: 1 order (#1527, 2,050, ad). Cairo Dec 30: 0 orders yet. amount_spent 132351 (about 3,676 left).
 - Dec 30 03:35 UTC: new account day just started (main 0.16, sweatshirt 2.41). Cairo Dec 30: 0 orders. amount_spent 134111 (about 3,659 left).
 - Dec 30 06:35 UTC: main 7.42 EGP, 54 impr; sweatshirt v2 9.83 EGP, 47 impr; 0 ATC. Cairo Dec 30: 0 orders. amount_spent 135616 (about 3,644 left).
+
+### Dec 30 ~07:00 UTC: owner "I am not getting orders whats wrong"
+- Web orders by period: Dec 1-12 about 5/day (Meta catalog FB 540 + IG 250 + retargeting 100 + Google PMax 100, about 990/day). Dec 13-15 about 1.5/day. Since Dec 16 (focus campaign 250-350 + 70-100 only, gaps Dec 21-23 and Dec 28-29) about 0.7/day: 17 orders in 14 days.
+- Focus campaign Dec 16-30: 4,179 EGP, 20.4k impr, 969 clicks, 150 ATC, 41 IC, 27 pixel purchases (pixel counts over-attribute). Site and checkout tested OK Dec 28.
+- Read: orders fell when spend fell to about a third and the retargeting and Google campaigns stopped. Proposed to owner: relaunch retargeting (cart/checkout no purchase, about 100/day). No change made.
