@@ -1887,3 +1887,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
   - B 52573806951320 "IG Stories + Reels | ATC": same targeting as v2 but IG story+reels only, mobile. Ad 52573806967720 (creative 1241924188787423). A/B vs v2 (feeds/Advantage+ placements).
 - v2 kept at 100/day. Both new ads IN_PROCESS at 13:20 UTC. Ends 2027-01-31.
 - Suggested to owner: compare-at sale price on the sweatshirt and an IG reel/post of it as creative. amount_spent about 2,275 EGP left; total now 1,320/day, so limit must be raised by about Jan 1 evening.
+- Dec 31 15:35 UTC: catalog 354.40, 1,153 impr, 2 ATC; main 174.10, 766 impr, 4 ATC; sweatshirt v2 50.18, 319 impr, 3 IC; new retarget and Stories sets ACTIVE, no delivery yet. Cairo Dec 31: 0 orders. amount_spent 287715 (about 2,123 left).
