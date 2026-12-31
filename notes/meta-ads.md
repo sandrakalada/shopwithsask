@@ -1877,3 +1877,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 31 00:35 UTC: account-day Dec 30 so far: catalog 508.92, 8 ATC; main 310.27, 6 ATC; sweatshirt 85.36, 2 ATC. Cairo Dec 31: 0 orders yet. amount_spent 224248 (about 2,758 left).
 - Dec 31 03:35 UTC: new account day started (catalog 4.95, main 4.57 with 2 ATC, sweatshirt 1.12). Cairo Dec 31: 0 orders. amount_spent 230511 (about 2,695 left).
 - Dec 31 06:35 UTC: catalog 19.54, 93 impr, 0 ATC; main 17.62, 73 impr, 4 ATC; sweatshirt 11.07, 84 impr, 0 ATC. Cairo Dec 31: 0 orders. amount_spent 234175 (about 2,658 left).
+- Dec 31 09:35 UTC: catalog 80.50, 308 impr, 0 ATC; main 58.48, 250 impr, 4 ATC; sweatshirt 26.23, 174 impr, 0 ATC. Cairo Dec 31: 0 orders. amount_spent 246411 (about 2,536 left).
