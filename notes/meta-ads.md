@@ -1879,3 +1879,11 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Dec 31 06:35 UTC: catalog 19.54, 93 impr, 0 ATC; main 17.62, 73 impr, 4 ATC; sweatshirt 11.07, 84 impr, 0 ATC. Cairo Dec 31: 0 orders. amount_spent 234175 (about 2,658 left).
 - Dec 31 09:35 UTC: catalog 80.50, 308 impr, 0 ATC; main 58.48, 250 impr, 4 ATC; sweatshirt 26.23, 174 impr, 0 ATC. Cairo Dec 31: 0 orders. amount_spent 246411 (about 2,536 left).
 - Dec 31 12:35 UTC: catalog 225.95, 805 impr, 2 ATC; main 124.68, 485 impr, 4 ATC; sweatshirt 43.54, 257 impr, 0 ATC. Cairo Dec 31: 0 orders. amount_spent 269443 (about 2,306 left).
+
+### Dec 31 ~13:20 UTC: owner "fix whatever is broken, do ab test, different campaign, another audience, make it work" (sweatshirt)
+- Diagnosis: sweatshirt v2 lifetime 253.83 EGP, 1,953 impr, 58 clicks, 103 VC, 11 ATC, 3 IC, 0 purchases. Interest is there; buyers drop before paying. No owner IG post of it exists (creative stays catalog images).
+- New campaign 52573806938120 "SWS | Sweatshirt | Retarget + Stories test | Jan 2027" (OUTCOME_SALES, catalog 1647854970337416, ABO). Min ad set budget is EGP 54.20, so 60/day each:
+  - A 52573806947920 "Retarget viewers + carts 14d": product_audience_specs on set 2272672496931567 (ViewContent/AddToCart/InitiateCheckout 14d, exclude Purchase 14d), same 10 high-end circles, women, PURCHASE optimization. Ad 52573806960920, new creative 1482153173538666 ("Still thinking about it?" EN+AR, product link, SHOP_NOW, url_tags). Audience estimate under 1,000, may underdeliver.
+  - B 52573806951320 "IG Stories + Reels | ATC": same targeting as v2 but IG story+reels only, mobile. Ad 52573806967720 (creative 1241924188787423). A/B vs v2 (feeds/Advantage+ placements).
+- v2 kept at 100/day. Both new ads IN_PROCESS at 13:20 UTC. Ends 2027-01-31.
+- Suggested to owner: compare-at sale price on the sweatshirt and an IG reel/post of it as creative. amount_spent about 2,275 EGP left; total now 1,320/day, so limit must be raised by about Jan 1 evening.
