@@ -1899,3 +1899,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Sweatshirt lifetime: v2 323.46 EGP, 77 clicks, 16 ATC, 3 IC, 0 sales; Stories 44.47, 2 clicks, 0 ATC; retarget 0 delivery (product audience too small). 1 abandoned sweatshirt checkout Dec 31 (size L); told owner it is in Shopify abandoned checkouts to follow up.
 - Fix: retarget set 52573806947920 targeting changed to IG engagers 365d 52559528686520 (~111k) + site visitors 14d 52562860497920 inside the 10 circles, women, Advantage+ off; renamed "Retarget IG engagers + site visitors". Est. 55.5k. IN_PROCESS.
 - amount_spent 360460 (about 1,395 left).
+- Jan 1 09:35 UTC: catalog 110.16, 0 ATC; main 58.59, 3 ATC; sweatshirt v2 29.62, 6 ATC; retarget now delivering 10.83; Stories 17.01, 0 ATC. Cairo Jan 1: 2 orders 2,960. amount_spent 371507 (about 1,285 left). Owner asked about a sale; suggested 1,099 with 1,350 compare-at, awaiting yes.
