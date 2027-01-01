@@ -1900,3 +1900,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Fix: retarget set 52573806947920 targeting changed to IG engagers 365d 52559528686520 (~111k) + site visitors 14d 52562860497920 inside the 10 circles, women, Advantage+ off; renamed "Retarget IG engagers + site visitors". Est. 55.5k. IN_PROCESS.
 - amount_spent 360460 (about 1,395 left).
 - Jan 1 09:35 UTC: catalog 110.16, 0 ATC; main 58.59, 3 ATC; sweatshirt v2 29.62, 6 ATC; retarget now delivering 10.83; Stories 17.01, 0 ATC. Cairo Jan 1: 2 orders 2,960. amount_spent 371507 (about 1,285 left). Owner asked about a sale; suggested 1,099 with 1,350 compare-at, awaiting yes.
+- Jan 1 12:35 UTC: FIRST SWEATSHIRT SALE #1534 1,224 New Cairo, from focus campaign IG (sweatshirt v2/focus). Catalog 249.43, 7 ATC; main 129.59, 3 ATC 2 purch; sw v2 46.99, 6 ATC; retarget 26.78; Stories 27.28, 0 ATC. Cairo Jan 1: 3 orders 4,184. amount_spent 396944 (about 1,030 left).
