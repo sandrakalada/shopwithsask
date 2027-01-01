@@ -1893,3 +1893,9 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Jan 1 00:35 UTC: ORDER #1532 Dec 31 23:14 UTC 1,935 EGP Madinaty, Navy Pinstripe Shirt & Bubble Skirt Set, utm ig / catalog. Account-day Dec 31: catalog 664.36, 11 ATC, 2 purch; main 322.82, 11 ATC; sweatshirt v2 86.28, 2 ATC, 3 IC; Stories 36.95, 0 ATC; retarget 0 delivery. amount_spent 341110 (about 1,589 left). Reminded owner.
 - Jan 1 03:35 UTC: ORDER #1533 02:20 UTC 1,025 EGP Cairo, Sleeveless Velvet Buttoned Top, no utm (direct). Cairo Jan 1: 2 orders 2,960 (1 ad). New account day: main 13.68, 3 ATC, 2 pixel purch. amount_spent 351536 (about 1,485 left, under 1,500). Reminded owner.
 - Jan 1 06:35 UTC: catalog 31.97; main 19.90, 3 ATC; sweatshirt v2 10.71, 2 ATC; Stories 4.84; retarget 0. Cairo Jan 1: 2 orders 2,960. amount_spent 355694 (about 1,443 left).
+
+### Jan 1 ~08:00 UTC: owner "How are ads and how is the sweatshirt"
+- Today so far: catalog 62.28, main 30.53 (3 ATC, 2 pixel purch), sweatshirt v2 21.74 (3 ATC), Stories 5.51. Cairo Jan 1: 2 orders 2,960 (#1532 catalog, #1533 direct).
+- Sweatshirt lifetime: v2 323.46 EGP, 77 clicks, 16 ATC, 3 IC, 0 sales; Stories 44.47, 2 clicks, 0 ATC; retarget 0 delivery (product audience too small). 1 abandoned sweatshirt checkout Dec 31 (size L); told owner it is in Shopify abandoned checkouts to follow up.
+- Fix: retarget set 52573806947920 targeting changed to IG engagers 365d 52559528686520 (~111k) + site visitors 14d 52562860497920 inside the 10 circles, women, Advantage+ off; renamed "Retarget IG engagers + site visitors". Est. 55.5k. IN_PROCESS.
+- amount_spent 360460 (about 1,395 left).
