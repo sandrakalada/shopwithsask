@@ -1909,3 +1909,4 @@ New campaign 52564976948720 "HIGH-END AREAS | Instagram only" (OUTCOME_SALES, AD
 - Jan 2 06:35 UTC: catalog 156.80, 5 ATC; main 25.56; sw v2 5.21; retarget 5.92. No new orders; Cairo Jan 2: 1 order 1,384. amount_spent 112502 (about 3,875 left).
 - Jan 2 09:35 UTC: 3rd SWEATSHIRT SALE #1537 1,184, 6th of October, from IG link in bio (organic). Catalog 314.41, 7 ATC; main 75.21, 2 ATC 2 purch (pixel); sw v2 19.12, 2 ATC; retarget 32.92. Cairo Jan 2: 2 orders 2,568, both sweatshirt. amount_spent 138292 (about 3,615 left).
 - Jan 2 12:35 UTC: catalog 432.79, 7 ATC; main 145.92, 4 ATC; sw v2 41.64, 3 ATC; retarget 52.73. No new orders; Cairo Jan 2: 2 orders 2,568. amount_spent 160309 (about 3,400 left).
+- Jan 2 15:35 UTC: catalog 528.96, 9 ATC; main 187.73, 9 ATC; sw v2 52.67, 5 ATC; retarget 69.54. No new orders; Cairo Jan 2: 2 orders 2,568. amount_spent 177040 (about 3,230 left).
