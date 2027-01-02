@@ -1,5 +1,7 @@
 "use client";
 
+import { matchesSearch } from "@/lib/search";
+
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -31,7 +33,7 @@ export default function Customers() {
       .filter((c) =>
         !t
           ? true
-          : (c.name ?? "").toLowerCase().includes(t) ||
+          : matchesSearch(t, [c.name]) ||
             (c.email ?? "").toLowerCase().includes(t) ||
             (!!digits && (c.phone ?? "").replace(/\D/g, "").includes(digits)) ||
             (c.city ?? "").toLowerCase().includes(t),

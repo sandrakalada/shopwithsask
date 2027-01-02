@@ -1,5 +1,7 @@
 "use client";
 
+import { matchesSearch } from "@/lib/search";
+
 import { ask, tell } from "@/components/Dialog";
 import { useSaved } from "@/lib/useSaved";
 
@@ -118,10 +120,7 @@ function Inventory() {
       if (filter === "draft" && !isHidden(p)) return false;
       if (filter === "live" && !websiteLink(p)) return false;
       if (!term) return true;
-      return (
-        p.title.toLowerCase().includes(term) ||
-        vs.some((v) => v.barcode.toLowerCase().includes(term) || (v.sku ?? "").toLowerCase().includes(term))
-      );
+      return matchesSearch(term, [p.title, p.title_ar, p.product_type, p.handle, ...vs.flatMap((v) => [v.barcode, v.sku, v.title])]);
     });
   }, [data, q, filter, type, bag, pbag]);
 

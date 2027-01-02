@@ -1,5 +1,7 @@
 "use client";
 
+import { matchesSearch } from "@/lib/search";
+
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -77,7 +79,7 @@ function Orders() {
       if (!t) return true;
       return (
         o.name.toLowerCase().includes(t) ||
-        orderCustomerName(o).toLowerCase().includes(t) ||
+        matchesSearch(t, [orderCustomerName(o)]) ||
         (orderPhone(o) ?? "").replace(/\D/g, "").includes(t.replace(/\D/g, "") || "~") ||
         (o.email ?? "").toLowerCase().includes(t)
       );

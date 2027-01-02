@@ -1,5 +1,7 @@
 "use client";
 
+import { matchesSearch } from "@/lib/search";
+
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -231,7 +233,7 @@ function Labels() {
   }, [sig, waitingImages]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const term = q.trim().toLowerCase();
-  const visible = term ? rows.filter((r) => r.p.title.toLowerCase().includes(term) || (r.v.sku ?? "").toLowerCase().includes(term)) : rows;
+  const visible = term ? rows.filter((r) => matchesSearch(term, [r.p.title, r.p.title_ar, r.p.product_type, r.v.sku, r.v.barcode, r.v.title])) : rows;
   const set = (key: string, patch: Partial<Row>) => setRows((list) => list.map((r) => (r.key === key ? { ...r, ...patch } : r)));
   const fileReady = !!file && file.sig === sig && !busy;
   // desktop prints the finished PDF (clean, no browser header/footer); iPhone prints the prepared sheet

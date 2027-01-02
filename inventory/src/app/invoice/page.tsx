@@ -1,5 +1,7 @@
 "use client";
 
+import { matchesSearch } from "@/lib/search";
+
 import { useSaved } from "@/lib/useSaved";
 
 import Link from "next/link";
@@ -363,7 +365,7 @@ function InvoiceBuilder({ customerId, editId, fromOrder: fromOrderId }: { custom
     const t = search.trim().toLowerCase();
     if (!t || !catalog) return [];
     return catalog
-      .filter(({ v, p }) => p.title.toLowerCase().includes(t) || (v.sku ?? "").toLowerCase().includes(t) || v.barcode.toLowerCase() === t)
+      .filter(({ v, p }) => matchesSearch(t, [p.title, p.title_ar, p.product_type, v.sku, v.title]) || v.barcode.toLowerCase() === t)
       .sort((a, b) => b.v.quantity - a.v.quantity)
       .slice(0, 12);
   }, [search, catalog]);
@@ -374,14 +376,14 @@ function InvoiceBuilder({ customerId, editId, fromOrder: fromOrderId }: { custom
     const d = /^[\d\s+()-]{3,}$/.test(t) ? t.replace(/\D/g, "") : "";
     const score = (n: string) => (n === t ? 0 : n.startsWith(t) ? 1 : 2);
     return customers
-      .filter((c) => (c.name ?? "").toLowerCase().includes(t) || (!!d && (c.phone ?? "").replace(/\D/g, "").includes(d)))
+      .filter((c) => matchesSearch(t, [c.name]) || (!!d && (c.phone ?? "").replace(/\D/g, "").includes(d)))
       .sort((a, b) => score((a.name ?? "").toLowerCase()) - score((b.name ?? "").toLowerCase()))
       .slice(0, 8);
   }, [custQ, customers]);
   const orderResults = useMemo(() => {
     const t = orderQ.trim().toLowerCase().replace(/^#/, "");
     if (!t) return [];
-    return orders.filter((o) => o.name.toLowerCase().includes(t) || orderCustomerName(o).toLowerCase().includes(t)).slice(0, 8);
+    return orders.filter((o) => o.name.toLowerCase().includes(t) || matchesSearch(t, [orderCustomerName(o)])).slice(0, 8);
   }, [orderQ, orders]);
 
   const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
