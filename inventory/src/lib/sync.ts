@@ -55,6 +55,7 @@ export async function shopify(action: string, extra: Record<string, unknown> = {
 }
 
 let pushedMovements = false;
+let reconciledThisSession = false;
 
 async function push() {
   const items = await db.outbox.orderBy("seq").toArray();
@@ -167,6 +168,94 @@ async function pull() {
   await syncedTables;
 }
 
+
+/** Self-check: compare every row id + change time on this phone with the server and fetch anything
+ * missing or out of date. Catches rows the time-based download skipped (a write that committed late
+ * with an older time stamp), so nothing can stay hidden. Runs at start and every 10 minutes. */
+async function idsFrom(table: string, cols: string) {
+  const out: Record<string, string>[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await supabase!.from(table).select(cols).order(cols.split(",")[0]).range(from, from + PAGE - 1);
+    if (error) throw error;
+    out.push(...(data as unknown as Record<string, string>[]));
+    if (data.length < PAGE) break;
+  }
+  return out;
+}
+async function fetchByIds(table: string, key: string, ids: string[], cols = "*") {
+  const rows: Record<string, unknown>[] = [];
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data, error } = await supabase!.from(table).select(cols).in(key, ids.slice(i, i + 150));
+    if (error) throw error;
+    rows.push(...(data as unknown as Record<string, unknown>[]));
+  }
+  return rows;
+}
+const later = (a?: string | null, b?: string | null) => !!a && (!b || new Date(a).getTime() > new Date(b).getTime());
+const NUMS = ["total", "subtotal", "shipping", "discounts", "discount", "amount_spent", "cod_amount"];
+
+export async function reconcile() {
+  const waitingIds = async (table: string) =>
+    new Set((await db.outbox.where("table").equals(table).toArray()).map((o) => (o.row.id ?? o.row.key) as string));
+  // products + variants (stamped with updated_at)
+  for (const [table, store] of [["products", db.products], ["variants", db.variants]] as const) {
+    const server = await idsFrom(table, "id,updated_at");
+    const local = new Map(((await store.toArray()) as { id: string; updated_at: string }[]).map((r) => [r.id, r.updated_at]));
+    const waiting = await waitingIds(table);
+    const need = server.filter((r) => !waiting.has(r.id) && (!local.has(r.id) || later(r.updated_at, local.get(r.id)))).map((r) => r.id);
+    const live = new Set(server.map((r) => r.id));
+    const gone = [...local.keys()].filter((id) => !live.has(id) && !waiting.has(id));
+    if (need.length) {
+      const rows = await fetchByIds(table, "id", need);
+      if (table === "variants") {
+        const pending = new Map<string, number>();
+        for (const o of await db.outbox.where("table").equals("stock_movements").toArray())
+          pending.set(o.row.variant_id as string, (pending.get(o.row.variant_id as string) ?? 0) + (o.row.delta as number));
+        await db.variants.bulkPut(
+          (rows as unknown as Variant[]).map((r) => ({
+            ...r,
+            price: r.price == null ? null : Number(r.price),
+            cost: r.cost == null ? null : Number(r.cost),
+            cost_sar: r.cost_sar == null ? null : Number(r.cost_sar),
+            quantity: r.quantity + (pending.get(r.id) ?? 0),
+          })),
+        );
+      } else await db.products.bulkPut(rows as unknown as Product[]);
+    }
+    if (gone.length) await store.bulkDelete(gone);
+  }
+  // tables stamped with synced_at
+  const synced: [string, string, typeof db.orders | typeof db.customers | typeof db.invoices | typeof db.shipments | typeof db.settings][] = [
+    ["orders", "id", db.orders], ["customers", "id", db.customers], ["invoices", "id", db.invoices],
+    ["shipments", "id", db.shipments], ["app_settings", "key", db.settings],
+  ];
+  for (const [table, key, store] of synced) {
+    let server: Record<string, string>[];
+    try { server = await idsFrom(table, `${key},synced_at`); } catch { continue; }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const local = new Map(((await (store as any).toArray()) as Record<string, string>[]).map((r) => [r[key], r.synced_at]));
+    const waiting = await waitingIds(table);
+    const need = server.filter((r) => !waiting.has(r[key]) && (!local.has(r[key]) || later(r.synced_at, local.get(r[key])))).map((r) => r[key]);
+    if (!need.length) continue;
+    const rows = (await fetchByIds(table, key, need)).map((r) => {
+      const o = { ...r };
+      for (const k of NUMS) if (o[k] != null) o[k] = Number(o[k]);
+      return o;
+    });
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await (store as any).bulkPut(rows);
+  }
+  // stock history
+  const mvIds = await idsFrom("stock_movements", "id");
+  const haveMv = new Set((await db.movements.toCollection().primaryKeys()) as string[]);
+  const missMv = mvIds.map((r) => r.id).filter((id) => !haveMv.has(id));
+  if (missMv.length) {
+    const rows = await fetchByIds("stock_movements", "id", missMv, "id, variant_id, delta, reason, note, created_at, user_email");
+    await db.movements.bulkPut(rows.map((m) => ({ ...(m as object), pending: 0 })) as never);
+  }
+  await setMeta("lastReconcile", new Date().toISOString());
+}
+
 /** Orders deleted in Shopify disappear here too. */
 async function dropDeletedOrders() {
   const { data, error } = await supabase!.from("orders").select("id").limit(10000);
@@ -228,6 +317,11 @@ export async function syncNow() {
   try {
     await push();
     await pull(); // download first so the phone shows stock straight away
+    const lastRec = await getMeta("lastReconcile");
+    if (!reconciledThisSession || !lastRec || Date.now() - new Date(lastRec).getTime() > 10 * 60_000) {
+      reconciledThisSession = true;
+      await reconcile().catch((e) => setMeta("reconcileError", String(e?.message ?? e)));
+    }
     const shippingOnly = data.session.user.app_metadata?.role === "shipping";
     // hand new stock changes to Shopify, and fully re-match with Shopify twice a day
     const lastPull = await getMeta("shopifyPull");

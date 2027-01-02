@@ -70,7 +70,7 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 - Website return/exchange requests (Shopify metaobject return_request, saved by the sask-returns server) are copied every 5 minutes (cron sask-returns, edge action returns-sync) into table public.returns. Each new one pops an alert ("Return request" / "Exchange request"). App page: Returns (/returns) with code, products, customer, photos and status (edge action return-status updates Shopify).
 
 ## Stock sync (live)
-- App -> Shopify: database triggers (stock_push_live on stock_movements, variant_push_live on variants) call edge action push within seconds. Shopify -> app: inventory webhook. Daily full check: cron sask-daily-sync.
+- App -> Shopify: database triggers (stock_push_live on stock_movements, variant_push_live on variants) call edge action push within seconds. Shopify -> app: inventory webhook. Daily full check: cron sask-daily-sync. Phones also run a self-check at start and every 10 minutes (reconcile in src/lib/sync.ts): they compare every row id and change time with the server and download anything missing, so a product can never stay hidden. products/variants updated_at is stamped by trigger on insert and update (clock_timestamp).
 - Shein selling price: average cost in SAR across all purchases of that product (table supplier_purchases, by supplier_sku) x 29, rounded to the nearest 10 EGP; one price for all sizes. The app cost of every variant = that same average. Recalculate both whenever a new purchase of the product is added.
 
 ## Storage bags
