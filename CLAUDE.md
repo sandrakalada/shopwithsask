@@ -76,6 +76,10 @@ The owner's rules for the Shopify store "Shop With Sask" (admin wfud64-tq.myshop
 ## Storage bags
 - products.location ("Bag 1") + products.plastic_bag. Per size, variants.in_bag = pieces counted in that bag (location only, NEVER stock). When the owner counts a bag ("1 s same bag"), set in_bag and the location; never change quantity unless she says stock is wrong. The product page shows "N in the bag · M not in the bag" per size. A size kept in a different bag from the rest of the product has its own variants.location + variants.plastic_bag (null = the product's bag); bag lists use coalesce(variant, product).
 
+## App search
+- Every search box in the inventory app (existing and new) uses matchesSearch from src/lib/search.ts, never a plain exact-text match: each word typed matches in any order, plurals are ignored ("olives" finds "Olive"), Arabic names are searched (letter variants ignored), SKUs match with or without the dash. Product searches include title, Arabic title, type, SKU, barcode and size.
+- New products must always be findable in the app right away (sync self-check in src/lib/sync.ts); never add a download path that can skip rows.
+
 ## Inventory app hosting
 - Deploy the inventory app only with the Vercel CLI from inventory/ (`npx vercel deploy --prod --yes --scope shop-with-sask --token proxyinjected`). Never deploy it from git source: that builds the repo root (storefront) and the app goes 404.
 - Publish app updates in batches (not after every small change): each Vercel deployment counts toward the 10 GB free Deployment Storage. All 3 Vercel projects (sask-inventory, sask-whatsapp-flow, sask-returns) delete old deployments after 1 day (Deployment Retention).
